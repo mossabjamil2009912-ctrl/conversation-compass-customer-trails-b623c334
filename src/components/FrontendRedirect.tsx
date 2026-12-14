@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getFrontendUrl } from "@/lib/crm.functions";
-import { DEFAULT_FRONTEND_URL, LEGACY_FRONTEND_HOSTS } from "@/lib/server-url-rules";
+import { DEFAULT_FRONTEND_URL, LEGACY_FRONTEND_HOSTS, resolveFrontendUrl } from "@/lib/server-url-rules";
 
 const LS = "actes_frontend_url";
 const MOVED = "moved";
@@ -39,11 +39,10 @@ export function FrontendRedirect() {
     const go = (url: string) => {
       let to: URL;
       try {
-        to = new URL(url);
+        to = new URL(resolveFrontendUrl(url));
       } catch {
         return;
       }
-      if (LEGACY_FRONTEND_HOSTS.includes(to.host)) to = new URL(DEFAULT_FRONTEND_URL);
       if (to.host === here || started === to.origin) return;
       const dest = new URL(
         to.origin + window.location.pathname + window.location.search + window.location.hash,
