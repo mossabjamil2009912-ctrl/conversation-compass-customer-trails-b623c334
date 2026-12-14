@@ -2,99 +2,99 @@
   {
     "capability": "code",
     "source": "GitHub ACTES app",
-    "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Inspect source and migrate; request missing exports or credentials"
+    "outcome": "399 source application files imported; 41 route files retained.",
+    "status": "imported",
+    "next_action": "No further source acquisition required."
   },
   {
     "capability": "schema",
     "source": "GitHub ACTES app",
-    "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Inspect source and migrate; request missing exports or credentials"
+    "outcome": "36 application tables restored; source RLS retained and station visibility restored.",
+    "status": "verified",
+    "next_action": "None."
   },
   {
     "capability": "records",
     "source": "GitHub ACTES app",
-    "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Inspect source and migrate; request missing exports or credentials"
+    "outcome": "181 sanitized product records imported and counted. 64 catalog records retained in source backup; category foreign-key rows missing. Customer, messages, quotes, orders and station exports absent.",
+    "status": "partial",
+    "next_action": "Upload catalog_categories and other application table CSV/JSON exports."
   },
   {
     "capability": "auth identities",
     "source": "GitHub ACTES app",
-    "outcome": "migrate",
+    "outcome": "Source name/phone team access and shared administrator gate preserved; Cloud account identity migration and first-login verification not completed.",
     "status": "pending",
-    "next_action": "Inspect source and migrate; request missing exports or credentials"
+    "next_action": "Upload original user IDs, verified emails, profiles and memberships; implement and verify Cloud identity mapping."
   },
   {
     "capability": "authorization",
     "source": "GitHub ACTES app",
-    "outcome": "preserve and verify",
-    "status": "pending",
-    "next_action": "Inspect source and migrate; request missing exports or credentials"
+    "outcome": "Source server access checks retained. Administrator sign-in verified; all 36 public tables have RLS on.",
+    "status": "partial",
+    "next_action": "Verify imported-user isolation once user exports arrive."
   },
   {
     "capability": "uploaded file bytes",
     "source": "GitHub ACTES app",
-    "outcome": "preserve and verify",
-    "status": "pending",
-    "next_action": "Inspect source and migrate; request missing exports or credentials"
+    "outcome": "All 1072 repository media assets downloaded and reuploaded; source URLs rewritten. Private buckets created for new uploads.",
+    "status": "partial",
+    "next_action": "Upload original private storage objects not represented by repository pointers."
   },
   {
     "capability": "external providers",
     "source": "GitHub ACTES app",
-    "outcome": "preserve and verify",
+    "outcome": "n8n, Firebase push, QuickConnect SMS, inverter providers and GitHub backup code preserved. No workspace service connections are available. AI SDK contracts generated for source models; live inference not exercised.",
     "status": "pending",
-    "next_action": "Inspect source and migrate; request missing exports or credentials"
+    "next_action": "Connect retained providers and supply provider credentials securely before live verification."
   },
   {
     "capability": "public endpoints",
     "source": "GitHub ACTES app",
-    "outcome": "preserve and verify",
-    "status": "pending",
-    "next_action": "Inspect source and migrate; request missing exports or credentials"
+    "outcome": "Source API paths retained, source caller checks preserved; AI question correction moved to SDK.",
+    "status": "partial",
+    "next_action": "Exercise provider callbacks after credentials and publishing."
   },
   {
     "capability": "callbacks",
     "source": "GitHub ACTES app",
-    "outcome": "preserve and verify",
+    "outcome": "Source endpoints retained.",
     "status": "pending",
-    "next_action": "Inspect source and migrate; request missing exports or credentials"
+    "next_action": "Cut over external caller URLs after publishing."
   },
   {
     "capability": "webhooks",
     "source": "GitHub ACTES app",
-    "outcome": "preserve and verify",
+    "outcome": "Bot ingest endpoints retained; shared bot secret not configured.",
     "status": "pending",
-    "next_action": "Inspect source and migrate; request missing exports or credentials"
+    "next_action": "Set BOT_INGEST_SECRET securely and match it in the original bot service."
   },
   {
     "capability": "schedules",
     "source": "GitHub ACTES app",
-    "outcome": "preserve and verify",
+    "outcome": "Five scheduled-job endpoint files preserved; no new schedules activated.",
     "status": "pending",
-    "next_action": "Inspect source and migrate; request missing exports or credentials"
+    "next_action": "Restore original schedule settings after service connections and published URL exist."
   },
   {
     "capability": "secrets",
     "source": "GitHub ACTES app",
-    "outcome": "preserve and verify",
-    "status": "pending",
-    "next_action": "Inspect source and migrate; request missing exports or credentials"
+    "outcome": "QUOTE_SESSION_SECRET generated; DASHBOARD_PASSWORD supplied securely and sign-in checked.",
+    "status": "partial",
+    "next_action": "Retained providers need their own credentials; FLOW_PIN and ENGINEER_ADDER_CODE also need original values if used."
   },
   {
     "capability": "cutover",
     "source": "GitHub ACTES app",
-    "outcome": "preserve and verify",
+    "outcome": "Default app service points at current preview. Source SMS report host and external workflow URLs still need production cutover. Native wrappers not migrated into a mobile target.",
     "status": "pending",
-    "next_action": "Inspect source and migrate; request missing exports or credentials"
+    "next_action": "Publish, set the final address, and update external bot, SMS and installed app configuration."
   },
   {
     "capability": "verification",
     "source": "GitHub ACTES app",
-    "outcome": "preserve and verify",
-    "status": "pending",
-    "next_action": "Inspect source and migrate; request missing exports or credentials"
+    "outcome": "Build checks pass; 124 test files and 743 tests pass. Browser verified desktop/phone home, administrator sales sign-in, customer path and system selection.",
+    "status": "partial",
+    "next_action": "Verify data-backed CRUD, all protected screens, live AI, external services, offline published behavior and imported-user accounts after blockers are supplied."
   }
 ]
