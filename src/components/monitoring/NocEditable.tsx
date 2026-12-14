@@ -1,4 +1,4 @@
-import { cloneElement, useEffect, useRef, useState, type HTMLAttributes, type ReactElement } from "react";
+import { cloneElement, useEffect, useRef, useState, type HTMLAttributes, type RefAttributes, type ReactElement } from "react";
 import { createPortal } from "react-dom";
 
 export const initialNocView = { x: 0, y: 0, scale: 1, width: 1, height: 1 };
@@ -8,12 +8,13 @@ const initial = initialNocView;
 /** Keep the original grid element, transforming its presentation only for this viewing session. */
 export function NocEditable({ name, children, onEditingChange, sharedView, onViewChange, stretch = false }: {
   name: string;
-  children: ReactElement<HTMLAttributes<HTMLElement>>;
+  children: ReactElement<HTMLAttributes<HTMLElement> & RefAttributes<HTMLElement> & { "data-noc-editable"?: string }>;
   onEditingChange?: (open: boolean) => void;
   sharedView?: NocView;
   onViewChange?: (view: NocView) => void;
   stretch?: boolean;
 }) {
+  const [open, setOpen] = useState(false);
   const [localView, setLocalView] = useState(initial);
   const view = sharedView ?? localView;
   const latest = useRef(view); latest.current = view;
@@ -30,7 +31,6 @@ export function NocEditable({ name, children, onEditingChange, sharedView, onVie
     update(); window.addEventListener("resize", update); window.addEventListener("scroll", update, true);
     return () => {window.removeEventListener("resize", update);window.removeEventListener("scroll", update, true);};
   }, [open, view]);
-  const [open, setOpen] = useState(false);
   const [host, setHost] = useState<HTMLElement | null>(null);
   const hold = useRef<ReturnType<typeof setTimeout> | null>(null);
   const start = useRef({ x: 0, y: 0 });
