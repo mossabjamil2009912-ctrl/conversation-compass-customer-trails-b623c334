@@ -3,9 +3,11 @@ import { MapPin, ShieldCheck, Sun, TriangleAlert, Zap } from "lucide-react";
 import { nocWorkingPages, type nocSummary } from "@/lib/noc";
 import { PowerFlow } from "./station/PowerFlow";
 import { NocMapViewport } from "./NocMapViewport";
+import { NocCityLabel } from "./NocCityLabel";
+import { initialNocView } from "./NocEditable";
 import { NocEditable } from "./NocEditable";
 import mapImg from "@/assets/yemen-transparent.png.asset.json";
-import solarImg from "@/assets/solar_farm_sunset.webp.asset.json";
+
 
 type Summary = ReturnType<typeof nocSummary>;
 type Row = Summary["rows"][number];
@@ -187,6 +189,9 @@ export function NocShowcase({
 }) {
   const pages = nocWorkingPages(summary.rows, cardCount);
   const working = pages.flat();
+  const [cardView, setCardView] = useState(initialNocView);
+  const [flowView, setFlowView] = useState(initialNocView);
+  const [cityColor, setCityColor] = useState("#ffffff");
   const [page, setPage] = useState(0);
   const [editing, setEditingCount] = useState(0);
   const setEditing = useCallback((open: boolean) => setEditingCount(n => Math.max(0, n + (open ? 1 : -1))), []);
@@ -259,35 +264,27 @@ export function NocShowcase({
                     style={{ left: `${x}%`, top: `${(y - 12.5) / 0.75}%` }}
                   >
                     <i />
-                    <b>{name}</b>
+                    <NocCityLabel name={name} color={cityColor} onColorChange={setCityColor} onEditingChange={setEditing} />
                   </span>
                 );
               })}
             </NocMapViewport>
-            <NocEditable name="إنتاج الطاقة اليوم" onEditingChange={setEditing}><article className="noc-glass noc-show-solar">
-              <img src={solarImg.url} alt="" width={1200} height={675} loading="lazy" />
-              <div>
-                <span>
-                  <Sun size={20} /> إنتاج الطاقة اليوم
-                </span>
-                <strong>
-                  <bdi>{summary.daily == null ? "—" : (summary.daily / 1000).toFixed(2)}</bdi>{" "}
-                  <small>MWh</small>
-                </strong>
-                {summary.daily == null && <p>لا توجد قراءات اليوم</p>}
-              </div>
+            <NocEditable name="إنتاج الطاقة اليوم" onEditingChange={setEditing}><article className="noc-glass noc-show-total noc-show-daily">
+              <span><Sun size={34} className="noc-bolt" /> إنتاج الطاقة اليوم</span>
+              <strong><bdi>{summary.daily == null ? "—" : (summary.daily / 1000).toFixed(2)}</bdi> <small>MWh</small></strong>
+              <em>{summary.daily == null ? "لا توجد قراءات اليوم" : "طاقة مستدامة .. لحياة أفضل"}</em>
             </article></NocEditable>
           </div>
           <div className="noc-show-cards" aria-label="المحطات العاملة المعروضة" style={{ gridTemplateColumns: `repeat(${cardCount}, minmax(0, 1fr))` }}>
             {Array.from({ length: cardCount }, (_, index) => {
               const s = cards[index];
-              return <NocEditable key={index} name={`بطاقة المحطة ${index + 1}`} onEditingChange={setEditing}>{s ? <article className={`noc-glass noc-show-card station-${s.brand}`}>
+              return <NocEditable key={index} name={`بطاقة المحطة ${index + 1}`} onEditingChange={setEditing} sharedView={cardView} onViewChange={setCardView} stretch>{s ? <article className={`noc-glass noc-show-card station-${s.brand}`}>
                 <header>
                   <MapPin size={18} />
                   <h3>{s.name}</h3>
                   {s.vital && <ShieldCheck size={16} />}
                 </header>
-                <button
+                <NocEditable name={`مخطط التدفق ${index + 1}`} onEditingChange={setEditing} sharedView={flowView} onViewChange={setFlowView} stretch><button
                   type="button"
                   className={`noc-show-flow station-screen station-view station-${s.brand}`}
                   aria-label={`تكبير مخطط ${s.name}`}
@@ -303,12 +300,12 @@ export function NocShowcase({
                     soc={s.reading?.soc ?? null}
                     updatedAt={s.reading?.ts ?? null}
                   />
-                </button>
+                </button></NocEditable>
                 <footer>
                   <span className="noc-show-online">
                     <i /> {s.fresh ? "تعمل" : "تعمل حسب آخر قراءة"}
                   </span>
-                  <span>{s.city || "مدينة غير مصنفة"}</span>
+                  <NocCityLabel name={s.city || "مدينة غير مصنفة"} color={cityColor} onColorChange={setCityColor} onEditingChange={setEditing} />
                 </footer>
               </article> : <article style={{ display: "none" }} />}</NocEditable>;
             })}
@@ -334,14 +331,7 @@ export function NocShowcase({
                   }}
                 />
               ))}
-              <button
-                type="button"
-                className="noc-rotation-control"
-                disabled={paused}
-                onClick={() => setPlaying((p) => !p)}
-              >
-                {playing && !paused ? "إيقاف تبديل المحطات" : "تشغيل تبديل المحطات"}
-              </button>
+
             </div>
           )}
           <NocEditable name="شريط التنبيهات" onEditingChange={setEditing}><div className={`noc-show-ticker ${critical.length ? "is-alert" : ""}`} role="status">
