@@ -4,8 +4,8 @@ import { DEFAULT_SERVICE_URL, getServiceUrl, SERVICE_URL_KEY } from "../lib/manu
 
 describe("Published service address", () => {
   beforeEach(() => localStorage.clear());
-  it("uses the current published host for the app and updates", () => {
-    expect(DEFAULT_FRONTEND_URL).toBe("https://conversation-compass-customer-trails.lovable.app");
+  it("uses this project's host for the app and updates", () => {
+    expect(DEFAULT_FRONTEND_URL).toBe("https://id-preview--0f7a729a-bb46-4887-b594-135cdc1b457a.lovable.app");
     expect(DEFAULT_SERVICE_URL).toBe(DEFAULT_FRONTEND_URL);
     expect(getServiceUrl()).toBe(DEFAULT_FRONTEND_URL);
   });
