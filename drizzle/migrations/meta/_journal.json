@@ -8,6 +8,13 @@
       "when": 1797279009547,
       "tag": "0000_restore_actes_application_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797279062482,
+      "tag": "0001_restore_station_card_visibility",
+      "breakpoints": true
     }
   ]
 }
