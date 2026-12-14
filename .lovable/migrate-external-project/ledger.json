@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "code",
+    "source": "GitHub ACTES app",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Inspect source and migrate; request missing exports or credentials"
+  },
+  {
+    "capability": "schema",
+    "source": "GitHub ACTES app",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Inspect source and migrate; request missing exports or credentials"
+  },
+  {
+    "capability": "records",
+    "source": "GitHub ACTES app",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Inspect source and migrate; request missing exports or credentials"
+  },
+  {
+    "capability": "auth identities",
+    "source": "GitHub ACTES app",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Inspect source and migrate; request missing exports or credentials"
+  },
+  {
+    "capability": "authorization",
+    "source": "GitHub ACTES app",
+    "outcome": "preserve and verify",
+    "status": "pending",
+    "next_action": "Inspect source and migrate; request missing exports or credentials"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "GitHub ACTES app",
+    "outcome": "preserve and verify",
+    "status": "pending",
+    "next_action": "Inspect source and migrate; request missing exports or credentials"
+  },
+  {
+    "capability": "external providers",
+    "source": "GitHub ACTES app",
+    "outcome": "preserve and verify",
+    "status": "pending",
+    "next_action": "Inspect source and migrate; request missing exports or credentials"
+  },
+  {
+    "capability": "public endpoints",
+    "source": "GitHub ACTES app",
+    "outcome": "preserve and verify",
+    "status": "pending",
+    "next_action": "Inspect source and migrate; request missing exports or credentials"
+  },
+  {
+    "capability": "callbacks",
+    "source": "GitHub ACTES app",
+    "outcome": "preserve and verify",
+    "status": "pending",
+    "next_action": "Inspect source and migrate; request missing exports or credentials"
+  },
+  {
+    "capability": "webhooks",
+    "source": "GitHub ACTES app",
+    "outcome": "preserve and verify",
+    "status": "pending",
+    "next_action": "Inspect source and migrate; request missing exports or credentials"
+  },
+  {
+    "capability": "schedules",
+    "source": "GitHub ACTES app",
+    "outcome": "preserve and verify",
+    "status": "pending",
+    "next_action": "Inspect source and migrate; request missing exports or credentials"
+  },
+  {
+    "capability": "secrets",
+    "source": "GitHub ACTES app",
+    "outcome": "preserve and verify",
+    "status": "pending",
+    "next_action": "Inspect source and migrate; request missing exports or credentials"
+  },
+  {
+    "capability": "cutover",
+    "source": "GitHub ACTES app",
+    "outcome": "preserve and verify",
+    "status": "pending",
+    "next_action": "Inspect source and migrate; request missing exports or credentials"
+  },
+  {
+    "capability": "verification",
+    "source": "GitHub ACTES app",
+    "outcome": "preserve and verify",
+    "status": "pending",
+    "next_action": "Inspect source and migrate; request missing exports or credentials"
+  }
+]
