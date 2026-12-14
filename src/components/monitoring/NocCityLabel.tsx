@@ -14,7 +14,7 @@ export function NocCityLabel({ name, color, onColorChange, onEditingChange }: {
   useEffect(() => {if(open) onEditingChange(true);return ()=>{if(open) onEditingChange(false);};}, [open,onEditingChange]);
   useEffect(() => {const close=()=>setOpen(false);window.addEventListener("noc-edit-element",close);return ()=>window.removeEventListener("noc-edit-element",close);},[]);
   return <>
-    <b data-noc-city="true" tabIndex={0} className="noc-city-label" style={{color}}
+    <b data-testid="اسم المدينة" data-noc-city="true" tabIndex={0} className="noc-city-label" style={{color}}
       onContextMenu={e=>e.preventDefault()}
       onPointerDown={e=>{e.stopPropagation();cancel();start.current={x:e.clientX,y:e.clientY};hold.current=setTimeout(()=>{window.dispatchEvent(new CustomEvent("noc-edit-element",{detail:"city-color"}));setOpen(true);},600);}}
       onPointerMove={e=>{e.stopPropagation();if(Math.hypot(e.clientX-start.current.x,e.clientY-start.current.y)>8)cancel();}}
