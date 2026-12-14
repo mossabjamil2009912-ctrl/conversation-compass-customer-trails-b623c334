@@ -4,7 +4,7 @@
 
 - [x] Use the published URL for frontend and update defaults; repair saved preview destinations without redirecting preview visits.
 - [x] Verify eight redirect/address regression tests and phone home, then request re-publication.
-- [ ] Confirm the newly deployed published site opens without redirecting (deployment requested).
+- [x] Confirm the deployed published site opens on a phone-sized browser without redirecting, including a stale saved preview destination.
 
 ## Station screen changes
 
@@ -22,4 +22,5 @@
 - [ ] Migrate existing users to Cloud accounts and verify access (waiting on user emails, original IDs, and memberships).
 - [ ] Restore private storage bytes not bundled in the repository (waiting on file export).
 - [ ] Verify retained external services, protected workflows, and schedules (waiting on service credentials and publishing).
-- [ ] Complete production URL cutover and published offline verification (waiting on publishing).
+- [x] Complete production URL cutover and verify published home without preview redirects.
+- [ ] Verify installed/offline copies on the owner's device (not covered by a fresh browser check).
