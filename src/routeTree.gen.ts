@@ -19,6 +19,7 @@ import { Route as UserRouteImport } from './routes/user'
 import { Route as ActsIndexRouteImport } from './routes/acts.index'
 import { Route as ActsAddRouteImport } from './routes/acts_.add'
 import { Route as ActsJoinRouteImport } from './routes/acts_.join'
+import { Route as ApiImportRecordsRouteImport } from './routes/api/import-records'
 import { Route as RCodeRouteImport } from './routes/r/$code'
 import { Route as SCodeRouteImport } from './routes/s/$code'
 import { Route as StationTokenRouteImport } from './routes/station.$token'
@@ -97,6 +98,11 @@ const ActsAddRoute = ActsAddRouteImport.update({
 const ActsJoinRoute = ActsJoinRouteImport.update({
   id: '/acts_/join',
   path: '/acts/join',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiImportRecordsRoute = ApiImportRecordsRouteImport.update({
+  id: '/api/import-records',
+  path: '/api/import-records',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RCodeRoute = RCodeRouteImport.update({
@@ -263,6 +269,7 @@ export interface FileRoutesByFullPath {
   '/user': typeof UserRoute
   '/acts/add': typeof ActsAddRoute
   '/acts/join': typeof ActsJoinRoute
+  '/api/import-records': typeof ApiImportRecordsRoute
   '/r/$code': typeof RCodeRoute
   '/s/$code': typeof SCodeRoute
   '/station/$token': typeof StationTokenRoute
@@ -303,6 +310,7 @@ export interface FileRoutesByTo {
   '/user': typeof UserRoute
   '/acts/add': typeof ActsAddRoute
   '/acts/join': typeof ActsJoinRoute
+  '/api/import-records': typeof ApiImportRecordsRoute
   '/r/$code': typeof RCodeRoute
   '/s/$code': typeof SCodeRoute
   '/station/$token': typeof StationTokenRoute
@@ -345,6 +353,7 @@ export interface FileRoutesById {
   '/user': typeof UserRoute
   '/acts_/add': typeof ActsAddRoute
   '/acts_/join': typeof ActsJoinRoute
+  '/api/import-records': typeof ApiImportRecordsRoute
   '/r/$code': typeof RCodeRoute
   '/s/$code': typeof SCodeRoute
   '/station/$token': typeof StationTokenRoute
@@ -388,6 +397,7 @@ export interface FileRouteTypes {
     | '/user'
     | '/acts/add'
     | '/acts/join'
+    | '/api/import-records'
     | '/r/$code'
     | '/s/$code'
     | '/station/$token'
@@ -428,6 +438,7 @@ export interface FileRouteTypes {
     | '/user'
     | '/acts/add'
     | '/acts/join'
+    | '/api/import-records'
     | '/r/$code'
     | '/s/$code'
     | '/station/$token'
@@ -469,6 +480,7 @@ export interface FileRouteTypes {
     | '/user'
     | '/acts_/add'
     | '/acts_/join'
+    | '/api/import-records'
     | '/r/$code'
     | '/s/$code'
     | '/station/$token'
@@ -511,6 +523,7 @@ export interface RootRouteChildren {
   UserRoute: typeof UserRoute
   ActsAddRoute: typeof ActsAddRoute
   ActsJoinRoute: typeof ActsJoinRoute
+  ApiImportRecordsRoute: typeof ApiImportRecordsRoute
   RCodeRoute: typeof RCodeRoute
   SCodeRoute: typeof SCodeRoute
   StationTokenRoute: typeof StationTokenRoute
@@ -611,6 +624,13 @@ declare module '@tanstack/react-router' {
       path: '/acts/join'
       fullPath: '/acts/join'
       preLoaderRoute: typeof ActsJoinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/import-records': {
+      id: '/api/import-records'
+      path: '/api/import-records'
+      fullPath: '/api/import-records'
+      preLoaderRoute: typeof ApiImportRecordsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/r/$code': {
@@ -841,6 +861,7 @@ const rootRouteChildren: RootRouteChildren = {
   UserRoute: UserRoute,
   ActsAddRoute: ActsAddRoute,
   ActsJoinRoute: ActsJoinRoute,
+  ApiImportRecordsRoute: ApiImportRecordsRoute,
   RCodeRoute: RCodeRoute,
   SCodeRoute: SCodeRoute,
   StationTokenRoute: StationTokenRoute,
