@@ -96,14 +96,12 @@ describe("station rotation", () => {
     advance(10000);
     expect(screen.getByRole("heading", { name: "محطة 1" })).toBeInTheDocument();
   });
-  it("stops and resumes with the visible control", () => {
+  it("has no dedicated stop control and manual page selection stops rotation", () => {
     show();
-    fireEvent.click(screen.getByRole("button", { name: "إيقاف تبديل المحطات" }));
+    expect(screen.queryByRole("button", {name:"إيقاف تبديل المحطات"})).toBeNull();
+    fireEvent.click(screen.getByRole("button", {name:"الصفحة 2"}));
     advance(20000);
-    expect(screen.getByRole("heading", { name: "محطة 1" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "تشغيل تبديل المحطات" }));
-    advance(10000);
-    expect(screen.getByRole("heading", { name: "محطة 5" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", {name:"محطة 5"})).toBeInTheDocument();
   });
   it("does not rotate while the wallboard is paused", () => {
     show(true);

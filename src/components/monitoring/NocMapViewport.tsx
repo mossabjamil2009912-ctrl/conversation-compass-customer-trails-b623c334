@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type ReactNode, type PointerEvent, type CSSProperties } from "react";
 import { Minus, Plus, RotateCcw, X } from "lucide-react";
 
 type View = { x: number; y: number; scale: number };
@@ -7,6 +7,8 @@ const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(mi
 
 /** Transform image and labels together, independently from the wallboard's viewport zoom. */
 export function NocMapViewport({ children }: { children: ReactNode }) {
+  const viewport = useRef<HTMLDivElement | null>(null);
+  const [customColor, setCustomColor] = useState("#ef233c");
   const [view, setView] = useState(initial);
   const [palette, setPalette] = useState("original");
   const [pointColor, setPointColor] = useState("red");
@@ -19,6 +21,11 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
     hold.current = null;
   };
   useEffect(() => () => cancelHold(), []);
+  useEffect(() => {
+    const el=viewport.current;if(!el)return;
+    const wheel=(event:WheelEvent)=>{event.preventDefault();const rect=el.getBoundingClientRect();const ratio=rect.width?el.offsetWidth/rect.width:1;const px=(event.clientX-rect.left)*ratio-el.offsetWidth/2,py=(event.clientY-rect.top)*ratio-el.offsetHeight/2;const dy=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?100:1);setView(v=>{const scale=clamp(v.scale*Math.exp(-dy*.0015),.75,3),k=scale/v.scale;return {scale,x:px-(px-v.x)*k,y:py-(py-v.y)*k};});};
+    el.addEventListener("wheel",wheel,{passive:false});return ()=>el.removeEventListener("wheel",wheel);
+  },[]);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const move = (event: PointerEvent<HTMLDivElement>) => {
     if (Math.hypot(event.clientX - holdStart.current.x, event.clientY - holdStart.current.y) > 8) cancelHold();
@@ -34,11 +41,9 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
     setView((v) => {
       const oldDistance = other ? Math.hypot(previous.x - other.x, previous.y - other.y) : 0;
       const newDistance = other ? Math.hypot(next.x - other.x, next.y - other.y) : 0;
-      return {
-        x: v.x + ((next.x - previous.x) * ratio) / points.length,
-        y: v.y + ((next.y - previous.y) * ratio) / points.length,
-        scale: oldDistance > 0 ? clamp((v.scale * newDistance) / oldDistance, 0.75, 3) : v.scale,
-      };
+      const scale=oldDistance>0?clamp(v.scale*newDistance/oldDistance,.75,3):v.scale;
+      const k=scale/v.scale,px=((previous.x+(other?.x??previous.x))/2-rect.left)*ratio-event.currentTarget.offsetWidth/2,py=((previous.y+(other?.y??previous.y))/2-rect.top)*ratio-event.currentTarget.offsetHeight/2;
+      return {x:px-(px-v.x)*k+(next.x-previous.x)*ratio/points.length,y:py-(py-v.y)*k+(next.y-previous.y)*ratio/points.length,scale};
     });
   };
   const end = (event: PointerEvent<HTMLDivElement>) => {
@@ -49,13 +54,16 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
   const zoom = (step: number) =>
     setView((v) => ({ ...v, scale: clamp(Number((v.scale + step).toFixed(2)), 0.75, 3) }));
   return (
-    <div className="noc-show-map" aria-label="خريطة المدن" data-map-palette={palette} data-point-color={pointColor}>
+    <div className="noc-show-map" aria-label="خريطة المدن" data-map-palette={palette} data-point-color={pointColor} style={{"--noc-map-color":customColor} as CSSProperties}>
+      <svg width="0" height="0" aria-hidden="true" className="noc-palette-filter"><defs><filter id="noc-terrain-tint" colorInterpolationFilters="sRGB"><feFlood floodColor={customColor} result="tint" /><feComposite in="tint" in2="SourceGraphic" operator="in" result="colored" /><feBlend in="SourceGraphic" in2="colored" mode="luminosity" /></filter></defs></svg>
       <div
+        ref={viewport}
         className={`noc-map-viewport${dragging ? " is-dragging" : ""}`}
         role="region"
         aria-label="تحريك خريطة اليمن"
         tabIndex={0}
         onPointerDown={(event) => {
+          if ((event.target as HTMLElement).closest("[data-noc-city]")) return;
           if (event.pointerType === "mouse" && event.button !== 0) return;
           event.currentTarget.setPointerCapture(event.pointerId);
           pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
@@ -146,6 +154,7 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
         <label>
         <span>نماذج لون الخريطة</span>
         <select value={palette} onChange={(event) => setPalette(event.target.value)}>
+          <option value="custom">أي لون مخصص</option>
           <option value="original">اللون الحالي</option>
           <option value="solar">١ — ذهبي شمسي</option>
           <option value="actes">٢ — رمادي أكتس</option>
@@ -157,6 +166,8 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
           <option value="pearl">٨ — لؤلؤي دافئ</option>
         </select>
         </label>
+        <label>أي لون للخريطة<input type="color" aria-label="أي لون للخريطة" value={customColor} onChange={e=>{setCustomColor(e.target.value);setPalette("custom");}} /></label>
+        <label>رمز لون الخريطة<input aria-label="رمز لون الخريطة" defaultValue={customColor} onChange={e=>{if(/^#[0-9a-f]{6}$/i.test(e.target.value)){setCustomColor(e.target.value);setPalette("custom");}}} /></label>
         <div className="noc-map-point-colors" role="group" aria-label="لون نقاط المحطات">
           <span>لون نقاط المحطات</span>
           <div>
