@@ -1,20 +1,25 @@
 // Pure validation for the bot server (n8n) URL — shared by server and UI, no secrets here.
 export const N8N_URL = "https://n8n.srv1994780.hstgr.cloud"; // fixed, not editable
-export const DEFAULT_FRONTEND_URL = "https://id-preview--0f7a729a-bb46-4887-b594-135cdc1b457a.lovable.app";
+export const DEFAULT_FRONTEND_URL = "https://conversation-compass-customer-trails.lovable.app";
 // Old addresses of this app; installed copies opened there are moved to the saved frontend URL.
 export const LEGACY_FRONTEND_HOSTS = [
-  "conversation-compass-customer-trails.lovable.app",
   "conversation-compass-customer-trailssjjs.lovable.app",
   "actes-crm.lovable.app",
   "workflow-whisperer-36.lovable.app",
   "workflow-whisperer-36-1dc89c79.vercel.app",
 ];
 
+// Saved preview destinations must resolve to production, but opening a preview stays local.
+export const FRONTEND_ALIAS_HOSTS = [
+  ...LEGACY_FRONTEND_HOSTS,
+  "id-preview--0f7a729a-bb46-4887-b594-135cdc1b457a.lovable.app",
+];
+
 // Keep imported settings intact while resolving source-project addresses locally.
 export function resolveFrontendUrl(input: string | null | undefined): string {
   const normalized = input ? normalizeServerUrl(input) : null;
   if (!normalized?.ok) return DEFAULT_FRONTEND_URL;
-  return LEGACY_FRONTEND_HOSTS.includes(new URL(normalized.url).host)
+  return FRONTEND_ALIAS_HOSTS.includes(new URL(normalized.url).host)
     ? DEFAULT_FRONTEND_URL
     : normalized.url;
 }

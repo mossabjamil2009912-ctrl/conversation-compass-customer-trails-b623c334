@@ -1,5 +1,10 @@
 # Application import
 
+## Published redirect correction
+
+- [ ] Use the published URL for frontend and update defaults; repair saved preview destinations without redirecting preview visits.
+- [ ] Verify redirect regression tests and the running site, then re-publish.
+
 ## Station screen changes
 
 - [x] Match production meters and remove flashing card borders.
