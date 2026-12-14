@@ -2,8 +2,9 @@
 
 ## Published redirect correction
 
-- [ ] Use the published URL for frontend and update defaults; repair saved preview destinations without redirecting preview visits.
-- [ ] Verify redirect regression tests and the running site, then re-publish.
+- [x] Use the published URL for frontend and update defaults; repair saved preview destinations without redirecting preview visits.
+- [x] Verify eight redirect/address regression tests and phone home, then request re-publication.
+- [ ] Confirm the newly deployed published site opens without redirecting (deployment requested).
 
 ## Station screen changes
 
