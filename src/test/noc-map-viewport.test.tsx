@@ -2,24 +2,56 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { act } from "react";
 import { afterEach, expect, it, vi } from "vitest";
 import { NocMapViewport } from "@/components/monitoring/NocMapViewport";
-afterEach(() => { cleanup(); vi.useRealTimers(); });
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
 it("accepts arbitrary terrain colors independently of station-point colors", () => {
-  render(<NocMapViewport><span>صنعاء</span></NocMapViewport>);
-  fireEvent.keyDown(screen.getByRole("region",{name:"تحريك خريطة اليمن"}),{key:"Enter"});
-  fireEvent.change(screen.getByLabelText("أي لون للخريطة"),{target:{value:"#8537ab"}});
-  expect(screen.getByLabelText("خريطة المدن")).toHaveAttribute("data-map-palette","custom");
-  expect(screen.getByLabelText("خريطة المدن").style.getPropertyValue("--noc-map-color")).toBe("#8537ab");
-  expect(screen.getByLabelText("خريطة المدن")).toHaveAttribute("data-point-color","red");
+  render(
+    <NocMapViewport>
+      <span>صنعاء</span>
+    </NocMapViewport>,
+  );
+  fireEvent.keyDown(screen.getByRole("region", { name: "تحريك خريطة اليمن" }), { key: "Enter" });
+  fireEvent.change(screen.getByLabelText("أي لون للخريطة"), { target: { value: "#8537ab" } });
+  expect(screen.getByLabelText("خريطة المدن")).toHaveAttribute("data-map-palette", "custom");
+  expect(screen.getByLabelText("خريطة المدن").style.getPropertyValue("--noc-map-color")).toBe(
+    "#8537ab",
+  );
+  expect(screen.getByLabelText("خريطة المدن")).toHaveAttribute("data-point-color", "red");
 });
 it("anchors normalized wheel zoom at the cursor and prevents page scrolling", () => {
-  render(<NocMapViewport><span>صنعاء</span></NocMapViewport>);
-  const region=screen.getByRole("region",{name:"تحريك خريطة اليمن"});
-  Object.defineProperty(region,"offsetWidth",{value:500});Object.defineProperty(region,"offsetHeight",{value:300});
-  vi.spyOn(region,"getBoundingClientRect").mockReturnValue({left:0,top:0,width:500,height:300,right:500,bottom:300,x:0,y:0,toJSON:()=>({})});
-  const event=new WheelEvent("wheel",{deltaY:-100,clientX:400,clientY:150,bubbles:true,cancelable:true});
-  act(()=>region.dispatchEvent(event));
+  render(
+    <NocMapViewport>
+      <span>صنعاء</span>
+    </NocMapViewport>,
+  );
+  const region = screen.getByRole("region", { name: "تحريك خريطة اليمن" });
+  Object.defineProperty(region, "offsetWidth", { value: 500 });
+  Object.defineProperty(region, "offsetHeight", { value: 300 });
+  vi.spyOn(region, "getBoundingClientRect").mockReturnValue({
+    left: 0,
+    top: 0,
+    width: 500,
+    height: 300,
+    right: 500,
+    bottom: 300,
+    x: 0,
+    y: 0,
+    toJSON: () => ({}),
+  });
+  const event = new WheelEvent("wheel", {
+    deltaY: -100,
+    clientX: 400,
+    clientY: 150,
+    bubbles: true,
+    cancelable: true,
+  });
+  act(() => region.dispatchEvent(event));
   expect(event.defaultPrevented).toBe(true);
-  expect(screen.getByTestId("noc-map-layer").style.transform).toContain(`translate(${150-150*Math.exp(.15)}px, 0px) scale(${Math.exp(.15)})`);
+  expect(screen.getByTestId("noc-map-layer").style.transform).toContain(
+    `translate(${150 - 150 * Math.exp(0.15)}px, 0px) scale(${Math.exp(0.15)})`,
+  );
 });
 it("zooms within limits and resets the map", () => {
   render(
@@ -43,7 +75,11 @@ it("zooms within limits and resets the map", () => {
 });
 it("opens tools only after a stationary long press and allows hiding them", () => {
   vi.useFakeTimers();
-  render(<NocMapViewport><span>صنعاء</span></NocMapViewport>);
+  render(
+    <NocMapViewport>
+      <span>صنعاء</span>
+    </NocMapViewport>,
+  );
   const region = screen.getByRole("region", { name: "تحريك خريطة اليمن" });
   region.setPointerCapture = vi.fn();
   expect(screen.queryByRole("button", { name: "تكبير الخريطة" })).toBeNull();
@@ -81,7 +117,11 @@ it("moves with keyboard and resets both position and zoom", () => {
   });
 });
 it("allows moving beyond the original map width and height", () => {
-  render(<NocMapViewport><span>صنعاء</span></NocMapViewport>);
+  render(
+    <NocMapViewport>
+      <span>صنعاء</span>
+    </NocMapViewport>,
+  );
   const region = screen.getByRole("region", { name: "تحريك خريطة اليمن" });
   Object.defineProperty(region, "offsetWidth", { value: 100 });
   Object.defineProperty(region, "offsetHeight", { value: 60 });

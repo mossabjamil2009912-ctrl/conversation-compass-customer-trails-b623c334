@@ -8,7 +8,6 @@ import { initialNocView } from "./NocEditable";
 import { NocEditable } from "./NocEditable";
 import mapImg from "@/assets/yemen-transparent.png.asset.json";
 
-
 type Summary = ReturnType<typeof nocSummary>;
 type Row = Summary["rows"][number];
 
@@ -194,7 +193,10 @@ export function NocShowcase({
   const [cityColor, setCityColor] = useState("#ffffff");
   const [page, setPage] = useState(0);
   const [editing, setEditingCount] = useState(0);
-  const setEditing = useCallback((open: boolean) => setEditingCount(n => Math.max(0, n + (open ? 1 : -1))), []);
+  const setEditing = useCallback(
+    (open: boolean) => setEditingCount((n) => Math.max(0, n + (open ? 1 : -1))),
+    [],
+  );
   const [playing, setPlaying] = useState(false);
   const current = pages.length ? page % pages.length : 0;
   useEffect(() => {
@@ -224,26 +226,32 @@ export function NocShowcase({
       <div className="noc-show-scroll">
         <section className="noc-show" aria-label="عرض المحطات العاملة">
           <div className="noc-show-clock">
-            <NocEditable name="Live" onEditingChange={setEditing}><span className={live ? "noc-live is-on" : "noc-live"}>Live</span></NocEditable>
-            <NocEditable name="الوقت" onEditingChange={setEditing}><time dir="ltr">
-              {new Intl.DateTimeFormat("en-GB", {
-                timeZone: "Asia/Aden",
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit",
-              }).format(clock)}
-            </time></NocEditable>
+            <NocEditable name="Live" onEditingChange={setEditing}>
+              <span className={live ? "noc-live is-on" : "noc-live"}>Live</span>
+            </NocEditable>
+            <NocEditable name="الوقت" onEditingChange={setEditing}>
+              <time dir="ltr">
+                {new Intl.DateTimeFormat("en-GB", {
+                  timeZone: "Asia/Aden",
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  second: "2-digit",
+                }).format(clock)}
+              </time>
+            </NocEditable>
           </div>
           <div className="noc-show-top">
-            <NocEditable name="القدرة الإنتاجية اللحظية" onEditingChange={setEditing}><article className="noc-glass noc-show-total">
-              <span>
-                <Zap size={34} className="noc-bolt" /> القدرة الإنتاجية اللحظية
-              </span>
-              <strong>
-                <bdi>{summary.pv == null ? "—" : total.toFixed(2)}</bdi> <small>MW</small>
-              </strong>
-              <em>طاقة مستدامة .. لحياة أفضل</em>
-            </article></NocEditable>
+            <NocEditable name="القدرة الإنتاجية اللحظية" onEditingChange={setEditing}>
+              <article className="noc-glass noc-show-total">
+                <span>
+                  <Zap size={34} className="noc-bolt" /> القدرة الإنتاجية اللحظية
+                </span>
+                <strong>
+                  <bdi>{summary.pv == null ? "—" : total.toFixed(2)}</bdi> <small>MW</small>
+                </strong>
+                <em>طاقة مستدامة .. لحياة أفضل</em>
+              </article>
+            </NocEditable>
             <NocMapViewport>
               <img
                 src={mapImg.url}
@@ -264,50 +272,96 @@ export function NocShowcase({
                     style={{ left: `${x}%`, top: `${(y - 12.5) / 0.75}%` }}
                   >
                     <i />
-                    <NocCityLabel name={name} color={cityColor} onColorChange={setCityColor} onEditingChange={setEditing} />
+                    <NocCityLabel
+                      name={name}
+                      color={cityColor}
+                      onColorChange={setCityColor}
+                      onEditingChange={setEditing}
+                    />
                   </span>
                 );
               })}
             </NocMapViewport>
-            <NocEditable name="إنتاج الطاقة اليوم" onEditingChange={setEditing}><article className="noc-glass noc-show-total noc-show-daily">
-              <span><Sun size={34} className="noc-bolt" /> إنتاج الطاقة اليوم</span>
-              <strong><bdi>{summary.daily == null ? "—" : (summary.daily / 1000).toFixed(2)}</bdi> <small>MWh</small></strong>
-              <em>{summary.daily == null ? "لا توجد قراءات اليوم" : "طاقة مستدامة .. لحياة أفضل"}</em>
-            </article></NocEditable>
+            <NocEditable name="إنتاج الطاقة اليوم" onEditingChange={setEditing}>
+              <article className="noc-glass noc-show-total noc-show-daily">
+                <span>
+                  <Sun size={34} className="noc-bolt" /> إنتاج الطاقة اليوم
+                </span>
+                <strong>
+                  <bdi>{summary.daily == null ? "—" : (summary.daily / 1000).toFixed(2)}</bdi>{" "}
+                  <small>MWh</small>
+                </strong>
+                <em>
+                  {summary.daily == null ? "لا توجد قراءات اليوم" : "طاقة مستدامة .. لحياة أفضل"}
+                </em>
+              </article>
+            </NocEditable>
           </div>
-          <div className="noc-show-cards" aria-label="المحطات العاملة المعروضة" style={{ gridTemplateColumns: `repeat(${cardCount}, minmax(0, 1fr))` }}>
+          <div
+            className="noc-show-cards"
+            aria-label="المحطات العاملة المعروضة"
+            style={{ gridTemplateColumns: `repeat(${cardCount}, minmax(0, 1fr))` }}
+          >
             {Array.from({ length: cardCount }, (_, index) => {
               const s = cards[index];
-              return <NocEditable key={index} name={`بطاقة المحطة ${index + 1}`} onEditingChange={setEditing} sharedView={cardView} onViewChange={setCardView} stretch>{s ? <article className={`noc-glass noc-show-card station-${s.brand}`}>
-                <header>
-                  <MapPin size={18} />
-                  <h3>{s.name}</h3>
-                  {s.vital && <ShieldCheck size={16} />}
-                </header>
-                <NocEditable name={`مخطط التدفق ${index + 1}`} onEditingChange={setEditing} sharedView={flowView} onViewChange={setFlowView} stretch><button
-                  type="button"
-                  className={`noc-show-flow station-screen station-view station-${s.brand}`}
-                  aria-label={`تكبير مخطط ${s.name}`}
-                  onClick={() => onFocus(s.id)}
+              return (
+                <NocEditable
+                  key={index}
+                  name={`بطاقة المحطة ${index + 1}`}
+                  onEditingChange={setEditing}
+                  sharedView={cardView}
+                  onViewChange={setCardView}
+                  stretch
                 >
-                  <PowerFlow
-                    compact
-                    pvKw={s.pv}
-                    loadKw={s.load}
-                    gridKw={s.fresh ? (s.reading?.grid_kw ?? null) : null}
-                    batteryKw={s.fresh ? (s.reading?.battery_kw ?? null) : null}
-                    genKw={null}
-                    soc={s.reading?.soc ?? null}
-                    updatedAt={s.reading?.ts ?? null}
-                  />
-                </button></NocEditable>
-                <footer>
-                  <span className="noc-show-online">
-                    <i /> {s.fresh ? "تعمل" : "تعمل حسب آخر قراءة"}
-                  </span>
-                  <NocCityLabel name={s.city || "مدينة غير مصنفة"} color={cityColor} onColorChange={setCityColor} onEditingChange={setEditing} />
-                </footer>
-              </article> : <article style={{ display: "none" }} />}</NocEditable>;
+                  {s ? (
+                    <article className={`noc-glass noc-show-card station-${s.brand}`}>
+                      <header>
+                        <MapPin size={18} />
+                        <h3>{s.name}</h3>
+                        {s.vital && <ShieldCheck size={16} />}
+                      </header>
+                      <NocEditable
+                        name={`مخطط التدفق ${index + 1}`}
+                        onEditingChange={setEditing}
+                        sharedView={flowView}
+                        onViewChange={setFlowView}
+                        stretch
+                      >
+                        <button
+                          type="button"
+                          className={`noc-show-flow station-screen station-view station-${s.brand}`}
+                          aria-label={`تكبير مخطط ${s.name}`}
+                          onClick={() => onFocus(s.id)}
+                        >
+                          <PowerFlow
+                            compact
+                            pvKw={s.pv}
+                            loadKw={s.load}
+                            gridKw={s.fresh ? (s.reading?.grid_kw ?? null) : null}
+                            batteryKw={s.fresh ? (s.reading?.battery_kw ?? null) : null}
+                            genKw={null}
+                            soc={s.reading?.soc ?? null}
+                            updatedAt={s.reading?.ts ?? null}
+                          />
+                        </button>
+                      </NocEditable>
+                      <footer>
+                        <span className="noc-show-online">
+                          <i /> {s.fresh ? "تعمل" : "تعمل حسب آخر قراءة"}
+                        </span>
+                        <NocCityLabel
+                          name={s.city || "مدينة غير مصنفة"}
+                          color={cityColor}
+                          onColorChange={setCityColor}
+                          onEditingChange={setEditing}
+                        />
+                      </footer>
+                    </article>
+                  ) : (
+                    <article style={{ display: "none" }} />
+                  )}
+                </NocEditable>
+              );
             })}
             {!cards.length && (
               <p className="noc-show-empty">
@@ -331,23 +385,24 @@ export function NocShowcase({
                   }}
                 />
               ))}
-
             </div>
           )}
-          <NocEditable name="شريط التنبيهات" onEditingChange={setEditing}><div className={`noc-show-ticker ${critical.length ? "is-alert" : ""}`} role="status">
-            <b>
-              <TriangleAlert size={22} /> تنبيهات هامة
-            </b>
-            <div>
-              <span>
-                {critical.length
-                  ? critical
-                      .map((s) => `توقف ${s.name}${s.city ? ` · ${s.city}` : ""}`)
-                      .join("   ◆   ")
-                  : `${working.length} محطة تعمل الآن   ◆   استقرار أداء المحطات   ◆   نحو مستقبل بالطاقة النظيفة`}
-              </span>
+          <NocEditable name="شريط التنبيهات" onEditingChange={setEditing}>
+            <div className={`noc-show-ticker ${critical.length ? "is-alert" : ""}`} role="status">
+              <b>
+                <TriangleAlert size={22} /> تنبيهات هامة
+              </b>
+              <div>
+                <span>
+                  {critical.length
+                    ? critical
+                        .map((s) => `توقف ${s.name}${s.city ? ` · ${s.city}` : ""}`)
+                        .join("   ◆   ")
+                    : `${working.length} محطة تعمل الآن   ◆   استقرار أداء المحطات   ◆   نحو مستقبل بالطاقة النظيفة`}
+                </span>
+              </div>
             </div>
-          </div></NocEditable>
+          </NocEditable>
         </section>
       </div>
     </>
