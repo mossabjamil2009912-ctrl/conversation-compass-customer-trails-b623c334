@@ -2,10 +2,10 @@
 
 ## Station screen changes
 
-- [ ] Match production meters and remove flashing card borders.
-- [ ] Add synchronized card and independent flow stretching with edge handles.
-- [ ] Add arbitrary map/city colors and remove the separate rotation-stop button.
-- [ ] Verify station editing rules, rotation and desktop/phone presentation.
+- [x] Match production meters and remove flashing card borders.
+- [x] Add synchronized card and independent flow stretching with edge handles.
+- [x] Add arbitrary map/city colors and remove the separate rotation-stop button.
+- [x] Verify station editing rules, rotation and desktop/phone presentation; 754 tests passed and browser verified edge dragging and city long press.
 
 - [x] Restore source schema in Lovable Cloud.
 - [x] Transfer all repository assets and rewrite source media URLs.
