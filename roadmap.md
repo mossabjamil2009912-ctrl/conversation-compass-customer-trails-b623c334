@@ -1,5 +1,12 @@
 # Application import
 
+## Station screen changes
+
+- [x] Match production meters and remove flashing card borders.
+- [x] Add synchronized card and independent flow stretching with edge handles.
+- [x] Add arbitrary map/city colors and remove the separate rotation-stop button.
+- [x] Verify station editing rules, rotation and desktop/phone presentation; 754 tests passed and browser verified edge dragging and city long press.
+
 - [x] Restore source schema in Lovable Cloud.
 - [x] Transfer all repository assets and rewrite source media URLs.
 - [x] Pass application checks and all 749 tests; check home, administrator entry, imported customer list and station wallboard.
