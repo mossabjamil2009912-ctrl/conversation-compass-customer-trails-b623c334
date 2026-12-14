@@ -8,7 +8,7 @@ const initial = initialNocView;
 /** Keep the original grid element, transforming its presentation only for this viewing session. */
 export function NocEditable({ name, children, onEditingChange, sharedView, onViewChange, stretch = false }: {
   name: string;
-  children: ReactElement<HTMLAttributes<HTMLElement> & RefAttributes<HTMLElement> & { "data-noc-editable"?: string }>;
+  children: ReactElement<HTMLAttributes<HTMLElement> & RefAttributes<HTMLElement> & { "data-noc-editable"?: string; "data-testid"?: string }>;
   onEditingChange?: (open: boolean) => void;
   sharedView?: NocView;
   onViewChange?: (view: NocView) => void;
@@ -63,6 +63,7 @@ export function NocEditable({ name, children, onEditingChange, sharedView, onVie
     {cloneElement(children, {
       ref: (node: HTMLElement | null) => { element.current = node; },
       "data-noc-editable": name,
+      "data-testid": name,
       "aria-label": children.props["aria-label"] ?? name,
       tabIndex: children.props.tabIndex ?? 0,
       className: `${children.props.className ?? ""} noc-editable${open ? " is-editing" : ""}`,

@@ -109,7 +109,7 @@ describe("station rotation", () => {
     fireEvent.change(screen.getByLabelText("عرض بطاقة المحطة 1"), {target:{value:"125"}});
     fireEvent.change(screen.getByLabelText("ارتفاع بطاقة المحطة 1"), {target:{value:"140"}});
     for(let i=1;i<=4;i++) expect(screen.getByLabelText(`بطاقة المحطة ${i}`)).toHaveStyle({transform:"translate(0px, 0px) scale(1) scale(1.25, 1.4)"});
-    expect(screen.getByLabelText("مخطط التدفق 1")).not.toHaveStyle({transform:"translate(0px, 0px) scale(1) scale(1.25, 1.4)"});
+    expect(screen.getByTestId("مخطط التدفق 1")).not.toHaveStyle({transform:"translate(0px, 0px) scale(1) scale(1.25, 1.4)"});
     fireEvent.click(screen.getByRole("button", {name:"إنهاء التعديل"}));
     advance(10000);
     expect(screen.getByRole("heading", {name:"محطة 5"})).toBeInTheDocument();
@@ -117,17 +117,17 @@ describe("station rotation", () => {
   });
   it("shares flow stretching without opening or resizing the containing cards", () => {
     show();
-    fireEvent.keyDown(screen.getByLabelText("مخطط التدفق 1"), {key:"Enter"});
+    fireEvent.keyDown(screen.getByTestId("مخطط التدفق 1"), {key:"Enter"});
     expect(screen.getAllByRole("dialog")).toHaveLength(1);
     fireEvent.change(screen.getByLabelText("عرض مخطط التدفق 1"), {target:{value:"160"}});
     for(let i=1;i<=4;i++) {
-      expect(screen.getByLabelText(`مخطط التدفق ${i}`)).toHaveStyle({transform:"translate(0px, 0px) scale(1) scale(1.6, 1)"});
+      expect(screen.getByTestId(`مخطط التدفق ${i}`)).toHaveStyle({transform:"translate(0px, 0px) scale(1) scale(1.6, 1)"});
       expect(screen.getByLabelText(`بطاقة المحطة ${i}`).style.transform).toBe("");
     }
     advance(20000);
     expect(screen.getByRole("heading", {name:"محطة 1"})).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", {name:"إعادة الحجم والمكان"}));
-    expect(screen.getByLabelText("مخطط التدفق 2").style.transform).toBe("");
+    expect(screen.getByTestId("مخطط التدفق 2").style.transform).toBe("");
   });
   it("does not rotate while the wallboard is paused", () => {
     show(true);
