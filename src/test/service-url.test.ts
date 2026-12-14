@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { DEFAULT_FRONTEND_URL, LEGACY_FRONTEND_HOSTS } from "../lib/server-url-rules";
+import { DEFAULT_FRONTEND_URL, LEGACY_FRONTEND_HOSTS, resolveFrontendUrl } from "../lib/server-url-rules";
 import { DEFAULT_SERVICE_URL, getServiceUrl, SERVICE_URL_KEY } from "../lib/manual-update";
 
 describe("Published service address", () => {
@@ -19,5 +19,12 @@ describe("Published service address", () => {
   it("preserves a separately configured service", () => {
     localStorage.setItem(SERVICE_URL_KEY, "https://custom.example.org");
     expect(getServiceUrl()).toBe("https://custom.example.org");
+  });
+  it("resolves the imported backup's frontend address without changing its stored value", () => {
+    const imported = "https://conversation-compass-customer-trails.lovable.app";
+    expect(resolveFrontendUrl(imported)).toBe(DEFAULT_FRONTEND_URL);
+    expect(imported).toBe("https://conversation-compass-customer-trails.lovable.app");
+    expect(resolveFrontendUrl("https://custom.example.org")).toBe("https://custom.example.org");
+    expect(resolveFrontendUrl(null)).toBe(DEFAULT_FRONTEND_URL);
   });
 });

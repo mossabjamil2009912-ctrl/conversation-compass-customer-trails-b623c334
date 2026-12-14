@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { N8N_URL, DEFAULT_FRONTEND_URL, normalizeServerUrl } from "@/lib/server-url-rules";
+import { N8N_URL, DEFAULT_FRONTEND_URL, normalizeServerUrl, resolveFrontendUrl } from "@/lib/server-url-rules";
 
 const flowCode = () => process.env["FLOW_PIN"] || "2027";
 export const verifyFlowPin = createServerFn({ method: "POST" })
@@ -1416,8 +1416,7 @@ async function readFrontendUrl() {
     .select("text_value")
     .eq("key", "frontend_url")
     .maybeSingle();
-  const n = data?.text_value ? normalizeServerUrl(data.text_value) : null;
-  return n?.ok ? n.url : DEFAULT_FRONTEND_URL;
+  return resolveFrontendUrl(data?.text_value);
 }
 
 async function probe(url: string) {

@@ -2,9 +2,10 @@
 
 - [x] Restore source schema in Lovable Cloud.
 - [x] Transfer all repository assets and rewrite source media URLs.
-- [x] Pass application checks and all 743 tests; check home, administrator entry, and customer system selection.
+- [x] Pass application checks and all 749 tests; check home, administrator entry, imported customer list and station wallboard.
 - [x] Restore all 181 bundled product records.
-- [ ] Merge the uploaded ACTES backup, adding missing records without replacing existing records (6,736 source rows inspected; waiting on consent to retain private rows in migration history).
+- [x] Merge the uploaded ACTES backup without replacing existing records; verify 6,736 rows across 36 tables and transactional preservation checks.
+- [ ] Recover missing source station records only if supplied (nine source readings/totals/alerts already reference absent stations; retained unchanged).
 - [ ] Migrate existing users to Cloud accounts and verify access (waiting on user emails, original IDs, and memberships).
 - [ ] Restore private storage bytes not bundled in the repository (waiting on file export).
 - [ ] Verify retained external services, protected workflows, and schedules (waiting on service credentials and publishing).

@@ -36,3 +36,4 @@ use the editor.
 - Preserve external endpoint paths and verify callers in handlers so integrations can be cut over safely.
 - Keep imported secrets out of source; unavailable credentials and record exports remain tracked in the migration ledger.
 - Prepare approved backup data migrations offline in scripts/actes-backup.ts with insert-only conflicts and transactional preservation checks, so source dump commands cannot alter the live schema or existing records.
+- Resolve known source-project frontend hosts to this project's default at read time, preserving imported settings while preventing redirects to the source app.

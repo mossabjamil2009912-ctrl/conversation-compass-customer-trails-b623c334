@@ -15,6 +15,13 @@
       "when": 1797279062482,
       "tag": "0001_restore_station_card_visibility",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797279932801,
+      "tag": "0002_merge_actes_backup_missing_records",
+      "breakpoints": true
     }
   ]
 }
