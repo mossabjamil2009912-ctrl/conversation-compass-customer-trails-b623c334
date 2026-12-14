@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Import architecture
+
+- Keep the imported ACTES screens and shared UI in their source structure so future changes preserve the complete experience.
+- Use this project’s generated Lovable Cloud clients; never copy another project’s Cloud integration or asset pointers.
+- Preserve external endpoint paths and verify callers in handlers so integrations can be cut over safely.
+- Keep imported secrets out of source; unavailable credentials and record exports remain tracked in the migration ledger.
