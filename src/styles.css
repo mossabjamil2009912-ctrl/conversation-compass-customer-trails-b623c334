@@ -2525,3 +2525,4 @@ body:has(.noc-tv) {
 .noc-resize-handle.edge-se { left:100%;top:100%;cursor:nwse-resize; }
 .noc-resize-handle.edge-sw { left:0;top:100%;cursor:nesw-resize; }
 .noc-show-card:has(.noc-show-flow.is-editing) { overflow: visible; }
+.noc-show-card header, .noc-show-card footer { position: relative; z-index: 7; }
