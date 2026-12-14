@@ -103,6 +103,32 @@ describe("station rotation", () => {
     advance(20000);
     expect(screen.getByRole("heading", {name:"محطة 5"})).toBeInTheDocument();
   });
+  it("shares card stretching across every slot and subsequent page independently of flow", () => {
+    show();
+    fireEvent.keyDown(screen.getByLabelText("بطاقة المحطة 1"), {key:"Enter"});
+    fireEvent.change(screen.getByLabelText("عرض بطاقة المحطة 1"), {target:{value:"125"}});
+    fireEvent.change(screen.getByLabelText("ارتفاع بطاقة المحطة 1"), {target:{value:"140"}});
+    for(let i=1;i<=4;i++) expect(screen.getByLabelText(`بطاقة المحطة ${i}`)).toHaveStyle({transform:"translate(0px, 0px) scale(1) scale(1.25, 1.4)"});
+    expect(screen.getByLabelText("مخطط التدفق 1")).not.toHaveStyle({transform:"translate(0px, 0px) scale(1) scale(1.25, 1.4)"});
+    fireEvent.click(screen.getByRole("button", {name:"إنهاء التعديل"}));
+    advance(10000);
+    expect(screen.getByRole("heading", {name:"محطة 5"})).toBeInTheDocument();
+    expect(screen.getByLabelText("بطاقة المحطة 1")).toHaveStyle({transform:"translate(0px, 0px) scale(1) scale(1.25, 1.4)"});
+  });
+  it("shares flow stretching without opening or resizing the containing cards", () => {
+    show();
+    fireEvent.keyDown(screen.getByLabelText("مخطط التدفق 1"), {key:"Enter"});
+    expect(screen.getAllByRole("dialog")).toHaveLength(1);
+    fireEvent.change(screen.getByLabelText("عرض مخطط التدفق 1"), {target:{value:"160"}});
+    for(let i=1;i<=4;i++) {
+      expect(screen.getByLabelText(`مخطط التدفق ${i}`)).toHaveStyle({transform:"translate(0px, 0px) scale(1) scale(1.6, 1)"});
+      expect(screen.getByLabelText(`بطاقة المحطة ${i}`).style.transform).toBe("");
+    }
+    advance(20000);
+    expect(screen.getByRole("heading", {name:"محطة 1"})).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", {name:"إعادة الحجم والمكان"}));
+    expect(screen.getByLabelText("مخطط التدفق 2").style.transform).toBe("");
+  });
   it("does not rotate while the wallboard is paused", () => {
     show(true);
     advance(20000);
@@ -131,4 +157,17 @@ it("groups locality labels by governorate without changing station names", () =>
     "الحديدة",
   ]);
   expect(screen.getByRole("heading", { name: "محطة 1" })).toBeInTheDocument();
+});
+
+it("changes all city labels from white to an arbitrary color without editing cards", () => {
+  const sample=stations.slice(0,4).map((s,i)=>({...s,city:i%2?"إب":"صنعاء"}));
+  render(<NocShowcase summary={nocSummary(sample,now)} paused live onFocus={()=>{}} />);
+  const labels=document.querySelectorAll<HTMLElement>("[data-noc-city]");
+  labels.forEach(label=>expect(label).toHaveStyle({color:"#ffffff"}));
+  const first=labels[0]; if(!first) throw new Error("Missing city label");
+  fireEvent.keyDown(first,{key:"Enter"});
+  fireEvent.change(screen.getByLabelText("لون جميع أسماء المدن"),{target:{value:"#a137bc"}});
+  document.querySelectorAll("[data-noc-city]").forEach(label=>expect(label).toHaveStyle({color:"#a137bc"}));
+  expect(screen.getAllByRole("dialog")).toHaveLength(1);
+  expect(screen.getByLabelText("بطاقة المحطة 1").style.transform).toBe("");
 });

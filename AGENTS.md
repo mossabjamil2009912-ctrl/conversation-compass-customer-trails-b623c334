@@ -37,3 +37,5 @@ use the editor.
 - Keep imported secrets out of source; unavailable credentials and record exports remain tracked in the migration ledger.
 - Prepare approved backup data migrations offline in scripts/actes-backup.ts with insert-only conflicts and transactional preservation checks, so source dump commands cannot alter the live schema or existing records.
 - Resolve known source-project frontend hosts to this project's default at read time, preserving imported settings while preventing redirects to the source app.
+- Keep wallboard card and flow geometry in separate shared session states in NocShowcase; nested edit targets own their gestures so changes propagate without resizing the wrong group.
+- Use NocCityLabel for shared city-name color selection and isolate its long press from map/card gestures; presentation changes remain session-only.
