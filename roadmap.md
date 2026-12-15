@@ -78,6 +78,8 @@
 
 ## Editable wallboard ticker
 
+- [x] Add shared font family, size and bold controls; verified long press, settings, desktop/phone live sync, reload persistence and original reset, with 35 focused tests passing.
+
 - [x] Slow the ticker by default, add shared long-press speed controls and remove the title warning icon; verified desktop/phone speed changes, reload persistence, slow reset and pause, with 34 focused tests passing.
 
 - [x] Replace the ticker title with شركة أكتس and share editable title/text from settings.

@@ -7,6 +7,20 @@ import {
   nocTickerDuration,
 } from "@/lib/noc-presentation";
 describe("shared wallboard appearance", () => {
+  it("shares ticker font, size and bold independently from copy and speed", () => {
+    const saved = mergeNocPresentation({ tickerSpeed: 0.25 }, {
+      tickerFont: "serif", tickerFontSize: 28, tickerBold: true,
+    });
+    const restored = mergeNocPresentation(saved);
+    expect(restored.tickerFont).toBe("serif");
+    expect(restored.tickerFontSize).toBe(28);
+    expect(restored.tickerBold).toBe(true);
+    expect(restored.tickerSpeed).toBe(0.25);
+    expect(restored.tickerText).toBe(defaultNocPresentation.tickerText);
+    expect(nocPresentationPatchSchema.safeParse({ tickerFont: "unknown" }).success).toBe(false);
+    expect(nocPresentationPatchSchema.safeParse({ tickerFontSize: 11 }).success).toBe(false);
+    expect(nocPresentationPatchSchema.safeParse({ tickerFontSize: 37 }).success).toBe(false);
+  });
   it("defaults to slow ticker motion and persists speed without changing copy", () => {
     expect(mergeNocPresentation({}).tickerSpeed).toBe(0.5);
     const saved = mergeNocPresentation({ tickerTitle: "شركة أكتس" }, { tickerSpeed: 0.25 });
