@@ -138,9 +138,20 @@ describe("shared wallboard appearance", () => {
 describe("wallboard ticker points", () => {
   it("splits the approved copy into separate points and names the storage agencies", () => {
     const points = nocTickerPoints(defaultNocPresentation.tickerText);
-    expect(points).toHaveLength(9);
+    expect(points).toHaveLength(10);
     expect(points.every((point) => point.trim().length > 0)).toBe(true);
     expect(points.some((point) => point.includes("وكالات معتمدة لـ Pylontech و HiTHIUM"))).toBe(true);
     expect(points.some((point) => point.includes("نبذة عن الشركة"))).toBe(false);
+  });
+
+  it("states the digital engineering applications and the sectors they serve", () => {
+    const points = nocTickerPoints(defaultNocPresentation.tickerText);
+    const digital = points.find((point) => point.includes("تمتاز شركة أكتس بتطبيقات وحلول رقمية"));
+    if (!digital) throw new Error("missing digital applications point");
+    expect(digital).toContain("للمنظومة الأنسب لاحتياجك الفعلي");
+    expect(digital).toContain("مخططات هندسية (SLD)");
+    expect(digital).toContain("دراسات الجدوى الاقتصادية وتحليل الأداء السنوي");
+    expect(digital).toContain("السكنية، التجارية، الصناعية، الزراعية، والمنشآت الصحية");
+    expect(points.some((point) => point.includes("المراقبة السحابية والدعم الفني الذكي"))).toBe(true);
   });
 });
