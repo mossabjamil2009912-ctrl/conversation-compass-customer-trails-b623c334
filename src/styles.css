@@ -2190,9 +2190,7 @@ body:has(.noc-screen) .app-watermark {
   width: 36rem;
   height: auto;
   margin-inline-start: 1.25rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.5rem;
-  background: white;
+  background: transparent;
 }
 .noc-show-ticker .noc-ticker-point::before {
   content: "◆";
