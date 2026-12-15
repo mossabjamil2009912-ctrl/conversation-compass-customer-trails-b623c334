@@ -105,4 +105,4 @@
 
 - [x] Move shared-display synchronization status into settings only and remove its long-press copy.
 - [x] Give wallboard energy particles a contrasting white fill and dark outline without altering paths or telemetry.
-- [ ] Verify settings-only status and distinct particle colors on desktop and Android.
+- [x] Verify desktop/Android settings-only status and contrasting fills/outlines for 20 actual particles in the running app; 37 focused tests passed.
