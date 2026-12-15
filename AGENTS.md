@@ -58,3 +58,4 @@ use the editor.
 - Gate all fleet polls with the service-only atomic telemetry reservation and persist per-account Deye rate-limit cooldowns; retain valid tokens on throttling and never rediscover unknown station owners for each reading, preventing retry storms without animating stale data.
 
 - Keep NOC edit permission device-local in an expiring encrypted server session verified against server-only secrets; gate every wallboard write and gesture while preserving public viewing and existing shared appearance.
+- Keep station transitions in shared presentation settings with protected selection and isolated previews; animate only the inner cards on page changes, leaving editable geometry and real telemetry untouched, and honor reduced motion.

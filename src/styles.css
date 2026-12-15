@@ -2011,6 +2011,24 @@ body:has(.noc-screen) .app-watermark {
   gap: 0.8rem;
   opacity: 1;
 }
+.noc-transition-preview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .7rem;
+  padding: 1.2rem .5rem;
+  overflow: hidden;
+}
+.noc-transition-preview > div {
+  display: grid;
+  gap: .7rem;
+  padding: 1.2rem .5rem;
+  border: 1px solid var(--noc-card-border, var(--primary));
+  border-radius: .6rem;
+  background: var(--card);
+  color: var(--foreground);
+  text-align: center;
+}
+.noc-transition-preview span { font-size: .7rem; color: var(--muted-foreground); }
 @keyframes noc-cards-in {
   from {
     opacity: 0;

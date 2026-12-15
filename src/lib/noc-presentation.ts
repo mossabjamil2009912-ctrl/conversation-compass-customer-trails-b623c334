@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { approvedNocTickerText } from "./noc-ticker";
+import { nocTransitionNames } from "./noc-transitions";
 const coordinate = z.number().finite().min(-20000).max(20000);
 export const nocViewSchema = z
   .object({
@@ -20,6 +21,7 @@ export const nocTickerFonts = {
 export const nocPresentationSchema = z
   .object({
     cardCount: z.number().int().min(3).max(6),
+    stationTransition: z.enum(nocTransitionNames),
     tickerTitle: z.string().trim().min(1).max(120),
     tickerText: z.string().trim().min(1).max(10000),
     tickerSpeed: z.number().min(0.25).max(2),
@@ -72,6 +74,7 @@ export type NocPresentationPatch = Partial<NocPresentation>;
 const view = { x: 0, y: 0, scale: 1, width: 1, height: 1 };
 export const defaultNocPresentation: NocPresentation = {
   cardCount: 4,
+  stationTransition: "cascade",
   tickerTitle: "شركة أكتس",
   tickerText: approvedNocTickerText,
   tickerSpeed: 0.5,
