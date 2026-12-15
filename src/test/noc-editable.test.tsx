@@ -4,6 +4,7 @@ import { NocEditable } from "@/components/monitoring/NocEditable";
 import { NocShowcase } from "@/components/monitoring/NocShowcase";
 import { nocSummary } from "@/lib/noc";
 vi.mock("@/components/monitoring/station/PowerFlow", () => ({ PowerFlow: () => null }));
+vi.mock("@/components/monitoring/NocEditAccess", () => ({ useNocEditAccess: () => ({ enabled: true }) }));
 afterEach(() => { cleanup(); vi.useRealTimers(); });
 it("opens after a long press, suppresses detail clicks, scales, moves and resets independently", () => {
   vi.useFakeTimers();

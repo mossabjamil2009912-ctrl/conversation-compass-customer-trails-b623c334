@@ -18,7 +18,7 @@ export function NocEditSettings() {
   const unlock = useServerFn(unlockNocEditing), lock = useServerFn(lockNocEditing);
   const [asking, setAsking] = useState(false), [password, setPassword] = useState(""), [message, setMessage] = useState("");
   const mutation = useMutation({
-    mutationFn: () => enabled ? lock() : unlock({ data: { password } }),
+    mutationFn: async () => enabled ? await lock() : await unlock({ data: { password } }),
     onSuccess: async (result) => {
       setPassword("");
       if (result.ok) {
