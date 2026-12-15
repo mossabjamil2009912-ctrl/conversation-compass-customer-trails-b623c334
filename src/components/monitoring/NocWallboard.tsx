@@ -24,6 +24,7 @@ import { nocSummary, type NocStation } from "@/lib/noc";
 import logo from "@/assets/actes-wallboard-transparent.png.asset.json";
 import { NocStationFlow } from "./NocStationFlow";
 import { NocShowcase } from "./NocShowcase";
+import { NocPresentationSync } from "./NocPresentationSync";
 import { NocEditable } from "./NocEditable";
 import { StationNameEditor } from "./StationNameEditor";
 import { NocVisibilitySettings } from "./NocVisibilitySettings";
@@ -333,7 +334,7 @@ export function NocWallboard({
           <NocVisibilitySettings stations={q.data.stations} pw={pw} />
         </section>
       )}
-      <NocShowcase summary={summary} cardCount={cardCount} paused={paused} live={live.isSuccess} onFocus={setFocused} />
+      <NocPresentationSync><NocShowcase summary={summary} cardCount={cardCount} paused={paused} live={live.isSuccess} onFocus={setFocused} /></NocPresentationSync>
       <Dialog
         open={!!selected}
         onOpenChange={(open) => {

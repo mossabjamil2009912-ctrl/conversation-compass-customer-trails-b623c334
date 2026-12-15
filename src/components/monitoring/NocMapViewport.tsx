@@ -7,6 +7,7 @@ import {
   type CSSProperties,
 } from "react";
 import { Minus, Plus, RotateCcw, X } from "lucide-react";
+import { useNocPresentationValue } from "./NocPresentationSync";
 
 type View = { x: number; y: number; scale: number };
 const initial: View = { x: 0, y: 0, scale: 1 };
@@ -15,10 +16,10 @@ const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(mi
 /** Transform image and labels together, independently from the wallboard's viewport zoom. */
 export function NocMapViewport({ children }: { children: ReactNode }) {
   const viewport = useRef<HTMLDivElement | null>(null);
-  const [customColor, setCustomColor] = useState("#ef233c");
-  const [view, setView] = useState(initial);
-  const [palette, setPalette] = useState("original");
-  const [pointColor, setPointColor] = useState("red");
+  const [customColor, setCustomColor] = useNocPresentationValue("customColor");
+  const [view, setView] = useNocPresentationValue("mapView");
+  const [palette, setPalette] = useNocPresentationValue("palette");
+  const [pointColor, setPointColor] = useNocPresentationValue("pointColor");
   const [dragging, setDragging] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
   const hold = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -46,7 +47,7 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
     };
     el.addEventListener("wheel", wheel, { passive: false });
     return () => el.removeEventListener("wheel", wheel);
-  }, []);
+  }, [setView]);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const move = (event: PointerEvent<HTMLDivElement>) => {
     if (Math.hypot(event.clientX - holdStart.current.x, event.clientY - holdStart.current.y) > 8)
@@ -204,7 +205,7 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
         <div className="noc-map-palette">
           <label>
             <span>نماذج لون الخريطة</span>
-            <select value={palette} onChange={(event) => setPalette(event.target.value)}>
+            <select value={palette} onChange={(event) => setPalette(event.target.value as typeof palette)}>
               <option value="custom">أي لون مخصص</option>
               <option value="original">اللون الحالي</option>
               <option value="solar">١ — ذهبي شمسي</option>
@@ -233,6 +234,7 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
             رمز لون الخريطة
             <input
               aria-label="رمز لون الخريطة"
+              key={customColor}
               defaultValue={customColor}
               onChange={(e) => {
                 if (/^#[0-9a-f]{6}$/i.test(e.target.value)) {
@@ -246,10 +248,10 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
             <span>لون نقاط المحطات</span>
             <div>
               {[
-                { value: "yellow", name: "أصفر" },
-                { value: "blue", name: "أزرق" },
-                { value: "red", name: "أحمر" },
-                { value: "white", name: "أبيض" },
+                { value: "yellow" as const, name: "أصفر" },
+                { value: "blue" as const, name: "أزرق" },
+                { value: "red" as const, name: "أحمر" },
+                { value: "white" as const, name: "أبيض" },
               ].map(({ value, name }) => (
                 <button
                   key={value}
