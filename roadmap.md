@@ -80,4 +80,4 @@
 
 - [ ] Replace the ticker title with شركة أكتس and share editable title/text from settings.
 - [ ] Verify changes, cross-device synchronization, reload persistence and existing presentation tests.
-- [ ] Apply the owner’s approved scrolling text when supplied.
+- [ ] Apply the full owner-supplied company profile and product/benefit text as the default scrolling copy.
