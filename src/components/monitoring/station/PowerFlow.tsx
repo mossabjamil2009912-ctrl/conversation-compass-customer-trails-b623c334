@@ -258,7 +258,12 @@ export function PowerFlow({
                     </g>
                   )}
                   {[0, 1].map((n) => (
-                    <circle key={n} className="flow-particle" r="2.2" fill={color}>
+                    <circle
+                      key={n}
+                      className={`flow-particle flow-particle-${l.k}`}
+                      r="2.2"
+                      fill={color}
+                    >
                       <animateMotion
                         dur={`${flowDuration(l.v ?? 0)}s`}
                         begin={`${(-n * flowDuration(l.v ?? 0)) / 2}s`}
