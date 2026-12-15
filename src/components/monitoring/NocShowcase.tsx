@@ -112,6 +112,8 @@ export function NocShowcase({
   const [cardView, setCardView] = useNocPresentationValue("cardView");
   const [cardBorderColor] = useNocPresentationValue("cardBorderColor");
   const [cardBackground] = useNocPresentationValue("cardBackground");
+  const [tickerTitle] = useNocPresentationValue("tickerTitle");
+  const [tickerText] = useNocPresentationValue("tickerText");
   const [flowView, setFlowView] = useNocPresentationValue("flowView");
   const [flowBackground, setFlowBackground] = useNocPresentationValue("flowBackground");
   const [hideFlowFrames, setHideFlowFrames] = useNocPresentationValue("hideFlowFrames");
@@ -382,15 +384,11 @@ export function NocShowcase({
           <NocEditable name="شريط التنبيهات" onEditingChange={setEditing}>
             <div className={`noc-show-ticker ${critical.length ? "is-alert" : ""}`} role="status">
               <b>
-                <TriangleAlert size={22} /> تنبيهات هامة
+                <TriangleAlert size={22} /> {tickerTitle}
               </b>
               <div>
                 <span>
-                  {critical.length
-                    ? critical
-                        .map((s) => `توقف ${s.name}${s.city ? ` · ${s.city}` : ""}`)
-                        .join("   ◆   ")
-                    : `${working.length} محطة تعمل الآن   ◆   استقرار أداء المحطات   ◆   نحو مستقبل بالطاقة النظيفة`}
+                  {tickerText.replace(/\s*\n+\s*/g, "   ◆   ")}
                 </span>
               </div>
             </div>

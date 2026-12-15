@@ -1447,6 +1447,7 @@ body:has(.energy-flow) .app-watermark img {
   gap: 6px;
 }
 .noc-screen input:not([type="checkbox"]),
+.noc-screen textarea,
 .noc-screen select {
   background: var(--noc-soft);
   border: 1px solid var(--noc-line);
@@ -1454,6 +1455,10 @@ body:has(.energy-flow) .app-watermark img {
   padding: 10px;
   color: var(--noc-text);
   max-width: 100%;
+}
+.noc-settings textarea {
+  width: 100%;
+  resize: vertical;
 }
 .noc-screen .noc-check {
   display: flex;

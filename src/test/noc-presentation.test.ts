@@ -6,6 +6,24 @@ import {
   remainingNocChanges,
 } from "@/lib/noc-presentation";
 describe("shared wallboard appearance", () => {
+  it("shares the company ticker title and full editable text without resetting appearance", () => {
+    const original = mergeNocPresentation({});
+    expect(original.tickerTitle).toBe("شركة أكتس");
+    expect(original.tickerText).toContain("نبذة عن الشركة وحلول الطاقة المعتمدة");
+    expect(original.tickerText).toContain("دون الحاجة لتغيير منظومتك الحالية.");
+    const changed = mergeNocPresentation({ cardBorderColor: "#aa33cc" }, {
+      tickerTitle: "أكتس للطاقة", tickerText: "نص الشركة الجديد",
+    });
+    expect(mergeNocPresentation(changed).tickerTitle).toBe("أكتس للطاقة");
+    expect(mergeNocPresentation(changed).tickerText).toBe("نص الشركة الجديد");
+    expect(changed.cardBorderColor).toBe("#aa33cc");
+  });
+  it("bounds shared ticker text and rejects empty titles and copy", () => {
+    expect(nocPresentationPatchSchema.safeParse({ tickerTitle: " " }).success).toBe(false);
+    expect(nocPresentationPatchSchema.safeParse({ tickerText: "" }).success).toBe(false);
+    expect(nocPresentationPatchSchema.safeParse({ tickerText: "x".repeat(10001) }).success).toBe(false);
+    expect(nocPresentationPatchSchema.safeParse({ tickerTitle: "x".repeat(121) }).success).toBe(false);
+  });
   it("shares any card background independently and resets to the original background", () => {
     expect(mergeNocPresentation({}).cardBackground).toBeNull();
     const saved = mergeNocPresentation(
