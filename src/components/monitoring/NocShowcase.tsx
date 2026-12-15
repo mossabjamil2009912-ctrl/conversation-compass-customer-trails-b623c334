@@ -169,7 +169,7 @@ export function NocShowcase({
           <div className="noc-show-top">
             <NocEditable name="القدرة الإنتاجية اللحظية" onEditingChange={setEditing}>
               <article className="noc-glass noc-show-total">
-                <span>
+                <span style={{ animationDuration: `${Math.max(30, tickerText.length / 6)}s` }}>
                   <Zap size={34} className="noc-bolt" /> القدرة الإنتاجية اللحظية
                 </span>
                 <strong>
