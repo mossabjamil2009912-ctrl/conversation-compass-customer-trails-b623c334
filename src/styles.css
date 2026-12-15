@@ -2580,7 +2580,7 @@ body:has(.noc-tv) {
 .noc-show-top > .noc-show-total em { min-height: 2rem; font-size: .9rem; }
 .noc-city-label { color: white; text-shadow: 0 1px 3px #000b; cursor: pointer; touch-action: none; }
 .noc-map-city .noc-city-label { background: #20242dbb; border-color: #ffffff50; }
-.noc-show-card footer .noc-city-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .85rem; }
+.noc-show-card footer .noc-city-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .85rem; color: var(--actes-ink); text-shadow: none; }
 .noc-show-map[data-map-palette="custom"] img { filter: url(#noc-terrain-tint); }
 .noc-palette-filter { position: absolute; pointer-events: none; }
 .noc-resize-overlay { position: fixed; z-index: 99; pointer-events: none; }

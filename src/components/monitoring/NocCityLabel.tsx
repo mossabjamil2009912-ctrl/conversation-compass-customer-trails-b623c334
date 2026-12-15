@@ -4,14 +4,18 @@ import { createPortal } from "react-dom";
 export function NocCityLabel({
   name,
   color,
+  pickerColor,
   onColorChange,
   onEditingChange,
 }: {
   name: string;
   color: string;
+  /** Hex swatch shown in the colour dialog when the label's own colour comes from the theme. */
+  pickerColor?: string;
   onColorChange: (color: string) => void;
   onEditingChange: (open: boolean) => void;
 }) {
+  const dialogColor = pickerColor ?? color;
   const [open, setOpen] = useState(false);
   const [host, setHost] = useState<HTMLElement | null>(null);
   const hold = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -90,7 +94,7 @@ export function NocCityLabel({
               <input
                 type="color"
                 aria-label="لون جميع أسماء المدن"
-                value={color}
+                value={dialogColor}
                 onChange={(e) => onColorChange(e.target.value)}
               />
             </label>
@@ -98,7 +102,7 @@ export function NocCityLabel({
               رمز اللون
               <input
                 aria-label="رمز لون المدن"
-                defaultValue={color}
+                defaultValue={dialogColor}
                 onChange={(e) => {
                   if (/^#[0-9a-f]{6}$/i.test(e.target.value)) onColorChange(e.target.value);
                 }}
