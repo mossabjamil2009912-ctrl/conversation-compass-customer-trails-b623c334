@@ -70,3 +70,8 @@
 ## Wallboard card backgrounds
 
 - [x] Add any-color card background selection and original reset, independent of borders/flow; verified desktop/phone live synchronization, reload persistence and original reset, with six presentation tests passing.
+
+## Compact monitoring filters
+
+- [ ] Shrink status buttons and add four brand-colored filters without changing provider connections.
+- [ ] Verify laptop/phone presentation, filter counts and existing monitoring tests.
