@@ -93,5 +93,5 @@
 
 ## Station transition presets
 
-- [ ] Add protected shared transition selection and previews while preserving the ten-second rotation and current appearance.
-- [ ] Verify transition playback, settings access, saved selection and desktop/phone layout with focused tests and browser checks.
+- [x] Add protected shared transition selection and previews while preserving the ten-second rotation and current appearance.
+- [x] Verify six distinct motions, automatic variation and no-motion selection; desktop/phone protected access, saved/reloaded selection, cross-device synchronization, real ten-second animation and restoration verified in the browser, with focused tests passing.

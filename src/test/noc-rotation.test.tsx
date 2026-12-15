@@ -37,6 +37,26 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 describe("station rotation", () => {
+  it("animates the newly displayed inner cards at ten seconds without changing slot geometry", () => {
+    const cancel = vi.fn();
+    const animate = vi.fn(() => ({ cancel }));
+    vi.stubGlobal("Animation", Object);
+    Object.defineProperty(HTMLElement.prototype, "animate", { configurable: true, value: animate });
+    try {
+      show();
+      animate.mockClear();
+      advance(9999);
+      expect(animate).not.toHaveBeenCalled();
+      advance(1);
+      expect(animate).toHaveBeenCalledTimes(4);
+      expect(screen.getByRole("heading", { name: "محطة 5" })).toBeInTheDocument();
+      expect(screen.getByLabelText("بطاقة المحطة 1").style.transform).toBe("");
+      expect(cancel).toHaveBeenCalled();
+    } finally {
+      Reflect.deleteProperty(HTMLElement.prototype, "animate");
+      vi.unstubAllGlobals();
+    }
+  });
   it.each([3, 4, 5, 6])(
     "displays %i cards per group and rotates after ten seconds",
     (cardCount) => {
