@@ -28,6 +28,7 @@ import { NocPresentationSync, useNocPresentationValue } from "./NocPresentationS
 import { NocEditable } from "./NocEditable";
 import { StationNameEditor } from "./StationNameEditor";
 import { NocVisibilitySettings } from "./NocVisibilitySettings";
+import { NocMusicSettings } from "./NocMusicSettings";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
 type Snapshot = { stations: NocStation[]; fetchedAt: string };
@@ -249,7 +250,7 @@ function NocWallboardContent({
               {sound ? <Volume2 size={15} /> : <BellOff size={15} />}
             </button>
             <button
-              aria-label="تصنيف المحطات"
+              aria-label="إعدادات شاشة المحطات"
               aria-pressed={settings}
               onClick={() => setSettings(!settings)}
             >
@@ -281,8 +282,8 @@ function NocWallboardContent({
           {message || "تعذر جلب القراءات الحية؛ المعروض من آخر قراءات محفوظة."}
         </p>
       )}
-      {settings && (
-        <section className="noc-panel noc-settings" aria-label="إعداد تصنيف المحطات">
+      <section hidden={!settings} className="noc-panel noc-settings" aria-label="إعداد تصنيف المحطات">
+          <NocMusicSettings open={settings} />
           <label>
             عدد بطاقات المحطات المعروضة
             <select value={cardCount} onChange={(e) => setCardCount(Number(e.target.value))}>
@@ -344,8 +345,7 @@ function NocWallboardContent({
           </form>
           <p>لا يُحدد الموقع أو نوع المنشأة من اسمها تلقائياً.</p>
           <NocVisibilitySettings stations={q.data.stations} pw={pw} />
-        </section>
-      )}
+      </section>
       <NocShowcase
         summary={summary}
         cardCount={cardCount}

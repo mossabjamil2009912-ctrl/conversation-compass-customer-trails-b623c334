@@ -41,3 +41,8 @@
 
 - [x] Arrange compact station cards in three/four desktop columns and organize filters, without changing phone layout or monitoring logic.
 - [x] Verify 1280px/1920px desktop and 384px phone presentation, station opening, search and brand filters; 12 existing monitoring tests passed.
+
+## Wallboard music
+
+- [x] Replace the synthesized ambient tone with three music presets and settings for selection, playback and volume.
+- [x] Verify actual playback of all presets, mute, playback after settings close, desktop/phone controls and cross-device reload persistence; 29 focused tests passed.

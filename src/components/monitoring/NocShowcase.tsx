@@ -83,96 +83,6 @@ function useCountUp(target: number) {
   return value;
 }
 
-function useAmbient() {
-  const [on, setOn] = useState(false);
-  const ctx = useRef<AudioContext | null>(null);
-  const stop = useRef<(() => void) | null>(null);
-  useEffect(
-    () => () => {
-      const current = ctx.current;
-      ctx.current = null;
-      if (current && current.state !== "closed") void current.close().catch(() => {});
-    },
-    [],
-  );
-  const toggle = async () => {
-    if (on) {
-      stop.current?.();
-      setOn(false);
-      return;
-    }
-    try {
-      ctx.current ??= new AudioContext();
-      const c = ctx.current;
-      await c.resume();
-      // Upbeat "energy" loop: pulsing bass, rising arpeggio and a soft electric shimmer.
-      const master = c.createGain();
-      master.gain.value = 0;
-      master.gain.linearRampToValueAtTime(0.09, c.currentTime + 1.5);
-      const filter = c.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.value = 2400;
-      filter.connect(c.destination);
-      master.connect(filter);
-      const step = 60 / 124 / 2;
-      const bass = [110, 110, 146.83, 146.83, 130.81, 130.81, 164.81, 164.81];
-      const arp = [440, 554.37, 659.25, 880, 659.25, 554.37, 739.99, 987.77];
-      const note = (f: number, t: number, len: number, type: OscillatorType, vol: number) => {
-        const o = c.createOscillator(),
-          g = c.createGain();
-        o.type = type;
-        o.frequency.value = f;
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-        o.connect(g).connect(master);
-        o.start(t);
-        o.stop(t + len + 0.02);
-      };
-      let i = 0,
-        next = c.currentTime + 0.1;
-      const timer = window.setInterval(() => {
-        while (next < c.currentTime + 0.3) {
-          const bar = Math.floor(i / 8) % 4;
-          note(bass[(i + bar * 2) % 8]! / 2, next, step * 0.9, "sawtooth", 0.35);
-          note(arp[(i + bar) % 8]!, next, step * 0.7, "triangle", 0.22);
-          if (i % 4 === 2) note(arp[(i + 3) % 8]! * 2, next, 0.08, "square", 0.05);
-          i++;
-          next += step;
-        }
-      }, 80);
-      stop.current = () => {
-        window.clearInterval(timer);
-        master.gain.linearRampToValueAtTime(0, c.currentTime + 0.6);
-      };
-      setOn(true);
-    } catch {
-      setOn(false);
-    }
-  };
-  // Autoplay on entry; browsers that block sound start it on the first touch or key.
-  useEffect(() => {
-    let started = false;
-    const start = () => {
-      if (started) return;
-      started = true;
-      void toggle().then(() => {
-        if (ctx.current?.state !== "running") started = false;
-      });
-    };
-    start();
-    const evs = ["pointerdown", "keydown", "touchstart"] as const;
-    const onUser = () => {
-      if (ctx.current?.state === "suspended") void ctx.current.resume();
-      else start();
-    };
-    evs.forEach((e) => window.addEventListener(e, onUser));
-    return () => evs.forEach((e) => window.removeEventListener(e, onUser));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  return { on, toggle };
-}
-
 export function NocShowcase({
   summary,
   paused,
@@ -213,7 +123,6 @@ export function NocShowcase({
     return () => clearInterval(id);
   }, [paused, editing, playing, pages.length, cardCount]);
   const total = useCountUp((summary.pv ?? 0) / 1000);
-  const ambient = useAmbient();
   const [clock, setClock] = useState(() => new Date());
   useEffect(() => {
     const id = setInterval(() => setClock(new Date()), 1000);
