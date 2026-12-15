@@ -30,6 +30,7 @@ import { NocEditable } from "./NocEditable";
 import { StationNameEditor } from "./StationNameEditor";
 import { NocVisibilitySettings } from "./NocVisibilitySettings";
 import { NocMusicSettings } from "./NocMusicSettings";
+import { NocTickerTypography } from "./NocTickerTypography";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
 type Snapshot = { stations: NocStation[]; fetchedAt: string };
@@ -291,6 +292,7 @@ function NocWallboardContent({
           <NocMusicSettings open={settings} />
           <section aria-label="إعدادات نص الشريط">
             <h2>عنوان الشريط ونصه</h2>
+            <NocTickerTypography />
             <label>
               عنوان الشريط
               <input

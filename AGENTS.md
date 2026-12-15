@@ -46,6 +46,7 @@ use the editor.
 - Persist NOC appearance through bounded public server-function patches to the singleton noc_presentations row; serialize/debounce writes and subscribe to filtered UPDATE events with reconnection refetch, so all devices agree without overwriting unrelated fields.
 - Keep owner-approved ticker copy in noc-ticker.ts and editable bounded title/text in shared presentation settings; render as plain text and retain station alerts in cards independently.
 - Keep bounded tickerSpeed in shared presentation settings and expose it through the ticker's NocEditable long-press tools; apply length-adjusted duration to the scrolling text itself so longer copy stays readable.
+- Keep bounded ticker typography in shared presentation settings with reusable NocTickerTypography controls in settings and long-press tools; style only scrolling copy to preserve title and unrelated screen geometry.
 - Reserve a separate left-hand column for map controls and bound the palette to the remaining width, so color tools never cover zoom, reset or close controls.
 - Scope high-contrast source fills and stronger energy paths to wallboard flows; keep shared background/frame overrides intact and retain the fitted landscape canvas and horizontal cards on phones, including portrait orientation.
 - Scope customer monitoring desktop grid and toolbar styles to MonitoringAdmin's list classes, preserving phone cards and station detail views while avoiding full-width stretched desktop rows.

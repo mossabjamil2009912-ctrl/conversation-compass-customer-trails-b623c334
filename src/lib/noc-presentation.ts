@@ -11,12 +11,21 @@ export const nocViewSchema = z
   })
   .strict();
 const color = z.string().regex(/^#[0-9a-f]{6}$/i);
+export const nocTickerFonts = {
+  original: { label: "الخط الأصلي", family: '"IBM Plex Sans Arabic", sans-serif' },
+  sans: { label: "Arial — بسيط", family: "Arial, sans-serif" },
+  tahoma: { label: "Tahoma — واضح", family: "Tahoma, Arial, sans-serif" },
+  serif: { label: "تقليدي", family: '"Times New Roman", serif' },
+} as const;
 export const nocPresentationSchema = z
   .object({
     cardCount: z.number().int().min(3).max(6),
     tickerTitle: z.string().trim().min(1).max(120),
     tickerText: z.string().trim().min(1).max(10000),
     tickerSpeed: z.number().min(0.25).max(2),
+    tickerFont: z.enum(["original", "sans", "tahoma", "serif"]),
+    tickerFontSize: z.number().int().min(12).max(36),
+    tickerBold: z.boolean(),
     brandView: nocViewSchema,
     sloganView: nocViewSchema,
     toolbarView: nocViewSchema,
@@ -66,6 +75,9 @@ export const defaultNocPresentation: NocPresentation = {
   tickerTitle: "شركة أكتس",
   tickerText: approvedNocTickerText,
   tickerSpeed: 0.5,
+  tickerFont: "original",
+  tickerFontSize: 16,
+  tickerBold: false,
   brandView: view,
   sloganView: view,
   toolbarView: view,

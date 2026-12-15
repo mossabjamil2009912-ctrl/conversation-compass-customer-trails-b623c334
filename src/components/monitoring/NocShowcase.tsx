@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { MapPin, ShieldCheck, Sun, TriangleAlert, Zap } from "lucide-react";
 import { nocWorkingPages, type nocSummary } from "@/lib/noc";
-import { nocTickerDuration } from "@/lib/noc-presentation";
+import { nocTickerDuration, nocTickerFonts } from "@/lib/noc-presentation";
+import { NocTickerTypography } from "./NocTickerTypography";
 import { PowerFlow } from "./station/PowerFlow";
 import { NocMapViewport } from "./NocMapViewport";
 import { NocCityLabel } from "./NocCityLabel";
@@ -116,6 +117,9 @@ export function NocShowcase({
   const [tickerTitle] = useNocPresentationValue("tickerTitle");
   const [tickerText] = useNocPresentationValue("tickerText");
   const [tickerSpeed, setTickerSpeed] = useNocPresentationValue("tickerSpeed");
+  const [tickerFont] = useNocPresentationValue("tickerFont");
+  const [tickerFontSize] = useNocPresentationValue("tickerFontSize");
+  const [tickerBold] = useNocPresentationValue("tickerBold");
   const [tickerPaused, setTickerPaused] = useState(false);
   const scrollingText = tickerText.replace(/\s*\n+\s*/g, "   ◆   ");
   const [flowView, setFlowView] = useNocPresentationValue("flowView");
@@ -387,6 +391,7 @@ export function NocShowcase({
           )}
           <NocEditable name="شريط التنبيهات" onEditingChange={setEditing} tools={
             <>
+              <NocTickerTypography />
               <label>
                 سرعة النص {Math.round(tickerSpeed * 100)}٪
                 <input aria-label="سرعة النص المتحرك" type="range" min="25" max="200" step="25"
@@ -406,7 +411,7 @@ export function NocShowcase({
                 {tickerTitle}
               </b>
               <div>
-                <span data-testid="noc-ticker-text" style={{ animationDuration: `${nocTickerDuration(scrollingText, tickerSpeed)}s`, animationPlayState: tickerPaused ? "paused" : "running" }}>
+                <span data-testid="noc-ticker-text" style={{ fontFamily: nocTickerFonts[tickerFont].family, fontSize: `${tickerFontSize}px`, fontWeight: tickerBold ? 700 : 400, animationDuration: `${nocTickerDuration(scrollingText, tickerSpeed)}s`, animationPlayState: tickerPaused ? "paused" : "running" }}>
                   {scrollingText}
                 </span>
               </div>
