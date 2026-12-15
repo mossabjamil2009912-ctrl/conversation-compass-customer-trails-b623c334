@@ -213,17 +213,18 @@ it("groups locality labels by governorate without changing station names", () =>
   expect(screen.getByRole("heading", { name: "محطة 1" })).toBeInTheDocument();
 });
 
-it("changes all city labels from white to an arbitrary color without editing cards", () => {
+it("changes map city labels from white to an arbitrary color without editing cards", () => {
   const sample = stations.slice(0, 4).map((s, i) => ({ ...s, city: i % 2 ? "إب" : "صنعاء" }));
   render(<NocShowcase summary={nocSummary(sample, now)} paused live onFocus={() => {}} />);
-  const labels = document.querySelectorAll<HTMLElement>("[data-noc-city]");
+  const labels = document.querySelectorAll<HTMLElement>(".noc-map-city [data-noc-city]");
+  expect(labels.length).toBeGreaterThan(0);
   labels.forEach((label) => expect(label).toHaveStyle({ color: "#ffffff" }));
   const first = labels[0];
   if (!first) throw new Error("Missing city label");
   fireEvent.keyDown(first, { key: "Enter" });
   fireEvent.change(screen.getByLabelText("لون جميع أسماء المدن"), { target: { value: "#a137bc" } });
   document
-    .querySelectorAll("[data-noc-city]")
+    .querySelectorAll<HTMLElement>(".noc-map-city [data-noc-city]")
     .forEach((label) => expect(label).toHaveStyle({ color: "#a137bc" }));
   expect(screen.getAllByRole("dialog")).toHaveLength(1);
   expect(screen.getByLabelText("بطاقة المحطة 1").style.transform).toBe("");
