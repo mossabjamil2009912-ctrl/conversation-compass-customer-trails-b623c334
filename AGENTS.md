@@ -45,7 +45,7 @@ use the editor.
 
 - Persist NOC appearance through bounded public server-function patches to the singleton noc_presentations row; serialize/debounce writes and subscribe to filtered UPDATE events with reconnection refetch, so all devices agree without overwriting unrelated fields.
 - Reserve a separate left-hand column for map controls and bound the palette to the remaining width, so color tools never cover zoom, reset or close controls.
-- Scope high-contrast source fills and stronger energy paths to wallboard flows; keep shared background/frame overrides intact and use full-width cards on portrait phones for readability.
+- Scope high-contrast source fills and stronger energy paths to wallboard flows; keep shared background/frame overrides intact and retain the fitted landscape canvas and horizontal cards on phones, including portrait orientation.
 - Scope customer monitoring desktop grid and toolbar styles to MonitoringAdmin's list classes, preserving phone cards and station detail views while avoiding full-width stretched desktop rows.
 - Keep wallboard music in NocMusicSettings with bundled asset pointers; persist preset and volume through presentation patches, but start/cancel playback per device to respect browser consent and keep alarm audio independent.
 - Use shared cardBorderColor for wallboard card borders and their static glow, independent of station brand; expose selection in wallboard settings without recoloring energy paths or station detail pages.
