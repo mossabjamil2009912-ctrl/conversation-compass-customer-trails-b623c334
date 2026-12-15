@@ -2640,9 +2640,9 @@ body:has(.noc-tv) {
   stroke-opacity: 1;
 }
 .noc-screen circle.flow-particle {
-  r: 3.5px;
+  r: 2.2px;
   stroke: var(--noc-flow-particle-outline);
-  stroke-width: 1px;
+  stroke-width: 0.8px;
   paint-order: stroke fill;
 }
 .noc-screen circle.flow-particle-solar {
