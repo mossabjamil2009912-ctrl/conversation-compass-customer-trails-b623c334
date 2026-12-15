@@ -10,7 +10,7 @@ export const nocPresentationSchema = z.object({
   customColor: color, palette: z.enum(["original", "custom", "solar", "actes", "navy", "sand", "silver", "sky", "mint", "pearl"]),
   pointColor: z.enum(["yellow", "blue", "red", "white"]),
 }).strict();
-export const nocPresentationPatchSchema = nocPresentationSchema.partial();
+export const nocPresentationPatchSchema = nocPresentationSchema.partial().transform((value): Partial<z.infer<typeof nocPresentationSchema>> => Object.fromEntries(Object.entries(value).filter(([, entry]) => entry !== undefined)));
 export type NocPresentation = z.infer<typeof nocPresentationSchema>;
 export type NocPresentationPatch = Partial<NocPresentation>;
 const view = { x: 0, y: 0, scale: 1, width: 1, height: 1 };
@@ -20,7 +20,7 @@ export const defaultNocPresentation: NocPresentation = {
   cityColor: "#ffffff", customColor: "#ef233c", palette: "original", pointColor: "red",
 };
 export function mergeNocPresentation(saved: unknown, pending: NocPresentationPatch = {}): NocPresentation {
-  return { ...defaultNocPresentation, ...nocPresentationPatchSchema.parse(saved), ...nocPresentationPatchSchema.parse(pending) };
+  return nocPresentationSchema.parse({ ...defaultNocPresentation, ...nocPresentationPatchSchema.parse(saved), ...nocPresentationPatchSchema.parse(pending) });
 }
 export function remainingNocChanges(pending: NocPresentationPatch, sent: NocPresentationPatch): NocPresentationPatch {
   return Object.fromEntries(Object.entries(pending).filter(([key, value]) => JSON.stringify(value) !== JSON.stringify(sent[key as keyof NocPresentation]))) as NocPresentationPatch;

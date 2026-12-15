@@ -124,7 +124,7 @@ export function NocEditable({
         className: `${children.props.className ?? ""} noc-editable${open ? " is-editing" : ""}`,
         style: {
           ...children.props.style,
-          ...(view !== initial
+          ...(view.x !== 0 || view.y !== 0 || view.scale !== 1 || view.width !== 1 || view.height !== 1
             ? {
                 transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})${view.width !== 1 || view.height !== 1 ? ` scale(${view.width}, ${view.height})` : ""}`,
               }
