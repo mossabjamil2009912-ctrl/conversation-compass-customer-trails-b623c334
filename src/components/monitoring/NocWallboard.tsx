@@ -282,9 +282,8 @@ function NocWallboardContent({
           {message || "تعذر جلب القراءات الحية؛ المعروض من آخر قراءات محفوظة."}
         </p>
       )}
-      {settings && (
-        <section className="noc-panel noc-settings" aria-label="إعداد تصنيف المحطات">
-          <NocMusicSettings open />
+      <section hidden={!settings} className="noc-panel noc-settings" aria-label="إعداد تصنيف المحطات">
+          <NocMusicSettings open={settings} />
           <label>
             عدد بطاقات المحطات المعروضة
             <select value={cardCount} onChange={(e) => setCardCount(Number(e.target.value))}>
@@ -346,8 +345,7 @@ function NocWallboardContent({
           </form>
           <p>لا يُحدد الموقع أو نوع المنشأة من اسمها تلقائياً.</p>
           <NocVisibilitySettings stations={q.data.stations} pw={pw} />
-        </section>
-      )}
+      </section>
       <NocShowcase
         summary={summary}
         cardCount={cardCount}
