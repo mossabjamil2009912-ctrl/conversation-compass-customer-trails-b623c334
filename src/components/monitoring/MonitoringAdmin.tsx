@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   adminSyncDeye,
-  adminSyncHuawei,
   adminSyncSolis,
   adminRemoveSystem,
   adminSaveSystem,
@@ -24,7 +23,6 @@ import { StationPortalShare } from "./StationPortalShare";
 
 import { stationText } from "./station/station-units";
 import actesDefault from "@/assets/actes-station-default.png.asset.json";
-import { RefreshCw } from "lucide-react";
 
 /** Use the owner's uploaded ACTES wordmark for every station. */
 const StationMark = ({ name, brand, size }: { name: string; brand: Brand; size: "sm" | "lg" }) => (
@@ -47,10 +45,8 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
     save = useServerFn(adminSaveSystem),
     remove = useServerFn(adminRemoveSystem),
     sync = useServerFn(adminSyncSolis),
-    syncDeye = useServerFn(adminSyncDeye),
-    syncHuawei = useServerFn(adminSyncHuawei);
+    syncDeye = useServerFn(adminSyncDeye);
   const [syncMsg, setSyncMsg] = useState("");
-  const [huaweiMsg, setHuaweiMsg] = useState("");
   const publicList = useServerFn(publicSystems);
   const q = useQuery({
     queryKey: [readOnly ? "public-systems" : "admin-systems"],
@@ -130,15 +126,6 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
     },
     refetchInterval: 180_000,
     staleTime: 170_000,
-  });
-  const huaweiTrial = useMutation({
-    mutationFn: () => syncHuawei({ data: { pw } }),
-    onSuccess: (result) => {
-      setHuaweiMsg(result.ok ? `هواوي: ${result.total} محطة، ${result.added} جديدة، ${result.readings} قراءة مؤرخة، ${result.missing} دون قراءة مكتملة. المحطات بلا وقت قياس لا تُعرض كقراءات حديثة؛ تجدها ضمن متوقفة` : result.error);
-      void qc.invalidateQueries({ queryKey: ["admin-systems"] });
-    },
-    onError: (e) => setHuaweiMsg(e instanceof Error ? e.message : "تعذر فحص هواوي"),
-    retry: false,
   });
   const d = q.data;
   const stateOf = (id: string, seen: string | null): Filter => {
@@ -220,27 +207,12 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
           );
         })}
       </div>
-      <div className="flex min-w-0 items-center gap-2">
       <Input
         aria-label="بحث"
         placeholder={readOnly ? "بحث باسم المحطة" : "بحث باسم المحطة أو الجوال"}
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
-      {!readOnly && (
-        <Button
-          variant="outline"
-          size="icon"
-          className="shrink-0"
-          aria-label={huaweiTrial.isPending ? "جارٍ فحص هواوي…" : "فحص وجلب محطات هواوي"}
-          title="فحص وجلب محطات هواوي — تحديث يدوي"
-          disabled={huaweiTrial.isPending}
-          onClick={() => huaweiTrial.mutate()}
-        >
-          <RefreshCw aria-hidden="true" className={huaweiTrial.isPending ? "animate-spin" : ""} />
-        </Button>
-      )}
-      </div>
       </div>
       {d && (
         <div className="station-monitoring-stats grid grid-cols-4 gap-1.5 text-center">
@@ -278,7 +250,6 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
           ))}
         </div>
       )}
-      {!readOnly && huaweiMsg && <p role="status" className="text-sm">{huaweiMsg}</p>}
       {syncMsg && (
         <p role="status" className="text-sm">
           {syncMsg}
