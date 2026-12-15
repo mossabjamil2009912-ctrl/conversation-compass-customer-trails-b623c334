@@ -31,6 +31,7 @@ import { StationNameEditor } from "./StationNameEditor";
 import { NocVisibilitySettings } from "./NocVisibilitySettings";
 import { NocMusicSettings } from "./NocMusicSettings";
 import { NocTickerTypography } from "./NocTickerTypography";
+import { NocTransitionSettings } from "./NocTransitionSettings";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
 import { NocEditAccess, NocEditSettings, useNocEditAccess } from "./NocEditAccess";
@@ -294,6 +295,7 @@ function NocWallboardContent({
       <section hidden={!settings} className="noc-panel noc-settings" aria-label="إعداد تصنيف المحطات">
           <NocEditSettings />
           {enabled && <>
+          <NocTransitionSettings />
           <NocMusicSettings open={settings} />
           <section aria-label="إعدادات نص الشريط">
             <h2>عنوان الشريط ونصه</h2>

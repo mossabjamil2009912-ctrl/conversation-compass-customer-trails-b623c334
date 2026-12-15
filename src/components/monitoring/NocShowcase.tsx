@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { MapPin, ShieldCheck, Sun, TriangleAlert, Zap } from "lucide-react";
 import { nocWorkingPages, type nocSummary } from "@/lib/noc";
 import { nocTickerDuration, nocTickerFonts } from "@/lib/noc-presentation";
+import { animateNocCards } from "@/lib/noc-transitions";
 import { NocTickerTypography } from "./NocTickerTypography";
 import { PowerFlow } from "./station/PowerFlow";
 import { NocMapViewport } from "./NocMapViewport";
@@ -114,6 +115,8 @@ export function NocShowcase({
   const [cardView, setCardView] = useNocPresentationValue("cardView");
   const [cardBorderColor] = useNocPresentationValue("cardBorderColor");
   const [cardBackground] = useNocPresentationValue("cardBackground");
+  const [stationTransition] = useNocPresentationValue("stationTransition");
+  const cardGrid = useRef<HTMLDivElement>(null);
   const [tickerTitle] = useNocPresentationValue("tickerTitle");
   const [tickerText] = useNocPresentationValue("tickerText");
   const [tickerSpeed, setTickerSpeed] = useNocPresentationValue("tickerSpeed");
@@ -134,6 +137,11 @@ export function NocShowcase({
   );
   const [playing, setPlaying] = useState(false);
   const current = pages.length ? page % pages.length : 0;
+  useEffect(() => {
+    const cards = [...(cardGrid.current?.querySelectorAll<HTMLElement>(".noc-show-card") ?? [])];
+    const animations = animateNocCards(cards, stationTransition, page);
+    return () => animations.forEach((animation) => animation.cancel());
+  }, [current, page, cardCount, stationTransition]);
   useEffect(() => {
     setPage(0);
   }, [cardCount]);
@@ -233,6 +241,8 @@ export function NocShowcase({
           </div>
           <div
             className="noc-show-cards"
+            ref={cardGrid}
+            data-transition={stationTransition}
             aria-label="المحطات العاملة المعروضة"
             style={{
               gridTemplateColumns: `repeat(${cardCount}, minmax(0, 1fr))`,
