@@ -111,3 +111,8 @@
 
 - [x] Add independent protected shared speeds for card and map transitions, including previews.
 - [x] Verify speed calculations with 42 focused tests; desktop/phone independent previews, live synchronization, reload persistence and real rotation speeds passed, with settings restored and editing locked.
+
+## Flow point colors
+
+- [x] Color wallboard moving points by source (loads red, battery green, panels yellow, grid blue) and make the measured path a very light gray track.
+- [x] Verify computed fills and track stroke on desktop and phone in the running app; 44 focused tests passed.
