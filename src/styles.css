@@ -2184,6 +2184,16 @@ body:has(.noc-screen) .app-watermark {
 .noc-show-ticker .noc-ticker-point:first-child {
   margin-inline-start: 0;
 }
+.noc-show-ticker .noc-ticker-agency-logos {
+  display: inline-block;
+  vertical-align: middle;
+  width: 36rem;
+  height: auto;
+  margin-inline-start: 1.25rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: white;
+}
 .noc-show-ticker .noc-ticker-point::before {
   content: "◆";
   position: absolute;

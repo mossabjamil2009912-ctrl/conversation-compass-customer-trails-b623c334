@@ -119,6 +119,8 @@
 
 ## Ticker points
 
+- [x] Correct storage to 11,000 cycles and add the authorized-agencies point second with all seven supplied logos; desktop/phone rendering and image loading verified, 45 focused tests passed.
+
 - [x] Summarize the approved ACTES ticker copy into eight short points and render them as separate parts with a wide gap and a quiet marker between them.
 - [x] State authorized agencies for the energy storage systems point (Pylontech and HiTHIUM).
 - [x] Verify eight points, 80px gaps and the marker on desktop and phone in the running app; focused tests cover the split.

@@ -138,7 +138,7 @@ describe("shared wallboard appearance", () => {
 describe("wallboard ticker points", () => {
   it("splits the approved copy into separate points and names the storage agencies", () => {
     const points = nocTickerPoints(defaultNocPresentation.tickerText);
-    expect(points).toHaveLength(8);
+    expect(points).toHaveLength(9);
     expect(points.every((point) => point.trim().length > 0)).toBe(true);
     expect(points.some((point) => point.includes("وكالات معتمدة لـ Pylontech و HiTHIUM"))).toBe(true);
     expect(points.some((point) => point.includes("نبذة عن الشركة"))).toBe(false);
