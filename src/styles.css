@@ -2590,10 +2590,17 @@ body:has(.noc-tv) {
 .noc-show-card .noc-show-flow .flow-scene > g > path {
   stroke-width: 5px;
 }
-.noc-show-card .noc-show-flow .flow-particle {
+/* White moving points stay distinct from every source-colored energy path. */
+.noc-screen {
+  --noc-flow-particle: #fff;
+  --noc-flow-particle-outline: #14263d;
+}
+.noc-screen circle.flow-particle {
   r: 3.5px;
-  stroke: white;
+  fill: var(--noc-flow-particle);
+  stroke: var(--noc-flow-particle-outline);
   stroke-width: 1px;
+  paint-order: stroke fill;
 }
 
 .noc-tv .noc-show-dots .noc-rotation-control {

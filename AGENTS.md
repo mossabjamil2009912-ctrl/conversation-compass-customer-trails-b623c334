@@ -60,3 +60,5 @@ use the editor.
 - Keep NOC edit permission device-local in an expiring encrypted server session verified against server-only secrets; gate every wallboard write and gesture while preserving public viewing and existing shared appearance.
 - Keep station transitions in shared presentation settings with protected selection and isolated previews; animate only the inner cards on page changes, leaving editable geometry and real telemetry untouched, and honor reduced motion.
 - Keep map-transition presets independent in shared presentation settings and protected previews; animate fixed-location elements with individual transform properties and bounded halos, preserving map pan/zoom, labels and colors while honoring reduced motion.
+
+- Render NOC synchronization status only through NocPresentationStatus in wallboard settings; scope contrasting particle fills to the wallboard so station details and real telemetry stay unchanged.
