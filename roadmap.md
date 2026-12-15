@@ -135,4 +135,4 @@
 ## Agency ticker presentation
 
 - [x] Show the agency heading directly with original-color transparent logos, without a repeated text list or white backing.
-- [ ] Verify the agency point and transparent image on desktop and Android.
+- [x] Verify the agency point and transparent image on desktop and Android; 14 presentation tests passed.
