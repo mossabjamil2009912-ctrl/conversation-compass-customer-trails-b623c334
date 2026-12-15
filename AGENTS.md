@@ -48,6 +48,7 @@ use the editor.
 - Scope high-contrast source fills and stronger energy paths to wallboard flows; keep shared background/frame overrides intact and retain the fitted landscape canvas and horizontal cards on phones, including portrait orientation.
 - Scope customer monitoring desktop grid and toolbar styles to MonitoringAdmin's list classes, preserving phone cards and station detail views while avoiding full-width stretched desktop rows.
 - Keep wallboard music in NocMusicSettings with bundled asset pointers; persist preset and volume through presentation patches, but start/cancel playback per device to respect browser consent and keep alarm audio independent.
+- Keep cardBackground as a separate nullable shared appearance field, applied only to wallboard card fills; null restores the transparent original without changing border or flow appearance.
 - Use shared cardBorderColor for wallboard card borders and their static glow, independent of station brand; expose selection in wallboard settings without recoloring energy paths or station detail pages.
 - Keep StationNameEditor as a title-adjacent gear opening a compact dialog with existing authorization; do not expose a Huawei manual-sync button in MonitoringAdmin, while preserving stored stations and server integration helpers.
 - Gate all fleet polls with the service-only atomic telemetry reservation and persist per-account Deye rate-limit cooldowns; retain valid tokens on throttling and never rediscover unknown station owners for each reading, preventing retry storms without animating stale data.

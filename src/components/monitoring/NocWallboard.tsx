@@ -71,6 +71,7 @@ function NocWallboardContent({
     [full, setFull] = useState(false);
   const [cardCount, setCardCount] = useNocPresentationValue("cardCount");
   const [cardBorderColor, setCardBorderColor] = useNocPresentationValue("cardBorderColor");
+  const [cardBackground, setCardBackground] = useNocPresentationValue("cardBackground");
   const [now, setNow] = useState(Date.parse(initial.fetchedAt)),
     [message, setMessage] = useState("");
   const [chosen, setChosen] = useState(""),
@@ -286,6 +287,32 @@ function NocWallboardContent({
       )}
       <section hidden={!settings} className="noc-panel noc-settings" aria-label="إعداد تصنيف المحطات">
           <NocMusicSettings open={settings} />
+          <label>
+            لون خلفية بطاقات المحطات
+            <input
+              type="color"
+              aria-label="لون خلفية بطاقات المحطات"
+              value={cardBackground ?? "#d4d6d8"}
+              onChange={(e) => setCardBackground(e.target.value)}
+            />
+          </label>
+          <label>
+            رمز لون خلفية البطاقات
+            <input
+              aria-label="رمز لون خلفية البطاقات"
+              key={cardBackground}
+              defaultValue={cardBackground ?? ""}
+              placeholder="#d4d6d8"
+              maxLength={7}
+              onChange={(e) => {
+                if (/^#[0-9a-f]{6}$/i.test(e.target.value)) setCardBackground(e.target.value);
+              }}
+            />
+          </label>
+          <button type="button" onClick={() => setCardBackground(null)}>
+            إعادة خلفية البطاقات الأصلية
+          </button>
+          <p>خلفية البطاقة كاملة تحفظ لجميع البطاقات والأجهزة، مستقلة عن الإطار وخلفية التدفق.</p>
           <label>
             لون إطارات بطاقات المحطات
             <input
