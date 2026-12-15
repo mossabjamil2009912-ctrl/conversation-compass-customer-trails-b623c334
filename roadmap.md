@@ -37,7 +37,7 @@
 ## Shared wallboard presentation
 
 - [x] Persist and synchronize colors, frames, geometry, header elements, map and card count across devices.
-- [x] Owner approved public editing of shared appearance settings only.
+- [x] Shared appearance editing now requires the owner-approved settings activation and secret-verified device session.
 - [x] Verify live desktop/phone updates, reload persistence and 29 focused tests.
 - [ ] Regenerate Cloud types when scheduled maintenance ends (generation currently returns 503).
 
@@ -88,5 +88,5 @@
 
 ## Protected wallboard editing
 
-- [ ] Preserve current shared appearance and protect server writes with a secret-verified session.
-- [ ] Add settings-only مسؤول التعديل activation, lock controls/gestures and verify desktop/phone protection, synchronization and tests.
+- [x] Preserve current shared appearance (matching before/after hash) and protect server writes with a secret-verified session.
+- [x] Add settings-only مسؤول التعديل activation, lock controls/gestures; desktop/phone wrong/correct password, per-device permission, synchronization, reload and relock verified; 53 focused tests passed. Full-suite background attempt was interrupted by sandbox loss.
