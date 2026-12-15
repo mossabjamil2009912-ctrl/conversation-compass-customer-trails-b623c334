@@ -8,7 +8,7 @@
 
 ## Station screen changes
 
-- [ ] Restore the fitted horizontal wallboard on Android; verify portrait/landscape phone and desktop layouts without changing shared appearance settings.
+- [x] Restore the fitted horizontal wallboard on Android; verified portrait/landscape phone and desktop horizontal cards and fitted canvas without changing shared appearance settings.
 
 - [x] Add eight map-style flow background presets; verify desktop/phone shared selection, reload persistence, custom colors and original resets, with 22 focused tests passing.
 
