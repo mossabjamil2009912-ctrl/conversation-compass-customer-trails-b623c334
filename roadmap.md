@@ -145,4 +145,4 @@
 ## Ticker ordering and notification channels
 
 - [x] Move digital engineering applications directly before cloud monitoring and name SMS, WhatsApp and company apps in the monitoring copy, preserving all other points and shared appearance.
-- [ ] Verify saved copy and desktop/phone rendering.
+- [x] Verify saved copy and desktop/phone rendering; the applications point directly precedes monitoring, all three notification channels appear, agency logos remain second, and 14 presentation tests pass.
