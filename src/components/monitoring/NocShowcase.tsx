@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { MapPin, ShieldCheck, Sun, TriangleAlert, Zap } from "lucide-react";
 import { nocWorkingPages, type nocSummary } from "@/lib/noc";
+import { nocTickerDuration } from "@/lib/noc-presentation";
 import { PowerFlow } from "./station/PowerFlow";
 import { NocMapViewport } from "./NocMapViewport";
 import { NocCityLabel } from "./NocCityLabel";
@@ -114,6 +115,9 @@ export function NocShowcase({
   const [cardBackground] = useNocPresentationValue("cardBackground");
   const [tickerTitle] = useNocPresentationValue("tickerTitle");
   const [tickerText] = useNocPresentationValue("tickerText");
+  const [tickerSpeed, setTickerSpeed] = useNocPresentationValue("tickerSpeed");
+  const [tickerPaused, setTickerPaused] = useState(false);
+  const scrollingText = tickerText.replace(/\s*\n+\s*/g, "   ◆   ");
   const [flowView, setFlowView] = useNocPresentationValue("flowView");
   const [flowBackground, setFlowBackground] = useNocPresentationValue("flowBackground");
   const [hideFlowFrames, setHideFlowFrames] = useNocPresentationValue("hideFlowFrames");
@@ -169,7 +173,7 @@ export function NocShowcase({
           <div className="noc-show-top">
             <NocEditable name="القدرة الإنتاجية اللحظية" onEditingChange={setEditing}>
               <article className="noc-glass noc-show-total">
-                <span style={{ animationDuration: `${Math.max(30, tickerText.length / 6)}s` }}>
+                <span>
                   <Zap size={34} className="noc-bolt" /> القدرة الإنتاجية اللحظية
                 </span>
                 <strong>
@@ -381,14 +385,29 @@ export function NocShowcase({
               ))}
             </div>
           )}
-          <NocEditable name="شريط التنبيهات" onEditingChange={setEditing}>
+          <NocEditable name="شريط التنبيهات" onEditingChange={setEditing} tools={
+            <>
+              <label>
+                سرعة النص {Math.round(tickerSpeed * 100)}٪
+                <input aria-label="سرعة النص المتحرك" type="range" min="25" max="200" step="25"
+                  value={Math.round(tickerSpeed * 100)}
+                  onChange={(e) => setTickerSpeed(Number(e.target.value) / 100)} />
+              </label>
+              <div className="noc-element-buttons">
+                <button type="button" onClick={() => setTickerSpeed(Math.max(0.25, tickerSpeed - 0.25))}>أبطأ</button>
+                <button type="button" onClick={() => setTickerSpeed(Math.min(2, tickerSpeed + 0.25))}>أسرع</button>
+                <button type="button" onClick={() => setTickerSpeed(0.5)}>السرعة البطيئة الأصلية</button>
+                <button type="button" onClick={() => setTickerPaused((value) => !value)}>{tickerPaused ? "تشغيل حركة النص" : "إيقاف حركة النص"}</button>
+              </div>
+            </>
+          }>
             <div className={`noc-show-ticker ${critical.length ? "is-alert" : ""}`} role="status">
               <b>
-                <TriangleAlert size={22} /> {tickerTitle}
+                {tickerTitle}
               </b>
               <div>
-                <span>
-                  {tickerText.replace(/\s*\n+\s*/g, "   ◆   ")}
+                <span data-testid="noc-ticker-text" style={{ animationDuration: `${nocTickerDuration(scrollingText, tickerSpeed)}s`, animationPlayState: tickerPaused ? "paused" : "running" }}>
+                  {scrollingText}
                 </span>
               </div>
             </div>
