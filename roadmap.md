@@ -8,6 +8,8 @@
 
 ## Station screen changes
 
+- [ ] Improve flow contrast and phone card space; verify visible energy paths, background/frame editing and expanded flow.
+
 - [x] Replace the expanded arrow diagram with the shared station energy flow; 25 focused tests passed and desktop/phone clicks verified (live readings currently stale, so animation remains stopped).
 - [x] Add shared flow background color and optional hidden flow frames; 20 focused tests and desktop/phone browser checks passed.
 
