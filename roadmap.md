@@ -85,3 +85,8 @@
 - [x] Replace the ticker title with شركة أكتس and share editable title/text from settings.
 - [x] Verify title/text edits on desktop and phone, live synchronization, reload persistence and approved-copy reset; 33 focused tests passed.
 - [x] Apply the full owner-supplied company profile and product/benefit text as the default scrolling copy, with length-adjusted readable movement.
+
+## Protected wallboard editing
+
+- [ ] Preserve current shared appearance and protect server writes with a secret-verified session.
+- [ ] Add settings-only مسؤول التعديل activation, lock controls/gestures and verify desktop/phone protection, synchronization and tests.
