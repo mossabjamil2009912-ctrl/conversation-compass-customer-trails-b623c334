@@ -66,3 +66,7 @@
 - [x] Prevent overlapping polls and repeated Deye requests after rate limiting, while preserving real-only flow; screen refresh interval is eight minutes.
 - [x] Verify cooldown, ownership, duplicate-poll and freshness tests (29 passing), running wallboard refresh, unauthenticated callback rejection and non-animated stale cards.
 - [ ] After the owner requests publication, create the managed `telemetry-poll` schedule targeting `/api/public/jobs/telemetry-poll` with body `{}` and cron `*/4 * * * *` (360 checks/day; the atomic seven-minute reservation admits roughly 180 actual fleet polls/day), then verify its first run. No schedule was created against the older published handler.
+
+## Wallboard card backgrounds
+
+- [ ] Add any-color card background selection and original reset, independent of borders/flow, and verify shared desktop/phone persistence.

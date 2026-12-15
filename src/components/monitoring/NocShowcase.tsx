@@ -111,6 +111,7 @@ export function NocShowcase({
   const working = pages.flat();
   const [cardView, setCardView] = useNocPresentationValue("cardView");
   const [cardBorderColor] = useNocPresentationValue("cardBorderColor");
+  const [cardBackground] = useNocPresentationValue("cardBackground");
   const [flowView, setFlowView] = useNocPresentationValue("flowView");
   const [flowBackground, setFlowBackground] = useNocPresentationValue("flowBackground");
   const [hideFlowFrames, setHideFlowFrames] = useNocPresentationValue("hideFlowFrames");
@@ -226,6 +227,7 @@ export function NocShowcase({
             style={{
               gridTemplateColumns: `repeat(${cardCount}, minmax(0, 1fr))`,
               "--noc-card-border": cardBorderColor,
+              "--noc-card-background": cardBackground ?? "transparent",
             } as CSSProperties}
           >
             {Array.from({ length: cardCount }, (_, index) => {

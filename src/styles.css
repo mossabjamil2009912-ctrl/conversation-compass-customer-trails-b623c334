@@ -2259,7 +2259,7 @@ body:has(.noc-screen) .app-watermark {
 }
 /* Wallboard cards carry no white panel: the silver screen shows through, only the brand frame stays. */
 .noc-show-card.noc-glass {
-  background: transparent;
+  background: var(--noc-card-background, transparent);
   backdrop-filter: none;
 }
 /* The card's flow keeps the station-page classes, so clear their white fills here too. */

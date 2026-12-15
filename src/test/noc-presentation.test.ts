@@ -6,6 +6,19 @@ import {
   remainingNocChanges,
 } from "@/lib/noc-presentation";
 describe("shared wallboard appearance", () => {
+  it("shares any card background independently and resets to the original background", () => {
+    expect(mergeNocPresentation({}).cardBackground).toBeNull();
+    const saved = mergeNocPresentation(
+      { cardBorderColor: "#0859a8", flowBackground: "#16485c" },
+      { cardBackground: "#aabbcc" },
+    );
+    expect(mergeNocPresentation(saved).cardBackground).toBe("#aabbcc");
+    const reset = mergeNocPresentation(saved, { cardBackground: null });
+    expect(reset.cardBackground).toBeNull();
+    expect(reset.cardBorderColor).toBe("#0859a8");
+    expect(reset.flowBackground).toBe("#16485c");
+    expect(nocPresentationPatchSchema.safeParse({ cardBackground: "invalid" }).success).toBe(false);
+  });
   it("defaults card borders to blue and preserves a shared custom color", () => {
     expect(mergeNocPresentation({}).cardBorderColor).toBe("#0859a8");
     const saved = mergeNocPresentation(
