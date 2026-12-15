@@ -191,7 +191,7 @@ export function NocShowcase({
                 return (
                   <span
                     key={name}
-                    className={`noc-map-city is-active${name === "أمانة العاصمة" ? " noc-map-capital" : name === "صنعاء" ? " noc-map-sanaa" : ""}`}
+                    className={`noc-map-city is-active${name === "أمانة العاصمة" ? " noc-map-capital" : name === "صنعاء" ? " noc-map-sanaa" : name === "الحديدة" ? " noc-map-hodeidah" : ""}`}
                     style={{ left: `${x}%`, top: `${(y - 12.5) / 0.75}%` }}
                   >
                     <i />

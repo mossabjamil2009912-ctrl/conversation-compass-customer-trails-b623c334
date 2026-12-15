@@ -2588,6 +2588,12 @@ body:has(.noc-tv) {
   left: 1rem;
   top: 0.6rem;
 }
+.noc-map-hodeidah b {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
 
 /* Map terrain may move beyond its original box; controls stay above it. */
 .noc-map-viewport { position: absolute; inset: 0; overflow: visible; touch-action: none; cursor: grab; user-select: none; }
