@@ -1962,6 +1962,12 @@ body:has(.noc-screen) .app-watermark {
   border-color: transparent;
   box-shadow: none;
 }
+.noc-flow-appearance-tools { display: grid; gap: 10px; min-width: 0; }
+.noc-flow-appearance-tools label { flex-wrap: wrap; }
+.noc-flow-appearance-tools label span { min-width: 0; overflow-wrap: anywhere; }
+.noc-flow-appearance-tools input[type="color"] { flex: none; width: 48px; height: 32px; }
+.noc-flow-appearance-tools input[type="checkbox"] { flex: none; width: 18px; height: 18px; }
+.noc-flow-appearance-tools input:not([type]) { width: 100px; }
 .noc-show-flow .flow-heading,
 .noc-show-flow .flow-summary {
   display: none;

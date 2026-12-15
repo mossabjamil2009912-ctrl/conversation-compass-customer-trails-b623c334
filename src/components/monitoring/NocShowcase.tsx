@@ -329,9 +329,9 @@ export function NocShowcase({
                         onViewChange={setFlowView}
                         stretch
                         tools={
-                          <>
+                          <div className="noc-flow-appearance-tools">
                             <label>
-                              لون خلفية مخطط التدفق
+                              <span>لون خلفية مخطط التدفق</span>
                               <input
                                 type="color"
                                 aria-label="لون خلفية مخطط التدفق"
@@ -340,7 +340,7 @@ export function NocShowcase({
                               />
                             </label>
                             <label>
-                              رمز لون الخلفية
+                              <span>رمز لون الخلفية</span>
                               <input
                                 aria-label="رمز لون خلفية مخطط التدفق"
                                 key={flowBackground}
@@ -358,13 +358,13 @@ export function NocShowcase({
                                 checked={hideFlowFrames}
                                 onChange={(e) => setHideFlowFrames(e.target.checked)}
                               />
-                              إخفاء إطارات مخطط التدفق
+                              <span>إخفاء إطارات مخطط التدفق</span>
                             </label>
                             <button type="button" onClick={() => setFlowBackground(null)}>
                               إعادة الخلفية الأصلية
                             </button>
                             <p>خيارات المظهر تطبق على جميع مخططات التدفق لهذه الجلسة فقط</p>
-                          </>
+                          </div>
                         }
                       >
                         <button
