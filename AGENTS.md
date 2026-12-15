@@ -39,3 +39,4 @@ use the editor.
 - Use the published project URL as the frontend/update default; resolve saved source and exact project-preview destinations to it, but never classify the published host or preview hosts as legacy origins, preventing production-to-preview redirects while leaving previews local.
 - Keep wallboard card and flow geometry in separate shared session states in NocShowcase; nested edit targets own their gestures so changes propagate without resizing the wrong group.
 - Use NocCityLabel for shared city-name color selection and isolate its long press from map/card gestures; presentation changes remain session-only.
+- Keep flow appearance in shared NocShowcase session state and expose it through NocEditable tools; scope frame hiding to decorative flow borders so energy paths and station cards stay intact.
