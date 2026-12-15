@@ -880,6 +880,60 @@ body:has(.energy-flow) .app-watermark img {
 .station-list-card {
   border-inline-start: 3px solid var(--station-brand-line);
 }
+/* Preserve the phone cards; use laptop width for columns rather than stretched rows. */
+@media (min-width: 1024px) {
+  .station-monitoring-list {
+    max-width: 1800px;
+    padding: 1.25rem;
+    gap: 1rem;
+  }
+  .station-monitoring-toolbar {
+    grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+    align-items: center;
+    gap: 1rem;
+  }
+  .station-monitoring-toolbar > input,
+  .station-monitoring-toolbar button {
+    height: 2.75rem;
+  }
+  .station-monitoring-stats {
+    gap: 0.75rem;
+  }
+  .station-monitoring-stats > button {
+    padding: 0.65rem;
+    gap: 0.2rem;
+  }
+  .station-monitoring-stats > button > span {
+    font-size: 0.8rem;
+  }
+  .station-monitoring-stats > button > b {
+    font-size: 1.25rem;
+  }
+  .station-monitoring-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+  }
+  .station-monitoring-cards > .station-list-card {
+    min-width: 0;
+    border-radius: 1rem;
+    box-shadow: 0 3px 12px color-mix(in oklch, var(--foreground) 5%, transparent);
+  }
+  .station-monitoring-card-button {
+    height: 100%;
+    min-height: 180px;
+    padding: 1rem;
+    align-content: space-between;
+  }
+  .station-monitoring-card-button > span > span > span > span:last-child {
+    overflow-wrap: anywhere;
+  }
+}
+@media (min-width: 1600px) {
+  .station-monitoring-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 .station-brand-label {
   color: var(--station-brand);
 }

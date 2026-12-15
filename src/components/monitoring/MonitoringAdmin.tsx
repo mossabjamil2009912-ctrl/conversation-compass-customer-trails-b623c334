@@ -181,7 +181,8 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
     (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
       setForm({ ...form, [k]: e.target.value });
   return (
-    <div dir="rtl" className="station-screen mx-auto grid w-full max-w-2xl gap-3 p-3 lg:max-w-none">
+    <div dir="rtl" className="station-screen station-monitoring-list mx-auto grid w-full max-w-2xl gap-3 p-3 lg:max-w-none">
+      <div className="station-monitoring-toolbar grid gap-3">
       <div role="group" aria-label="الماركة" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <Button
           variant="outline"
@@ -224,8 +225,9 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
+      </div>
       {d && (
-        <div className="grid grid-cols-4 gap-1.5 text-center">
+        <div className="station-monitoring-stats grid grid-cols-4 gap-1.5 text-center">
           {(
             [
               ["المحطات", bs.length, "all"],
@@ -285,7 +287,8 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
       ) : rows.length === 0 ? (
         <p className="text-sm text-muted-foreground">لا توجد منظومات مربوطة بعد</p>
       ) : (
-        rows.map((s) => {
+        <div className="station-monitoring-cards grid gap-3" role="group" aria-label="بطاقات المحطات">
+        {rows.map((s) => {
           const st = stateOf(s.id, s.last_seen_at),
             r = d?.latest.find((x) => x.system_id === s.id),
             alerts = (d?.alerts ?? []).filter(
@@ -309,7 +312,7 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
               <Button
                 variant="ghost"
                 onClick={() => setOpen(s.id)}
-                className="!grid h-auto w-full grid-cols-1 justify-items-stretch gap-3 whitespace-normal rounded-none p-3 text-start"
+                className="station-monitoring-card-button !grid h-auto w-full grid-cols-1 justify-items-stretch gap-3 whitespace-normal rounded-none p-3 text-start"
               >
                 <span className="flex w-full items-start justify-between gap-2">
                   <span className="flex min-w-0 items-center gap-2">
@@ -370,7 +373,8 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
               )}
             </div>
           );
-        })
+        })}
+        </div>
       )}
       {adding && (
         <div

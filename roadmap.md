@@ -36,3 +36,8 @@
 - [x] Owner approved public editing of shared appearance settings only.
 - [x] Verify live desktop/phone updates, reload persistence and 29 focused tests.
 - [ ] Regenerate Cloud types when scheduled maintenance ends (generation currently returns 503).
+
+## Laptop customer station list
+
+- [x] Arrange compact station cards in three/four desktop columns and organize filters, without changing phone layout or monitoring logic.
+- [x] Verify 1280px/1920px desktop and 384px phone presentation, station opening, search and brand filters; 12 existing monitoring tests passed.
