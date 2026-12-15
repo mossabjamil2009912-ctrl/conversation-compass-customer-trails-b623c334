@@ -75,3 +75,9 @@
 
 - [x] Shrink status buttons into compact inline controls and add four brand-colored filters without changing provider connections.
 - [x] Verify laptop/phone presentation, status/brand interactions and real zero counts without overflow; 28 monitoring tests passed.
+
+## Editable wallboard ticker
+
+- [ ] Replace the ticker title with شركة أكتس and share editable title/text from settings.
+- [ ] Verify changes, cross-device synchronization, reload persistence and existing presentation tests.
+- [ ] Apply the owner’s approved scrolling text when supplied.
