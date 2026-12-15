@@ -1,0 +1,3 @@
+CREATE FUNCTION public.patch_noc_presentation(patch jsonb) RETURNS void LANGUAGE sql SET search_path = public AS $$ UPDATE public.noc_presentations SET settings = settings || patch, updated_at = now() WHERE id = 'wallboard'; $$;
+REVOKE ALL ON FUNCTION public.patch_noc_presentation(jsonb) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.patch_noc_presentation(jsonb) TO service_role;
