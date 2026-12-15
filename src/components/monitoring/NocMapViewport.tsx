@@ -9,12 +9,14 @@ import {
 import { Minus, Plus, RotateCcw, X } from "lucide-react";
 import { useNocPresentationValue } from "./NocPresentationSync";
 
+import { useNocEditAccess } from "./NocEditAccess";
 type View = { x: number; y: number; scale: number };
 const initial: View = { x: 0, y: 0, scale: 1 };
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 
 /** Transform image and labels together, independently from the wallboard's viewport zoom. */
 export function NocMapViewport({ children }: { children: ReactNode }) {
+  const { enabled } = useNocEditAccess();
   const viewport = useRef<HTMLDivElement | null>(null);
   const [customColor, setCustomColor] = useNocPresentationValue("customColor");
   const [view, setView] = useNocPresentationValue("mapView");
@@ -30,6 +32,7 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
   };
   useEffect(() => () => cancelHold(), []);
   useEffect(() => {
+    if (!enabled) return;
     const el = viewport.current;
     if (!el) return;
     const wheel = (event: WheelEvent) => {
@@ -47,9 +50,11 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
     };
     el.addEventListener("wheel", wheel, { passive: false });
     return () => el.removeEventListener("wheel", wheel);
-  }, [setView]);
+  }, [setView, enabled]);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
+  useEffect(() => { if (!enabled) { cancelHold(); pointers.current.clear(); setToolsOpen(false); setDragging(false); } }, [enabled]);
   const move = (event: PointerEvent<HTMLDivElement>) => {
+    if (!enabled) return;
     if (Math.hypot(event.clientX - holdStart.current.x, event.clientY - holdStart.current.y) > 8)
       cancelHold();
     const previous = pointers.current.get(event.pointerId);
@@ -108,6 +113,7 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
         aria-label="تحريك خريطة اليمن"
         tabIndex={0}
         onPointerDown={(event) => {
+          if (!enabled) return;
           if ((event.target as HTMLElement).closest("[data-noc-city]")) return;
           if (event.pointerType === "mouse" && event.button !== 0) return;
           event.currentTarget.setPointerCapture(event.pointerId);
@@ -128,6 +134,7 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
         onLostPointerCapture={end}
         onContextMenu={(event) => event.preventDefault()}
         onKeyDown={(event) => {
+          if (!enabled) return;
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
             setToolsOpen(true);
@@ -168,7 +175,7 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
           {children}
         </div>
       </div>
-      {toolsOpen && (
+      {enabled && toolsOpen && (
         <div className="noc-map-controls" role="group" aria-label="أدوات الخريطة">
           <button
             type="button"
@@ -201,7 +208,7 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
           </button>
         </div>
       )}
-      {toolsOpen && (
+      {enabled && toolsOpen && (
         <div className="noc-map-palette">
           <label>
             <span>نماذج لون الخريطة</span>

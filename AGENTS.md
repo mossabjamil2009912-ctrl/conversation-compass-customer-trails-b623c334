@@ -43,7 +43,7 @@ use the editor.
 - Keep flow appearance in shared NocShowcase presentation state and expose map-style background presets through NocEditable tools using the existing flowBackground field, avoiding redundant saved state; scope frame hiding to decorative borders so energy paths and station cards stay intact.
 - Use the shared PowerFlow in expanded wallboard station flows without report mode, so clicking preserves the station view's animated energy particles rather than simplified arrows.
 
-- Persist NOC appearance through bounded public server-function patches to the singleton noc_presentations row; serialize/debounce writes and subscribe to filtered UPDATE events with reconnection refetch, so all devices agree without overwriting unrelated fields.
+- Persist NOC appearance through bounded editor-session-protected server-function patches to the singleton noc_presentations row; serialize/debounce writes and subscribe to filtered UPDATE events with reconnection refetch, so all devices agree without overwriting unrelated fields.
 - Keep owner-approved ticker copy in noc-ticker.ts and editable bounded title/text in shared presentation settings; render as plain text and retain station alerts in cards independently.
 - Keep bounded tickerSpeed in shared presentation settings and expose it through the ticker's NocEditable long-press tools; apply length-adjusted duration to the scrolling text itself so longer copy stays readable.
 - Keep bounded ticker typography in shared presentation settings with reusable NocTickerTypography controls in settings and long-press tools; style only scrolling copy to preserve title and unrelated screen geometry.
@@ -56,3 +56,5 @@ use the editor.
 - Use shared cardBorderColor for wallboard card borders and their static glow, independent of station brand; expose selection in wallboard settings without recoloring energy paths or station detail pages.
 - Keep StationNameEditor as a title-adjacent gear opening a compact dialog with existing authorization; do not expose a Huawei manual-sync button in MonitoringAdmin, while preserving stored stations and server integration helpers.
 - Gate all fleet polls with the service-only atomic telemetry reservation and persist per-account Deye rate-limit cooldowns; retain valid tokens on throttling and never rediscover unknown station owners for each reading, preventing retry storms without animating stale data.
+
+- Keep NOC edit permission device-local in an expiring encrypted server session verified against server-only secrets; gate every wallboard write and gesture while preserving public viewing and existing shared appearance.

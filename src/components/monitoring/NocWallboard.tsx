@@ -33,6 +33,8 @@ import { NocMusicSettings } from "./NocMusicSettings";
 import { NocTickerTypography } from "./NocTickerTypography";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
+import { NocEditAccess, NocEditSettings, useNocEditAccess } from "./NocEditAccess";
+
 type Snapshot = { stations: NocStation[]; fetchedAt: string };
 const number = (v: number | null, scale = 1) =>
   v == null ? "—" : new Intl.NumberFormat("en-US", { maximumFractionDigits: 3 }).format(v / scale);
@@ -48,9 +50,9 @@ const time = (ts: string | null) =>
     : "لا توجد قراءة";
 export function NocWallboard(props: { pw: string; initial: Snapshot; onLogout: () => void }) {
   return (
-    <NocPresentationSync>
+    <NocEditAccess><NocPresentationSync>
       <NocWallboardContent {...props} />
-    </NocPresentationSync>
+    </NocPresentationSync></NocEditAccess>
   );
 }
 function NocWallboardContent({
@@ -62,6 +64,7 @@ function NocWallboardContent({
   initial: Snapshot;
   onLogout: () => void;
 }) {
+  const { enabled } = useNocEditAccess();
   const get = useServerFn(getNoc),
     save = useServerFn(saveNocMetadata),
     qc = useQueryClient();
@@ -289,6 +292,8 @@ function NocWallboardContent({
         </p>
       )}
       <section hidden={!settings} className="noc-panel noc-settings" aria-label="إعداد تصنيف المحطات">
+          <NocEditSettings />
+          {enabled && <>
           <NocMusicSettings open={settings} />
           <section aria-label="إعدادات نص الشريط">
             <h2>عنوان الشريط ونصه</h2>
@@ -433,6 +438,7 @@ function NocWallboardContent({
           </form>
           <p>لا يُحدد الموقع أو نوع المنشأة من اسمها تلقائياً.</p>
           <NocVisibilitySettings stations={q.data.stations} pw={pw} />
+          </>}
       </section>
       <NocShowcase
         summary={summary}
@@ -450,7 +456,7 @@ function NocWallboardContent({
         <DialogContent className="noc-screen noc-focus" dir="rtl" data-motion={motion}>
           <div className="flex min-w-0 items-center gap-2 pe-8">
             <DialogTitle className="min-w-0 break-words">{selected?.name ?? "مخطط المحطة"}</DialogTitle>
-            {selected && <StationNameEditor key={selected.id} pw={pw} id={selected.id} name={selected.name} />}
+            {selected && enabled && <StationNameEditor nocEditor key={selected.id} pw={pw} id={selected.id} name={selected.name} />}
           </div>
           <DialogDescription>
             تدفق الطاقة من آخر قياس · {time(selected?.reading?.ts ?? null)}

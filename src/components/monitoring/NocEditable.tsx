@@ -10,6 +10,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { useNocPresentationValue } from "./NocPresentationSync";
+import { useNocEditAccess } from "./NocEditAccess";
 const sharedKeys = {
   "شعار أكتس": "brandView",
   "عبارة الطاقة النظيفة": "sloganView",
@@ -56,6 +57,7 @@ export function NocEditable({
   stretch?: boolean;
   tools?: ReactNode;
 }) {
+  const { enabled } = useNocEditAccess();
   const [open, setOpen] = useState(false);
   const [localView, setLocalView] = useState(initial);
   const field = sharedKeys[name as keyof typeof sharedKeys];
@@ -64,6 +66,7 @@ export function NocEditable({
   const latest = useRef(view);
   latest.current = view;
   const setView = (update: NocView | ((value: NocView) => NocView)) => {
+    if (!enabled) return;
     const next = typeof update === "function" ? update(latest.current) : update;
     latest.current = next;
     if (onViewChange) onViewChange(next);
@@ -95,6 +98,7 @@ export function NocEditable({
     if (hold.current !== null) clearTimeout(hold.current);
     hold.current = null;
   };
+  useEffect(() => { if (!enabled) { cancel(); setOpen(false); drag.current = null; suppressClick.current = false; } }, [enabled]);
   useEffect(() => {
     setHost(document.body);
     const closeOther = (event: Event) => {
@@ -145,6 +149,7 @@ export function NocEditable({
         },
         onContextMenu: (e) => e.preventDefault(),
         onPointerDownCapture: (e) => {
+          if (!enabled) return;
           if (
             (e.target as HTMLElement).closest("[data-noc-editable]") !== e.currentTarget ||
             (e.target as HTMLElement).closest("[data-noc-city]")
@@ -210,6 +215,7 @@ export function NocEditable({
           }
         },
         onKeyDown: (e) => {
+          if (!enabled) return;
           if (e.target !== e.currentTarget) return;
           if (e.key === "Escape") setOpen(false);
           else if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
@@ -218,7 +224,7 @@ export function NocEditable({
           }
         },
       })}
-      {open &&
+      {enabled && open &&
         host &&
         createPortal(
           <section
@@ -343,7 +349,7 @@ export function NocEditable({
           </section>,
           host,
         )}
-      {open &&
+      {enabled && open &&
         stretch &&
         host &&
         createPortal(
