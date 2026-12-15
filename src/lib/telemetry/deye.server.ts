@@ -2,6 +2,8 @@
 import { createHash } from "node:crypto";
 import type { Reading } from "./types";
 import { deyeAlarm, deyeDevice, deyeFlow, deyeNum, deyeRows, type DeyeRecord } from "./deye-data";
+import { deyeRateLimited } from "./deye-request-policy";
+import { assertDeyeAvailable, pauseDeye } from "./deye-request-state.server";
 
 const BASE = "https://eu1-developer.deyecloud.com";
 const num = deyeNum;
@@ -37,12 +39,13 @@ async function accessToken(a: Account): Promise<string> {
       password: createHash("sha256").update(a.password).digest("hex"),
     }),
   });
-  const out = (await res.json()) as {
+  const out = (await res.json().catch(() => ({}))) as {
     success?: boolean;
     msg?: string;
     accessToken?: string;
     expiresIn?: string;
   };
+  if (deyeRateLimited(res.status, out.msg)) await pauseDeye(a.key);
   if (!res.ok || !out.accessToken) throw new Error(`Deye: ${out.msg ?? res.status}`);
   const value = out.accessToken;
   tokens.set(a.key, {
@@ -53,6 +56,7 @@ async function accessToken(a: Account): Promise<string> {
 }
 
 async function callAs(a: Account, path: string, body: object): Promise<Record<string, unknown>> {
+  await assertDeyeAvailable(a.key);
   const res = await fetch(BASE + path, {
     method: "POST",
     headers: {
@@ -61,9 +65,11 @@ async function callAs(a: Account, path: string, body: object): Promise<Record<st
     },
     body: JSON.stringify(body),
   });
-  const d = (await res.json()) as Record<string, unknown>;
+  const d = (await res.json().catch(() => ({}))) as Record<string, unknown>;
   if (!res.ok || d["success"] === false) {
-    tokens.delete(a.key);
+    if (deyeRateLimited(res.status, d["msg"])) await pauseDeye(a.key);
+    // A rate limit is not an expired token: deleting it creates another login storm.
+    if (res.status === 401) tokens.delete(a.key);
     throw new Error(`Deye: ${String(d["msg"] ?? res.status)}`);
   }
   return d;
@@ -90,9 +96,9 @@ async function listStations(a: Account): Promise<StationRow[]> {
 
 /** Which account owns each station; rebuilt at most every 10 minutes or when a station is unknown. */
 let owners: { map: Map<string, string>; at: number } | null = null;
-async function ownerMap(force = false) {
-  if (!force && owners && Date.now() - owners.at < 600_000) return owners.map;
-  const map = new Map<string, string>();
+async function ownerMap() {
+  if (owners && Date.now() - owners.at < 600_000) return owners.map;
+  const map = new Map<string, string>(owners?.map);
   for (const a of accounts()) {
     try {
       for (const s of await listStations(a)) map.set(s.id, a.key);
@@ -120,26 +126,37 @@ export async function deyeCall(
   const all = accounts();
   const sid = stationOf(body);
   let key = account;
-  if (!key && sid && all.length > 1)
-    key = (await ownerMap()).get(sid) ?? (await ownerMap(true)).get(sid);
+  if (!key && sid && all.length > 1) {
+    key = (await ownerMap()).get(sid);
+    if (!key) throw new Error("Deye: لم يتحدد الحساب المالك للمحطة؛ لا يتم تكرار اكتشاف الحسابات");
+  }
   return callAs(all.find((a) => a.key === key) ?? all[0]!, path, body);
 }
 
-/** Device calls carry serials, not station ids: try each account until one answers. */
+/** Device calls use the station's owner, without trying unrelated accounts. */
 export async function deyeCallAny(path: string, body: object, stationId: string) {
-  return deyeCall(path, { ...body, stationId: undefined }, (await ownerMap()).get(stationId));
+  const key = (await ownerMap()).get(stationId);
+  if (!key) throw new Error("Deye: لم يتحدد الحساب المالك للمحطة");
+  return deyeCall(path, body, key);
 }
 
 /** Every station on every Deye Cloud account. */
 export async function deyeStations(): Promise<StationRow[]> {
   const out: StationRow[] = [],
-    map = new Map<string, string>();
-  for (const a of accounts())
-    for (const st of await listStations(a))
-      if (!map.has(st.id)) {
-        map.set(st.id, a.key);
-        out.push(st);
-      }
+    map = new Map<string, string>(owners?.map);
+  const seen = new Set<string>();
+  for (const a of accounts()) {
+    try {
+      for (const st of await listStations(a))
+        if (!seen.has(st.id)) {
+          seen.add(st.id);
+          map.set(st.id, a.key);
+          out.push(st);
+        }
+    } catch (e) {
+      console.error("deye account", a.key, e instanceof Error ? e.message : e);
+    }
+  }
   owners = { map, at: Date.now() };
   return out;
 }

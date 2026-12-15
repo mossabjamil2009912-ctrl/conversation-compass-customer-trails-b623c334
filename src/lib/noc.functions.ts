@@ -50,7 +50,7 @@ export const saveNocVisibility = createServerFn({ method: "POST" })
     if (error) throw new Error("تعذر حفظ ظهور البطاقة");
     return { ok: true };
   });
-/** Live pull from Deye/Solis, run only while the stations screen is open (no background schedule). */
+/** A screen refresh shares the same persistent reservation as managed polling. */
 export const refreshNoc = createServerFn({ method: "POST" })
   .inputValidator((d) => access.parse(d))
   .handler(async () => {

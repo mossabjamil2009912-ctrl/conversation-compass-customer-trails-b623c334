@@ -36,6 +36,13 @@
       "when": 1797343960489,
       "tag": "0004_atomic_noc_presentation_patch",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797349570446,
+      "tag": "0005_telemetry_request_cooldowns",
+      "breakpoints": true
     }
   ]
 }

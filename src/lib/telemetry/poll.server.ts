@@ -30,6 +30,9 @@ const yemenDay = (iso: string) => new Date(Date.parse(iso) + 3 * 3.6e6).toISOStr
 /** Poll every active system, store readings + daily summary, then open/resolve alerts. */
 export async function pollAll() {
   const { supabaseAdmin: db } = await import("@/lib/db.server");
+  const { data: reserved, error: reservationError } = await db.rpc("reserve_telemetry_poll");
+  if (reservationError) throw new Error("تعذر حجز دورة تحديث المحطات");
+  if (!reserved) return { systems: 0, ok: 0, failed: 0, skipped: true as const };
   const { syncAccountStations } = await import("./station-sync.server");
   for (const b of ["solis", "deye"] as const)
     await syncAccountStations(b).catch((e) =>

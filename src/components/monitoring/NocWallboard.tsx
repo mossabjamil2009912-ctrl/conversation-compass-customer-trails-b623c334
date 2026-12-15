@@ -103,7 +103,7 @@ function NocWallboardContent({
     retry: false,
     staleTime: 0,
     gcTime: 0,
-    refetchInterval: paused ? false : 5 * 60_000,
+    refetchInterval: paused ? false : 8 * 60_000,
     refetchIntervalInBackground: false,
   });
   const summary = nocSummary(q.data.stations, now);

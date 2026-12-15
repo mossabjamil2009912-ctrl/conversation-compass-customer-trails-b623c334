@@ -1466,6 +1466,22 @@ export type Database = {
         }
         Relationships: []
       }
+      telemetry_request_state: {
+        Row: {
+          key: string
+          next_allowed_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+          next_allowed_at: string
+        }
+        Update: {
+          key?: string
+          next_allowed_at?: string
+        }
+        Relationships: []
+      }
       user_team: {
         Row: {
           active: boolean
@@ -1497,6 +1513,10 @@ export type Database = {
     }
     Functions: {
       patch_noc_presentation: { Args: { patch: Json }; Returns: undefined }
+      reserve_telemetry_poll: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       search_catalog_chunks: {
         Args: { lim?: number; q: string }
         Returns: {
