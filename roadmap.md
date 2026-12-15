@@ -78,6 +78,8 @@
 
 ## Editable wallboard ticker
 
+- [ ] Slow the ticker by default, add shared long-press speed controls, remove the title warning icon and verify desktop/phone persistence.
+
 - [x] Replace the ticker title with شركة أكتس and share editable title/text from settings.
 - [x] Verify title/text edits on desktop and phone, live synchronization, reload persistence and approved-copy reset; 33 focused tests passed.
 - [x] Apply the full owner-supplied company profile and product/benefit text as the default scrolling copy, with length-adjusted readable movement.

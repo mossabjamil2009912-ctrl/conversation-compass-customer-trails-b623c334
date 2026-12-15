@@ -4,8 +4,20 @@ import {
   mergeNocPresentation,
   nocPresentationPatchSchema,
   remainingNocChanges,
+  nocTickerDuration,
 } from "@/lib/noc-presentation";
 describe("shared wallboard appearance", () => {
+  it("defaults to slow ticker motion and persists speed without changing copy", () => {
+    expect(mergeNocPresentation({}).tickerSpeed).toBe(0.5);
+    const saved = mergeNocPresentation({ tickerTitle: "شركة أكتس" }, { tickerSpeed: 0.25 });
+    expect(mergeNocPresentation(saved).tickerSpeed).toBe(0.25);
+    expect(saved.tickerTitle).toBe("شركة أكتس");
+    expect(nocTickerDuration("x".repeat(600), 0.5)).toBe(200);
+    expect(nocTickerDuration("x".repeat(600), 0.25)).toBe(400);
+    expect(nocTickerDuration("x".repeat(600), 1)).toBe(100);
+    expect(nocPresentationPatchSchema.safeParse({ tickerSpeed: 0 }).success).toBe(false);
+    expect(nocPresentationPatchSchema.safeParse({ tickerSpeed: 2.25 }).success).toBe(false);
+  });
   it("shares the company ticker title and full editable text without resetting appearance", () => {
     const original = mergeNocPresentation({});
     expect(original.tickerTitle).toBe("شركة أكتس");

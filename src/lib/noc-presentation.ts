@@ -16,6 +16,7 @@ export const nocPresentationSchema = z
     cardCount: z.number().int().min(3).max(6),
     tickerTitle: z.string().trim().min(1).max(120),
     tickerText: z.string().trim().min(1).max(10000),
+    tickerSpeed: z.number().min(0.25).max(2),
     brandView: nocViewSchema,
     sloganView: nocViewSchema,
     toolbarView: nocViewSchema,
@@ -64,6 +65,7 @@ export const defaultNocPresentation: NocPresentation = {
   cardCount: 4,
   tickerTitle: "شركة أكتس",
   tickerText: approvedNocTickerText,
+  tickerSpeed: 0.5,
   brandView: view,
   sloganView: view,
   toolbarView: view,
@@ -86,6 +88,9 @@ export const defaultNocPresentation: NocPresentation = {
   palette: "original",
   pointColor: "red",
 };
+export function nocTickerDuration(text: string, speed: number): number {
+  return Math.max(30, text.length / 6) / Math.max(0.25, Math.min(2, speed));
+}
 export function mergeNocPresentation(
   saved: unknown,
   pending: NocPresentationPatch = {},
