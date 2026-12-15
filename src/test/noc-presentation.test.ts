@@ -6,6 +6,16 @@ import {
   remainingNocChanges,
 } from "@/lib/noc-presentation";
 describe("shared wallboard appearance", () => {
+  it("persists all music presets and bounded volume without resetting appearance", () => {
+    for (const musicPreset of ["tech", "epic", "synthwave"] as const) {
+      const saved = mergeNocPresentation({ cityColor: "#cc33aa" }, { musicPreset, musicVolume: 0.65 });
+      expect(saved.musicPreset).toBe(musicPreset);
+      expect(saved.musicVolume).toBe(0.65);
+      expect(saved.cityColor).toBe("#cc33aa");
+    }
+    expect(nocPresentationPatchSchema.safeParse({ musicVolume: 1.1 }).success).toBe(false);
+    expect(nocPresentationPatchSchema.safeParse({ musicPreset: "unknown" }).success).toBe(false);
+  });
   it("merges separate device edits without removing saved fields", () => {
     const merged = mergeNocPresentation(
       { cityColor: "#cc33aa", flowBackground: "#16485c" },
