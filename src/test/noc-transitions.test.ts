@@ -2,6 +2,15 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { animateNocCards, nocTransitionFrames } from "@/lib/noc-transitions";
 afterEach(() => vi.restoreAllMocks());
 describe("station transition rules", () => {
+  it("scales card duration and stagger with the selected speed", () => {
+    const animate = vi.fn().mockReturnValue({ cancel: vi.fn() });
+    const cards = Array.from({ length: 6 }, () => ({ animate }) as unknown as HTMLElement);
+    animateNocCards(cards, "cascade", 0, 0.5);
+    expect(animate.mock.calls[5]?.[1]).toMatchObject({ duration: 1700, delay: 1000 });
+    animate.mockClear();
+    animateNocCards(cards, "cascade", 0, 2.5);
+    expect(animate.mock.calls[5]?.[1]).toMatchObject({ duration: 340, delay: 200 });
+  });
   it("provides six distinct motions and cycles through all of them", () => {
     const presets = ["cascade", "slide", "rise", "zoom", "flip", "fade"] as const;
     const frames = presets.map((preset) => JSON.stringify(nocTransitionFrames(preset, 0)));

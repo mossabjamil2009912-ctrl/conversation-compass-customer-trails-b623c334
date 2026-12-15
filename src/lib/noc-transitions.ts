@@ -20,15 +20,18 @@ export function nocTransitionFrames(preset: NocTransition, page: number): Keyfra
     case "none": return [];
   }
 }
-export function animateNocCards(cards: HTMLElement[], preset: NocTransition, page: number): Animation[] {
+export function boundedNocTransitionSpeed(speed: number): number {
+  return Number.isFinite(speed) ? Math.max(0.5, Math.min(2.5, speed)) : 1;
+}
+export function animateNocCards(cards: HTMLElement[], preset: NocTransition, page: number, speed = 1): Animation[] {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return [];
   const frames = nocTransitionFrames(preset, page);
   if (!frames.length) return [];
   return cards.flatMap((card, index) => {
     if (typeof card.animate !== "function") return [];
     return [card.animate(frames, {
-      duration: 850,
-      delay: preset === "cascade" || preset === "cycle" ? index * 100 : 0,
+      duration: 850 / boundedNocTransitionSpeed(speed),
+      delay: preset === "cascade" || preset === "cycle" ? index * 100 / boundedNocTransitionSpeed(speed) : 0,
       easing: "cubic-bezier(.22,1,.36,1)",
       fill: "backwards",
     })];

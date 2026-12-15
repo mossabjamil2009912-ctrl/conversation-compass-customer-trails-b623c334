@@ -106,3 +106,8 @@
 - [x] Move shared-display synchronization status into settings only and remove its long-press copy.
 - [x] Give wallboard energy particles a contrasting white fill and dark outline without altering paths or telemetry.
 - [x] Verify desktop/Android settings-only status and contrasting fills/outlines for 20 actual particles in the running app; 37 focused tests passed.
+
+## Transition speed controls
+
+- [x] Add independent protected shared speeds for card and map transitions, including previews.
+- [x] Verify speed calculations with 42 focused tests; desktop/phone independent previews, live synchronization, reload persistence and real rotation speeds passed, with settings restored and editing locked.

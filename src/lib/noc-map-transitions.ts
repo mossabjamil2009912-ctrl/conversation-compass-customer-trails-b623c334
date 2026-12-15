@@ -1,3 +1,4 @@
+import { boundedNocTransitionSpeed } from "./noc-transitions";
 export const nocMapTransitionNames = ["radar", "drop", "beacon", "zoom", "fade", "cycle", "none"] as const;
 export type NocMapTransition = (typeof nocMapTransitionNames)[number];
 export const nocMapTransitionLabels: Record<NocMapTransition, string> = {
@@ -21,20 +22,21 @@ export function nocMapTransitionFrames(preset: NocMapTransition, page: number): 
     case "none": return [];
   }
 }
-export function animateNocMapLocations(locations: HTMLElement[], preset: NocMapTransition, page: number): Animation[] {
+export function animateNocMapLocations(locations: HTMLElement[], preset: NocMapTransition, page: number, speed = 1): Animation[] {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return [];
   const chosen = resolveNocMapTransition(preset, page);
   const frames = nocMapTransitionFrames(preset, page);
   if (!frames.length) return [];
   return locations.flatMap((location, index) => {
     if (typeof location.animate !== "function") return [];
-    const delay = index * 110;
-    const animations = [location.animate(frames, { duration: 1000, delay, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" })];
+    const multiplier = boundedNocTransitionSpeed(speed);
+    const delay = index * 110 / multiplier;
+    const animations = [location.animate(frames, { duration: 1000 / multiplier, delay, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" })];
     const halo = location.querySelector<HTMLElement>(".noc-map-arrival-halo");
     if (halo && typeof halo.animate === "function" && ["radar", "zoom", "beacon"].includes(chosen)) {
       animations.push(halo.animate([
         { opacity: .8, scale: ".5" }, { opacity: 0, scale: chosen === "radar" ? "4" : "2.8" },
-      ], { duration: 1400, delay, easing: "ease-out", iterations: chosen === "radar" ? 2 : 1 }));
+      ], { duration: 1400 / multiplier, delay, easing: "ease-out", iterations: chosen === "radar" ? 2 : 1 }));
     }
     return animations;
   });
