@@ -100,3 +100,9 @@
 
 - [x] Add five independent protected shared map motion presets, automatic variation, no-motion option and isolated previews, keeping coordinates and map appearance intact.
 - [x] Verify real ten-second map transitions, all previews, locked settings, desktop reload persistence and phone synchronization in the browser; focused tests cover reduced motion and coordinate preservation.
+
+## Wallboard clarity
+
+- [x] Move shared-display synchronization status into settings only and remove its long-press copy.
+- [x] Give wallboard energy particles a contrasting white fill and dark outline without altering paths or telemetry.
+- [ ] Verify settings-only status and distinct particle colors on desktop and Android.

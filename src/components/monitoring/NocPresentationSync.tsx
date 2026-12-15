@@ -23,6 +23,7 @@ import { useNocEditAccess } from "./NocEditAccess";
 const Context = createContext<{
   settings: NocPresentation;
   saving: boolean;
+  status: ReactNode;
   patch: (patch: NocPresentationPatch) => void;
 } | null>(null);
 const key = ["noc-presentation"];
@@ -85,8 +86,7 @@ export function NocPresentationSync({ children }: { children: ReactNode }) {
   );
   useEffect(() => { if (!enabled) setPending({}); }, [enabled]);
   const settings = mergeNocPresentation(query.data ?? {}, pending);
-  return (
-    <Context.Provider value={{ settings, patch, saving: mutation.isPending || Object.keys(pending).length > 0 }}>
+  const status = (
       <p role="status" style={{ color: "var(--foreground)", background: "var(--background)", margin: 0, fontSize: 12, textAlign: "center" }}>
         {query.isPending
           ? "جارٍ تحميل إعدادات العرض المشتركة…"
@@ -110,6 +110,9 @@ export function NocPresentationSync({ children }: { children: ReactNode }) {
           </button>
         )}
       </p>
+  );
+  return (
+    <Context.Provider value={{ settings, patch, status, saving: mutation.isPending || Object.keys(pending).length > 0 }}>
       {children}
     </Context.Provider>
   );
@@ -139,3 +142,5 @@ export function useNocPresentationValue<K extends keyof NocPresentation>(
 }
 
 export function useNocPresentationSaving() { return useContext(Context)?.saving ?? false; }
+
+export function NocPresentationStatus() { return useContext(Context)?.status ?? null; }

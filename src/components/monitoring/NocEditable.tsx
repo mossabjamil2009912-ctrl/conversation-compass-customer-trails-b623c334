@@ -337,7 +337,7 @@ export function NocEditable({
                 ←
               </button>
             </div>
-            <p>اسحب العنصر لتحريكه · إعدادات العرض مشتركة بين الأجهزة</p>
+            <p>اسحب العنصر لتحريكه</p>
             <div className="noc-element-buttons">
               <button type="button" onClick={() => setView(initial)}>
                 إعادة الحجم والمكان

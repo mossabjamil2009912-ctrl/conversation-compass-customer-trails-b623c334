@@ -25,7 +25,7 @@ import { defaultNocPresentation } from "@/lib/noc-presentation";
 import logo from "@/assets/actes-wallboard-transparent.png.asset.json";
 import { NocStationFlow } from "./NocStationFlow";
 import { NocShowcase } from "./NocShowcase";
-import { NocPresentationSync, useNocPresentationValue } from "./NocPresentationSync";
+import { NocPresentationSync, NocPresentationStatus, useNocPresentationValue } from "./NocPresentationSync";
 import { NocEditable } from "./NocEditable";
 import { StationNameEditor } from "./StationNameEditor";
 import { NocVisibilitySettings } from "./NocVisibilitySettings";
@@ -294,6 +294,7 @@ function NocWallboardContent({
         </p>
       )}
       <section hidden={!settings} className="noc-panel noc-settings" aria-label="إعداد تصنيف المحطات">
+          <NocPresentationStatus />
           <NocEditSettings />
           {enabled && <>
           <NocTransitionSettings />
