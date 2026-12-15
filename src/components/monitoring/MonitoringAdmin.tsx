@@ -23,6 +23,17 @@ import { StationPortalShare } from "./StationPortalShare";
 
 import { stationText } from "./station/station-units";
 import actesDefault from "@/assets/actes-station-default.png.asset.json";
+import lipowerLogo from "@/assets/lipower-monitoring-logo.png.asset.json";
+import sungrowLogo from "@/assets/sungrow-monitoring-logo.svg.asset.json";
+import sinexcelLogo from "@/assets/sinexcel-monitoring-logo.png.asset.json";
+import pylontechLogo from "@/assets/pylontech-monitoring-logo.png.asset.json";
+
+const agencyFilterLogos = {
+  lipower: lipowerLogo.url,
+  sungrow: sungrowLogo.url,
+  sinexcel: sinexcelLogo.url,
+  pylontech: pylontechLogo.url,
+};
 
 /** Use the owner's uploaded ACTES wordmark for every station. */
 const StationMark = ({ name, brand, size }: { name: string; brand: Brand; size: "sm" | "lg" }) => (
@@ -212,7 +223,15 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
               }}
               className={`station-${b} station-brand-filter h-9 min-w-0 gap-1.5 rounded-xl border-2 px-2 text-sm font-bold`}
             >
-              <span dir="ltr">{brandName}</span>
+              {b in agencyFilterLogos ? (
+                <img
+                  src={agencyFilterLogos[b as keyof typeof agencyFilterLogos]}
+                  alt={brandName}
+                  width={150}
+                  height={36}
+                  className="station-agency-filter-logo"
+                />
+              ) : <span dir="ltr">{brandName}</span>}
               <span className="station-brand-count rounded-full px-1.5 text-xs">{n}</span>
             </Button>
           );
