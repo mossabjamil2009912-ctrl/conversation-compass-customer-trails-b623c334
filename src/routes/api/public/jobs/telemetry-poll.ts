@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { authenticateCronRequest } from "@/lib/import-cron-auth.server";
+import { authenticateCronRequest } from "@/integrations/supabase/cron-auth";
 
-// Every 15 minutes: read each linked inverter, store it and update alerts.
+// Scheduled every 4 minutes; an atomic 7-minute reservation admits one poll every 8 minutes.
 export const Route = createFileRoute("/api/public/jobs/telemetry-poll")({
   server: {
     handlers: {

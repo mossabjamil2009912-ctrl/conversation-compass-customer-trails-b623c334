@@ -50,3 +50,4 @@ use the editor.
 - Keep wallboard music in NocMusicSettings with bundled asset pointers; persist preset and volume through presentation patches, but start/cancel playback per device to respect browser consent and keep alarm audio independent.
 - Use shared cardBorderColor for wallboard card borders and their static glow, independent of station brand; expose selection in wallboard settings without recoloring energy paths or station detail pages.
 - Keep StationNameEditor as a title-adjacent gear opening a compact dialog with existing authorization; do not expose a Huawei manual-sync button in MonitoringAdmin, while preserving stored stations and server integration helpers.
+- Gate all fleet polls with the service-only atomic telemetry reservation and persist per-account Deye rate-limit cooldowns; retain valid tokens on throttling and never rediscover unknown station owners for each reading, preventing retry storms without animating stale data.
