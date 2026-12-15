@@ -2029,6 +2029,13 @@ body:has(.noc-screen) .app-watermark {
   text-align: center;
 }
 .noc-transition-preview span { font-size: .7rem; color: var(--muted-foreground); }
+.noc-map-locations { position: absolute; inset: 0; pointer-events: none; }
+.noc-map-locations .noc-map-city { pointer-events: auto; transform-origin: .35rem center; }
+.noc-map-arrival-halo { position: absolute; left: 0; top: calc(50% - .35rem); width: .7rem; height: .7rem; border: 2px solid var(--noc-point-color, var(--actes-red)); border-radius: 50%; opacity: 0; pointer-events: none; }
+.noc-map-transition-preview { display: flex; justify-content: space-around; gap: 1rem; padding: 2rem 1rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--muted); }
+.noc-map-transition-preview > span { position: relative; display: flex; align-items: center; gap: .5rem; direction: ltr; }
+.noc-map-transition-preview i { width: .7rem; height: .7rem; border-radius: 50%; background: var(--actes-red); }
+@media (prefers-reduced-motion: reduce) { .noc-map-locations .noc-map-city.is-active i { animation: none; } }
 @keyframes noc-cards-in {
   from {
     opacity: 0;

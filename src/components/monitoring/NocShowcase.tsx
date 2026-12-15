@@ -3,6 +3,7 @@ import { MapPin, ShieldCheck, Sun, TriangleAlert, Zap } from "lucide-react";
 import { nocWorkingPages, type nocSummary } from "@/lib/noc";
 import { nocTickerDuration, nocTickerFonts } from "@/lib/noc-presentation";
 import { animateNocCards } from "@/lib/noc-transitions";
+import { animateNocMapLocations } from "@/lib/noc-map-transitions";
 import { NocTickerTypography } from "./NocTickerTypography";
 import { PowerFlow } from "./station/PowerFlow";
 import { NocMapViewport } from "./NocMapViewport";
@@ -117,6 +118,8 @@ export function NocShowcase({
   const [cardBackground] = useNocPresentationValue("cardBackground");
   const [stationTransition] = useNocPresentationValue("stationTransition");
   const cardGrid = useRef<HTMLDivElement>(null);
+  const [mapTransition] = useNocPresentationValue("mapTransition");
+  const mapLocations = useRef<HTMLDivElement>(null);
   const [tickerTitle] = useNocPresentationValue("tickerTitle");
   const [tickerText] = useNocPresentationValue("tickerText");
   const [tickerSpeed, setTickerSpeed] = useNocPresentationValue("tickerSpeed");
@@ -142,6 +145,11 @@ export function NocShowcase({
     const animations = animateNocCards(cards, stationTransition, page);
     return () => animations.forEach((animation) => animation.cancel());
   }, [current, page, cardCount, stationTransition]);
+  useEffect(() => {
+    const locations = [...(mapLocations.current?.querySelectorAll<HTMLElement>(".noc-map-city") ?? [])];
+    const animations = animateNocMapLocations(locations, mapTransition, page);
+    return () => animations.forEach((animation) => animation.cancel());
+  }, [current, page, cardCount, mapTransition]);
   useEffect(() => {
     setPage(0);
   }, [cardCount]);
@@ -202,6 +210,7 @@ export function NocShowcase({
                 height={1086}
                 fetchPriority="high"
               />
+              <div ref={mapLocations} className="noc-map-locations" data-map-transition={mapTransition} aria-label="مواقع المحطات المعروضة">
               {CITY_POINTS.map(([name, x, y]) => {
                 const hits = activeCities.filter((c) => c.point === name);
                 const active = hits.length > 0;
@@ -214,6 +223,7 @@ export function NocShowcase({
                     style={{ left: `${x}%`, top: `${(y - 12.5) / 0.75}%` }}
                   >
                     <i />
+                    <span className="noc-map-arrival-halo" aria-hidden="true" />
                     <NocCityLabel
                       name={name}
                       color={cityColor}
@@ -223,6 +233,7 @@ export function NocShowcase({
                   </span>
                 );
               })}
+              </div>
             </NocMapViewport>
             <NocEditable name="إنتاج الطاقة اليوم" onEditingChange={setEditing}>
               <article className="noc-glass noc-show-total noc-show-daily">
