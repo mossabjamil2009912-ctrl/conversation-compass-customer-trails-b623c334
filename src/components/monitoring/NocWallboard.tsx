@@ -28,6 +28,7 @@ import { NocPresentationSync, useNocPresentationValue } from "./NocPresentationS
 import { NocEditable } from "./NocEditable";
 import { StationNameEditor } from "./StationNameEditor";
 import { NocVisibilitySettings } from "./NocVisibilitySettings";
+import { NocMusicSettings } from "./NocMusicSettings";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
 type Snapshot = { stations: NocStation[]; fetchedAt: string };
@@ -249,7 +250,7 @@ function NocWallboardContent({
               {sound ? <Volume2 size={15} /> : <BellOff size={15} />}
             </button>
             <button
-              aria-label="تصنيف المحطات"
+              aria-label="إعدادات شاشة المحطات"
               aria-pressed={settings}
               onClick={() => setSettings(!settings)}
             >
@@ -283,6 +284,7 @@ function NocWallboardContent({
       )}
       {settings && (
         <section className="noc-panel noc-settings" aria-label="إعداد تصنيف المحطات">
+          <NocMusicSettings open />
           <label>
             عدد بطاقات المحطات المعروضة
             <select value={cardCount} onChange={(e) => setCardCount(Number(e.target.value))}>

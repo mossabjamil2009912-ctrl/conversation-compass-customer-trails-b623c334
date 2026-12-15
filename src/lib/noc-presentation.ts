@@ -28,6 +28,8 @@ export const nocPresentationSchema = z
       .strict(),
     flowBackground: color.nullable(),
     hideFlowFrames: z.boolean(),
+    musicPreset: z.enum(["tech", "epic", "synthwave"]),
+    musicVolume: z.number().min(0).max(1),
     cityColor: color,
     customColor: color,
     palette: z.enum([
@@ -68,6 +70,8 @@ export const defaultNocPresentation: NocPresentation = {
   mapView: { x: 0, y: 0, scale: 1 },
   flowBackground: null,
   hideFlowFrames: false,
+  musicPreset: "tech",
+  musicVolume: 0.35,
   cityColor: "#ffffff",
   customColor: "#ef233c",
   palette: "original",
