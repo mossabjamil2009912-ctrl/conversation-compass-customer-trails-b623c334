@@ -160,6 +160,34 @@ describe("station rotation", () => {
     advance(20000);
     expect(screen.getByRole("heading", { name: "محطة 1" })).toBeInTheDocument();
   });
+  it("shares flow background across cards and pages and restores the original", () => {
+    show();
+    fireEvent.keyDown(screen.getByTestId("مخطط التدفق 1"), { key: "Enter" });
+    fireEvent.change(screen.getByLabelText("لون خلفية مخطط التدفق"), {
+      target: { value: "#16485c" },
+    });
+    for (let i = 1; i <= 4; i++)
+      expect(screen.getByTestId(`مخطط التدفق ${i}`)).toHaveStyle({ backgroundColor: "#16485c" });
+    fireEvent.click(screen.getByRole("button", { name: "إنهاء التعديل" }));
+    advance(10000);
+    expect(screen.getByRole("heading", { name: "محطة 5" })).toBeInTheDocument();
+    expect(screen.getByTestId("مخطط التدفق 1")).toHaveStyle({ backgroundColor: "#16485c" });
+    fireEvent.keyDown(screen.getByTestId("مخطط التدفق 1"), { key: "Enter" });
+    fireEvent.click(screen.getByRole("button", { name: "إعادة الخلفية الأصلية" }));
+    expect(screen.getByTestId("مخطط التدفق 1").style.backgroundColor).toBe("");
+  });
+  it("toggles frames on all flows without changing station cards", () => {
+    show();
+    fireEvent.keyDown(screen.getByTestId("مخطط التدفق 1"), { key: "Enter" });
+    const toggle = screen.getByRole("checkbox", { name: "إخفاء إطارات مخطط التدفق" });
+    fireEvent.click(toggle);
+    for (let i = 1; i <= 4; i++) {
+      expect(screen.getByTestId(`مخطط التدفق ${i}`)).toHaveClass("noc-flow-frameless");
+      expect(screen.getByLabelText(`بطاقة المحطة ${i}`)).not.toHaveClass("noc-flow-frameless");
+    }
+    fireEvent.click(toggle);
+    expect(screen.getByTestId("مخطط التدفق 1")).not.toHaveClass("noc-flow-frameless");
+  });
   it("does not start automatically for reduced motion, and supports manual pages", () => {
     vi.spyOn(window, "matchMedia").mockReturnValue({ matches: true } as MediaQueryList);
     show();

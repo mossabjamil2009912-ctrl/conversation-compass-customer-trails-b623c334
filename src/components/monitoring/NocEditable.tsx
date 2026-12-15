@@ -6,6 +6,7 @@ import {
   type HTMLAttributes,
   type RefAttributes,
   type ReactElement,
+  type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
 
@@ -31,6 +32,7 @@ export function NocEditable({
   sharedView,
   onViewChange,
   stretch = false,
+  tools,
 }: {
   name: string;
   children: ReactElement<
@@ -41,6 +43,7 @@ export function NocEditable({
   sharedView?: NocView;
   onViewChange?: (view: NocView) => void;
   stretch?: boolean;
+  tools?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const [localView, setLocalView] = useState(initial);
@@ -207,6 +210,7 @@ export function NocEditable({
             aria-label={`تحكم ${name}`}
           >
             <strong>{name}</strong>
+            {tools}
             <label>
               الحجم{" "}
               <input

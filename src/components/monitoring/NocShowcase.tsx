@@ -190,6 +190,8 @@ export function NocShowcase({
   const working = pages.flat();
   const [cardView, setCardView] = useState(initialNocView);
   const [flowView, setFlowView] = useState(initialNocView);
+  const [flowBackground, setFlowBackground] = useState<string | null>(null);
+  const [hideFlowFrames, setHideFlowFrames] = useState(false);
   const [cityColor, setCityColor] = useState("#ffffff");
   const [page, setPage] = useState(0);
   const [editing, setEditingCount] = useState(0);
@@ -326,10 +328,49 @@ export function NocShowcase({
                         sharedView={flowView}
                         onViewChange={setFlowView}
                         stretch
+                        tools={
+                          <div className="noc-flow-appearance-tools">
+                            <label>
+                              <span>لون خلفية مخطط التدفق</span>
+                              <input
+                                type="color"
+                                aria-label="لون خلفية مخطط التدفق"
+                                value={flowBackground ?? "#ffffff"}
+                                onChange={(e) => setFlowBackground(e.target.value)}
+                              />
+                            </label>
+                            <label>
+                              <span>رمز لون الخلفية</span>
+                              <input
+                                aria-label="رمز لون خلفية مخطط التدفق"
+                                key={flowBackground}
+                                defaultValue={flowBackground ?? ""}
+                                placeholder="#ffffff"
+                                onChange={(e) => {
+                                  if (/^#[0-9a-f]{6}$/i.test(e.target.value))
+                                    setFlowBackground(e.target.value);
+                                }}
+                              />
+                            </label>
+                            <label>
+                              <input
+                                type="checkbox"
+                                checked={hideFlowFrames}
+                                onChange={(e) => setHideFlowFrames(e.target.checked)}
+                              />
+                              <span>إخفاء إطارات مخطط التدفق</span>
+                            </label>
+                            <button type="button" onClick={() => setFlowBackground(null)}>
+                              إعادة الخلفية الأصلية
+                            </button>
+                            <p>خيارات المظهر تطبق على جميع مخططات التدفق لهذه الجلسة فقط</p>
+                          </div>
+                        }
                       >
                         <button
                           type="button"
-                          className={`noc-show-flow station-screen station-view station-${s.brand}`}
+                          className={`noc-show-flow station-screen station-view station-${s.brand}${hideFlowFrames ? " noc-flow-frameless" : ""}`}
+                          style={flowBackground ? { backgroundColor: flowBackground } : {}}
                           aria-label={`تكبير مخطط ${s.name}`}
                           onClick={() => onFocus(s.id)}
                         >
