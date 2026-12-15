@@ -140,4 +140,4 @@
 ## Monitoring agency logos
 
 - [x] Replace the four existing agency filter names with original-color transparent logos without adding agencies or changing provider filters.
-- [ ] Verify logo loading, layout and filtering on phone and laptop.
+- [x] Verify logo loading, layout and filtering on phone and laptop; all eight filters remain, no horizontal overflow, and 14 monitoring tests pass.
