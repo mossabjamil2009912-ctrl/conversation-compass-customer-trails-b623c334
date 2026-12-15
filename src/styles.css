@@ -1912,7 +1912,7 @@ body:has(.noc-screen) .app-watermark {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.8rem;
-  animation: noc-cards-in 0.7s ease-out;
+  opacity: 1;
 }
 @keyframes noc-cards-in {
   from {
@@ -2404,15 +2404,16 @@ body:has(.noc-tv) {
   gap: 2px;
   padding: 2px;
   box-shadow: none;
-  background: transparent;
+  background: color-mix(in oklch, currentColor 12%, white);
 }
 .noc-show-flow .flow-compact .flow-node-label {
   font-size: 15px;
   line-height: 1;
   font-weight: 700;
-  color: var(--foreground);
+  color: var(--actes-ink);
 }
 .noc-show-flow .flow-compact .flow-node-value {
+  color: var(--actes-ink);
   font-size: 22px;
   font-weight: 800;
   line-height: 1.1;
@@ -2432,7 +2433,7 @@ body:has(.noc-tv) {
 .noc-show-flow .flow-compact .flow-charge-level {
   font-size: 12px;
   line-height: 1;
-  color: var(--foreground);
+  color: var(--actes-ink);
 }
 .noc-show-flow .flow-compact .flow-inverter-art {
   gap: 1px;
@@ -2444,6 +2445,58 @@ body:has(.noc-tv) {
 .noc-show-flow .flow-compact .flow-device-status {
   font-size: 12px;
   font-weight: 700;
+}
+
+/* Keep measured energy paths visible on silver and user-selected backgrounds. */
+.noc-show-card .noc-show-flow {
+  --flow-solar: oklch(0.65 0.16 78);
+  --flow-battery: oklch(0.56 0.17 155);
+  --flow-grid: oklch(0.55 0.2 255);
+  --flow-load: oklch(0.58 0.21 15);
+  --flow-panel: oklch(0.3 0.06 240);
+  --border: oklch(0.64 0.018 255);
+  background-color: oklch(0.98 0.004 255);
+}
+.noc-show-card .noc-show-flow .flow-inverter-art {
+  color: var(--flow-grid);
+}
+.noc-show-card .noc-show-flow .flow-node-sub,
+.noc-show-card .noc-show-flow .flow-device-vents {
+  color: var(--actes-ink);
+}
+.noc-show-card .noc-show-flow .flow-scene > g > path {
+  stroke-width: 5px;
+}
+.noc-show-card .noc-show-flow .flow-particle {
+  r: 3.5px;
+  stroke: white;
+  stroke-width: 1px;
+}
+
+/* Portrait phones show readable full-width cards instead of shrinking a TV canvas. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .noc-tv {
+    zoom: 1 !important;
+    width: 100% !important;
+    min-width: 0;
+    height: calc(100dvh - 24px) !important;
+    overflow-y: auto;
+    padding: 0.75rem;
+  }
+  .noc-tv .noc-tv-header { flex-wrap: wrap; gap: 0.6rem; }
+  .noc-tv .noc-tv-slogan b { font-size: 1rem; }
+  .noc-tv .noc-show-scroll { flex: none; }
+  .noc-tv .noc-show { min-width: 0; height: auto; grid-template-rows: auto; }
+  .noc-tv .noc-show-top { grid-template-columns: repeat(2, minmax(0, 1fr)); container-type: normal; }
+  .noc-tv .noc-show-top > .noc-show-total { padding: 0.4rem; }
+  .noc-tv .noc-show-top > .noc-show-total span { min-height: 3rem; font-size: 0.85rem; }
+  .noc-tv .noc-show-top > .noc-show-total strong { font-size: 2rem; }
+  .noc-tv .noc-show-top > .noc-show-total em { font-size: 0.7rem; }
+  .noc-tv .noc-show-map { grid-column: 1 / -1; grid-row: 2; width: 100%; transform: none; }
+  .noc-tv .noc-show-cards { grid-template-columns: minmax(0, 1fr) !important; }
+  .noc-tv .noc-show-card { min-height: 300px; }
+  .noc-tv .noc-show-flow { min-height: 235px; }
+  .noc-tv .noc-show-flow .flow-scene { height: 235px; }
 }
 
 .noc-tv .noc-show-dots .noc-rotation-control {
