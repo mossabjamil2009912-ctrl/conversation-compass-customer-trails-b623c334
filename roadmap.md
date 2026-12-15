@@ -109,5 +109,5 @@
 
 ## Transition speed controls
 
-- [ ] Add independent protected shared speeds for card and map transitions, including previews.
-- [ ] Verify speed calculations, persistence, phone/desktop controls and real animations.
+- [x] Add independent protected shared speeds for card and map transitions, including previews.
+- [x] Verify speed calculations with 42 focused tests; desktop/phone independent previews, live synchronization, reload persistence and real rotation speeds passed, with settings restored and editing locked.
