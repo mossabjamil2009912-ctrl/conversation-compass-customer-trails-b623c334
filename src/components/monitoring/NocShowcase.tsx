@@ -12,6 +12,7 @@ import { NocCityLabel } from "./NocCityLabel";
 import { useNocPresentationValue } from "./NocPresentationSync";
 import { NocEditable } from "./NocEditable";
 import mapImg from "@/assets/yemen-transparent.png.asset.json";
+import agencyLogos from "@/assets/actes-agency-logos.png.asset.json";
 
 type Summary = ReturnType<typeof nocSummary>;
 type Row = Summary["rows"][number];
@@ -437,7 +438,12 @@ export function NocShowcase({
               <div>
                 <span data-testid="noc-ticker-text" className="noc-ticker-track" style={{ fontFamily: nocTickerFonts[tickerFont].family, fontSize: `${tickerFontSize}px`, fontWeight: tickerBold ? 700 : 400, animationDuration: `${nocTickerDuration(tickerPoints.join(" "), tickerSpeed)}s`, animationPlayState: tickerPaused ? "paused" : "running" }}>
                   {tickerPoints.map((point, index) => (
-                    <span key={`${index}-${point.slice(0, 16)}`} className="noc-ticker-point">{point}</span>
+                    <span key={`${index}-${point.slice(0, 16)}`} className="noc-ticker-point">
+                      {point}
+                      {index === 1 && (
+                        <img className="noc-ticker-agency-logos" src={agencyLogos.url} width={871} height={48} alt="شعارات الوكالات المعتمدة: LiPower، Suntech، Pylontech، HiTHIUM، Sunways، Top Cable، Sinexcel" />
+                      )}
+                    </span>
                   ))}
                 </span>
               </div>
