@@ -117,8 +117,10 @@ export function NocShowcase({
   const [cardBorderColor] = useNocPresentationValue("cardBorderColor");
   const [cardBackground] = useNocPresentationValue("cardBackground");
   const [stationTransition] = useNocPresentationValue("stationTransition");
+  const [stationTransitionSpeed] = useNocPresentationValue("stationTransitionSpeed");
   const cardGrid = useRef<HTMLDivElement>(null);
   const [mapTransition] = useNocPresentationValue("mapTransition");
+  const [mapTransitionSpeed] = useNocPresentationValue("mapTransitionSpeed");
   const mapLocations = useRef<HTMLDivElement>(null);
   const [tickerTitle] = useNocPresentationValue("tickerTitle");
   const [tickerText] = useNocPresentationValue("tickerText");
@@ -142,14 +144,14 @@ export function NocShowcase({
   const current = pages.length ? page % pages.length : 0;
   useEffect(() => {
     const cards = [...(cardGrid.current?.querySelectorAll<HTMLElement>(".noc-show-card") ?? [])];
-    const animations = animateNocCards(cards, stationTransition, page);
+    const animations = animateNocCards(cards, stationTransition, page, stationTransitionSpeed);
     return () => animations.forEach((animation) => animation.cancel());
-  }, [current, page, cardCount, stationTransition]);
+  }, [current, page, cardCount, stationTransition, stationTransitionSpeed]);
   useEffect(() => {
     const locations = [...(mapLocations.current?.querySelectorAll<HTMLElement>(".noc-map-city") ?? [])];
-    const animations = animateNocMapLocations(locations, mapTransition, page);
+    const animations = animateNocMapLocations(locations, mapTransition, page, mapTransitionSpeed);
     return () => animations.forEach((animation) => animation.cancel());
-  }, [current, page, cardCount, mapTransition]);
+  }, [current, page, cardCount, mapTransition, mapTransitionSpeed]);
   useEffect(() => {
     setPage(0);
   }, [cardCount]);
