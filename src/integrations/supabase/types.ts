@@ -817,6 +817,25 @@ export type Database = {
         }
         Relationships: []
       }
+      noc_presentations: {
+        Row: {
+          id: string
+          settings: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          settings?: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          settings?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: []
+      }
       notifications: {
         Row: {
           created_at: string
@@ -1477,6 +1496,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      patch_noc_presentation: { Args: { patch: Json }; Returns: undefined }
       search_catalog_chunks: {
         Args: { lim?: number; q: string }
         Returns: {
