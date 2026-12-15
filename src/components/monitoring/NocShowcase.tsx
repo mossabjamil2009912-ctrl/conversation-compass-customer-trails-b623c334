@@ -343,7 +343,8 @@ export function NocShowcase({
                               رمز لون الخلفية
                               <input
                                 aria-label="رمز لون خلفية مخطط التدفق"
-                                value={flowBackground ?? ""}
+                                key={flowBackground}
+                                defaultValue={flowBackground ?? ""}
                                 placeholder="#ffffff"
                                 onChange={(e) => {
                                   if (/^#[0-9a-f]{6}$/i.test(e.target.value))
