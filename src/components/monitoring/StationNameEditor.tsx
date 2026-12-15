@@ -7,15 +7,18 @@ import { Input } from "@/components/ui/input";
 import { Settings } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
-export function StationNameEditor({ pw, id, name }: { pw: string; id: string; name: string }) {
+import { renameNocStation } from "@/lib/noc-edit.functions";
+
+export function StationNameEditor({ pw, id, name, nocEditor = false }: { pw: string; id: string; name: string; nocEditor?: boolean }) {
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState(name);
   const [password, setPassword] = useState("");
   const [saved, setSaved] = useState(false);
   const save = useServerFn(adminRenameSystem);
+  const saveNoc = useServerFn(renameNocStation);
   const qc = useQueryClient();
   const mutation = useMutation({
-    mutationFn: () => save({ data: { pw: pw || password, id, name: value.trim() } }),
+    mutationFn: () => nocEditor ? saveNoc({ data: { id, name: value.trim() } }) : save({ data: { pw: pw || password, id, name: value.trim() } }),
     onSuccess: async () => {
       await Promise.all(
         ["admin-systems", "public-systems", "noc"].map((key) =>
@@ -68,7 +71,7 @@ export function StationNameEditor({ pw, id, name }: { pw: string; id: string; na
           onChange={(e) => setValue(e.target.value)}
         />
       </label>
-      {!pw && (
+      {!pw && !nocEditor && (
         <label className="grid gap-2">
           كلمة مرور المسؤول
           <Input
@@ -84,7 +87,7 @@ export function StationNameEditor({ pw, id, name }: { pw: string; id: string; na
       )}
       {mutation.isError && <p role="alert">{mutation.error.message}</p>}
       <div className="flex gap-2">
-        <Button type="submit" disabled={!value.trim() || (!pw && !password) || mutation.isPending}>
+        <Button type="submit" disabled={!value.trim() || (!nocEditor && !pw && !password) || mutation.isPending}>
           {mutation.isPending ? "جارٍ الحفظ…" : "حفظ اسم المحطة"}
         </Button>
         <Button

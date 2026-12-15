@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { act } from "react";
 import { afterEach, expect, it, vi } from "vitest";
 import { NocMapViewport } from "@/components/monitoring/NocMapViewport";
+vi.mock("@/components/monitoring/NocEditAccess", () => ({ useNocEditAccess: () => ({ enabled: true }) }));
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
@@ -137,3 +138,4 @@ it("allows moving beyond the original map width and height", () => {
     transform: "translate(0px, 0px) scale(1)",
   });
 });
+

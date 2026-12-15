@@ -19,12 +19,15 @@ import {
   type NocPresentation,
   type NocPresentationPatch,
 } from "@/lib/noc-presentation";
+import { useNocEditAccess } from "./NocEditAccess";
 const Context = createContext<{
   settings: NocPresentation;
+  saving: boolean;
   patch: (patch: NocPresentationPatch) => void;
 } | null>(null);
 const key = ["noc-presentation"];
 export function NocPresentationSync({ children }: { children: ReactNode }) {
+  const { enabled } = useNocEditAccess();
   const get = useServerFn(getNocPresentation),
     save = useServerFn(saveNocPresentation),
     qc = useQueryClient();
@@ -43,11 +46,11 @@ export function NocPresentationSync({ children }: { children: ReactNode }) {
   });
   const mutate = mutation.mutate;
   useEffect(() => {
-    if (!query.isSuccess || mutation.isPending || mutation.isError || !Object.keys(pending).length)
+    if (!enabled || !query.isSuccess || mutation.isPending || mutation.isError || !Object.keys(pending).length)
       return;
     const timer = setTimeout(() => mutate(pendingRef.current), 300);
     return () => clearTimeout(timer);
-  }, [pending, query.isSuccess, mutation.isPending, mutation.isError, mutate, retry]);
+  }, [enabled, pending, query.isSuccess, mutation.isPending, mutation.isError, mutate, retry]);
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const refresh = () => {
@@ -75,12 +78,15 @@ export function NocPresentationSync({ children }: { children: ReactNode }) {
     };
   }, [qc]);
   const patch = useCallback(
-    (value: NocPresentationPatch) => setPending((old) => ({ ...old, ...value })),
-    [],
+    (value: NocPresentationPatch) => {
+      if (enabled && query.isSuccess) setPending((old) => ({ ...old, ...value }));
+    },
+    [enabled, query.isSuccess],
   );
+  useEffect(() => { if (!enabled) setPending({}); }, [enabled]);
   const settings = mergeNocPresentation(query.data ?? {}, pending);
   return (
-    <Context.Provider value={{ settings, patch }}>
+    <Context.Provider value={{ settings, patch, saving: mutation.isPending || Object.keys(pending).length > 0 }}>
       <p role="status" style={{ color: "var(--foreground)", background: "var(--background)", margin: 0, fontSize: 12, textAlign: "center" }}>
         {query.isPending
           ? "جارٍ تحميل إعدادات العرض المشتركة…"
@@ -131,3 +137,5 @@ export function useNocPresentationValue<K extends keyof NocPresentation>(
   );
   return [current, set];
 }
+
+export function useNocPresentationSaving() { return useContext(Context)?.saving ?? false; }

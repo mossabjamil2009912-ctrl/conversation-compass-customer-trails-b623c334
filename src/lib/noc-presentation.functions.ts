@@ -4,10 +4,12 @@ export const getNocPresentation = createServerFn({ method: "GET" }).handler(asyn
   const { readNocPresentation } = await import("./noc-presentation.server");
   return readNocPresentation();
 });
-/** The owner explicitly allows public edits to these non-private appearance settings only. */
+/** Shared appearance is readable publicly; only a verified editor may save. */
 export const saveNocPresentation = createServerFn({ method: "POST" })
   .inputValidator((input) => nocPresentationPatchSchema.parse(input))
   .handler(async ({ data }) => {
+    const { requireNocEditor } = await import("./noc-edit.server");
+    await requireNocEditor();
     const { writeNocPresentation } = await import("./noc-presentation.server");
     return writeNocPresentation(data);
   });

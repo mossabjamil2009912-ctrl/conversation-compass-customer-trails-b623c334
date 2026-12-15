@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NocShowcase } from "@/components/monitoring/NocShowcase";
 import { nocSummary, type NocStation } from "@/lib/noc";
 vi.mock("@/components/monitoring/station/PowerFlow", () => ({ PowerFlow: () => null }));
+vi.mock("@/components/monitoring/NocEditAccess", () => ({ useNocEditAccess: () => ({ enabled: true }) }));
 const now = Date.parse("2026-12-14T16:00:00Z");
 const stations: NocStation[] = Array.from({ length: 10 }, (_, i) => ({
   id: `${i}`,

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
+import { useNocEditAccess } from "./NocEditAccess";
+
 export function NocCityLabel({
   name,
   color,
@@ -15,6 +17,7 @@ export function NocCityLabel({
   onColorChange: (color: string) => void;
   onEditingChange: (open: boolean) => void;
 }) {
+  const { enabled } = useNocEditAccess();
   const dialogColor = pickerColor ?? color;
   const [open, setOpen] = useState(false);
   const [host, setHost] = useState<HTMLElement | null>(null);
@@ -24,6 +27,7 @@ export function NocCityLabel({
     if (hold.current) clearTimeout(hold.current);
     hold.current = null;
   };
+  useEffect(() => { if (!enabled) { cancel(); setOpen(false); } }, [enabled]);
   useEffect(() => {
     setHost(document.body);
     return cancel;
@@ -49,6 +53,7 @@ export function NocCityLabel({
         style={{ color }}
         onContextMenu={(e) => e.preventDefault()}
         onPointerDown={(e) => {
+          if (!enabled) return;
           e.stopPropagation();
           cancel();
           start.current = { x: e.clientX, y: e.clientY };
@@ -68,6 +73,7 @@ export function NocCityLabel({
         onPointerCancel={cancel}
         onClick={(e) => e.stopPropagation()}
         onKeyDown={(e) => {
+          if (!enabled) return;
           e.stopPropagation();
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
@@ -79,7 +85,7 @@ export function NocCityLabel({
       >
         {name}
       </b>
-      {open &&
+      {enabled && open &&
         host &&
         createPortal(
           <section

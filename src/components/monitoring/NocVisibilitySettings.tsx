@@ -9,10 +9,9 @@ export function NocVisibilitySettings({ stations, pw }: { stations: NocStation[]
   const qc = useQueryClient();
   const [chosen, setChosen] = useState("");
   const [hidden, setHidden] = useState(false);
-  const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const mutation = useMutation({
-    mutationFn: () => save({ data: { systemId: chosen, hidden, pw: pw || password } }),
+    mutationFn: () => save({ data: { systemId: chosen, hidden, pw } }),
     onSuccess: async () => {
       await qc.invalidateQueries({ queryKey: ["noc"] });
       setMessage(hidden ? "تم إخفاء بطاقة المحطة" : "تم إظهار بطاقة المحطة");
@@ -45,12 +44,7 @@ export function NocVisibilitySettings({ stations, pw }: { stations: NocStation[]
             onChange={(event) => { setHidden(event.target.checked); setMessage(""); }} />
           إخفاء البطاقة من شاشة المحطات
         </label>
-        {!pw && <label>
-          كلمة مرور المسؤول
-          <input type="password" autoComplete="current-password" value={password}
-            onChange={(event) => setPassword(event.target.value)} />
-        </label>}
-        <button type="submit" disabled={!chosen || !(pw || password) || mutation.isPending}>
+        <button type="submit" disabled={!chosen || mutation.isPending}>
           {mutation.isPending ? "جارٍ الحفظ..." : "حفظ ظهور البطاقة"}
         </button>
       </form>

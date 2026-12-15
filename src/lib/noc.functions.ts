@@ -15,8 +15,8 @@ export const saveNocMetadata = createServerFn({ method: "POST" })
       .parse(d),
   )
   .handler(async ({ data }) => {
-    const { verifyNoc } = await import("./noc.server");
-    verifyNoc(data.pw);
+    const { requireNocEditor } = await import("./noc-edit.server");
+    await requireNocEditor();
     const { supabaseAdmin: db } = await import("./db.server");
     const { data: station, error: stationError } = await db
       .from("monitored_systems")
@@ -38,9 +38,8 @@ export const saveNocVisibility = createServerFn({ method: "POST" })
     hidden: z.boolean(),
   }).parse(d))
   .handler(async ({ data }) => {
-    const { validCustomerSettingsPassword } = await import("./customer-link.server");
-    if (!validCustomerSettingsPassword(data.pw, process.env["DASHBOARD_PASSWORD"]))
-      throw new Error("كلمة مرور المسؤول غير صحيحة");
+    const { requireNocEditor } = await import("./noc-edit.server");
+    await requireNocEditor();
     const { supabaseAdmin: db } = await import("./db.server");
     const { data: station, error: stationError } = await db.from("monitored_systems")
       .select("id").eq("id", data.systemId).eq("active", true).maybeSingle();
