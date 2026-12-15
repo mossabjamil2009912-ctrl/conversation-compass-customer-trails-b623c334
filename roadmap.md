@@ -136,3 +136,8 @@
 
 - [x] Show the agency heading directly with original-color transparent logos, without a repeated text list or white backing.
 - [x] Verify the agency point and transparent image on desktop and Android; 14 presentation tests passed.
+
+## Monitoring agency logos
+
+- [x] Replace the four existing agency filter names with original-color transparent logos without adding agencies or changing provider filters.
+- [x] Verify logo loading, layout and filtering on phone and laptop; all eight filters remain, no horizontal overflow, and 14 monitoring tests pass.

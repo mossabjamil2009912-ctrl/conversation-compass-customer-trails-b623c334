@@ -903,6 +903,19 @@ body:has(.energy-flow) .app-watermark img {
   gap: 0.25rem;
   font-size: 0.75rem;
 }
+.station-monitoring-brands .station-lipower { --station-brand: #ed0877; }
+.station-monitoring-brands .station-sinexcel { --station-brand: #27b64b; }
+.station-monitoring-brands .station-pylontech { --station-brand: #00a6a8; }
+.station-monitoring-brands .station-agency-filter-logo {
+  display: block;
+  width: 100%;
+  max-width: 6rem;
+  min-width: 0;
+  height: 1.25rem;
+  object-fit: contain;
+  background: transparent;
+}
+.station-monitoring-brands .station-brand-count { flex-shrink: 0; }
 .station-monitoring-stats {
   display: flex;
   flex-wrap: wrap;
