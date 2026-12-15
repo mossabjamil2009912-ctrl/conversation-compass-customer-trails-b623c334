@@ -1,0 +1,27 @@
+import { z } from "zod";
+const coordinate = z.number().finite().min(-20000).max(20000);
+export const nocViewSchema = z.object({ x: coordinate, y: coordinate, scale: z.number().min(0.1).max(4), width: z.number().min(0.25).max(3), height: z.number().min(0.25).max(3) }).strict();
+const color = z.string().regex(/^#[0-9a-f]{6}$/i);
+export const nocPresentationSchema = z.object({
+  cardView: nocViewSchema, flowView: nocViewSchema, liveView: nocViewSchema,
+  clockView: nocViewSchema, pvView: nocViewSchema, dailyView: nocViewSchema, alertView: nocViewSchema,
+  mapView: z.object({ x: coordinate, y: coordinate, scale: z.number().min(0.75).max(3) }).strict(),
+  flowBackground: color.nullable(), hideFlowFrames: z.boolean(), cityColor: color,
+  customColor: color, palette: z.enum(["original", "custom", "solar", "actes", "navy", "sand", "silver", "sky", "mint", "pearl"]),
+  pointColor: z.enum(["yellow", "blue", "red", "white"]),
+}).strict();
+export const nocPresentationPatchSchema = nocPresentationSchema.partial();
+export type NocPresentation = z.infer<typeof nocPresentationSchema>;
+export type NocPresentationPatch = Partial<NocPresentation>;
+const view = { x: 0, y: 0, scale: 1, width: 1, height: 1 };
+export const defaultNocPresentation: NocPresentation = {
+  cardView: view, flowView: view, liveView: view, clockView: view, pvView: view, dailyView: view, alertView: view,
+  mapView: { x: 0, y: 0, scale: 1 }, flowBackground: null, hideFlowFrames: false,
+  cityColor: "#ffffff", customColor: "#ef233c", palette: "original", pointColor: "red",
+};
+export function mergeNocPresentation(saved: unknown, pending: NocPresentationPatch = {}): NocPresentation {
+  return { ...defaultNocPresentation, ...nocPresentationPatchSchema.parse(saved), ...nocPresentationPatchSchema.parse(pending) };
+}
+export function remainingNocChanges(pending: NocPresentationPatch, sent: NocPresentationPatch): NocPresentationPatch {
+  return Object.fromEntries(Object.entries(pending).filter(([key, value]) => JSON.stringify(value) !== JSON.stringify(sent[key as keyof NocPresentation]))) as NocPresentationPatch;
+}

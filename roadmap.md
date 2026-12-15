@@ -31,6 +31,6 @@
 ## Shared wallboard presentation
 
 - [ ] Persist and synchronize all presentation settings across devices.
-- [ ] Confirm who may save shared changes (waiting on owner choice; default protected by administrator password).
+- [x] Owner approved public editing of shared appearance settings only.
 - [ ] Verify live two-screen updates and persistence after reload.
 - [ ] Regenerate Cloud types when scheduled maintenance ends (generation currently returns 503).
