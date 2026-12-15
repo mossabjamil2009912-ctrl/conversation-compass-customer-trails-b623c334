@@ -8,7 +8,7 @@
 
 ## Station screen changes
 
-- [ ] Add shared flow background color and optional hidden flow frames; verify editing and presentation.
+- [x] Add shared flow background color and optional hidden flow frames; 20 focused tests and desktop/phone browser checks passed.
 
 - [x] Match production meters and remove flashing card borders.
 - [x] Add synchronized card and independent flow stretching with edge handles.
