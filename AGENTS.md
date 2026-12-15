@@ -39,7 +39,7 @@ use the editor.
 - Use the published project URL as the frontend/update default; resolve saved source and exact project-preview destinations to it, but never classify the published host or preview hosts as legacy origins, preventing production-to-preview redirects while leaving previews local.
 - Keep wallboard card and flow geometry in separate shared presentation fields in NocShowcase; nested edit targets own their gestures so changes propagate without resizing the wrong group.
 - Use NocCityLabel for shared city-name color selection and isolate its long press from map/card gestures; presentation changes persist through NocPresentationSync.
-- Keep flow appearance in shared NocShowcase presentation state and expose it through NocEditable tools; scope frame hiding to decorative flow borders so energy paths and station cards stay intact.
+- Keep flow appearance in shared NocShowcase presentation state and expose map-style background presets through NocEditable tools using the existing flowBackground field, avoiding redundant saved state; scope frame hiding to decorative borders so energy paths and station cards stay intact.
 - Use the shared PowerFlow in expanded wallboard station flows without report mode, so clicking preserves the station view's animated energy particles rather than simplified arrows.
 
 - Persist NOC appearance through bounded public server-function patches to the singleton noc_presentations row; serialize/debounce writes and subscribe to filtered UPDATE events with reconnection refetch, so all devices agree without overwriting unrelated fields.
