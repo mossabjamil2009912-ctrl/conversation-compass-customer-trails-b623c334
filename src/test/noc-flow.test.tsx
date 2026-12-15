@@ -27,21 +27,30 @@ describe("NOC station energy flow from measured readings", () => {
   it("moves measured solar and load forward and imported grid toward the inverter", () => {
     const row = nocSummary([station], now).rows[0]!;
     const { container } = render(<NocStationFlow station={row} />);
-    expect(container.querySelectorAll("animateMotion")).toHaveLength(9);
-    expect(container.querySelector(".noc-flow-grid animateMotion")?.getAttribute("keyPoints")).toBe(
+    expect(container.querySelectorAll("circle.flow-particle animateMotion")).toHaveLength(6);
+    expect(container.querySelectorAll(".noc-flow-arrow, .flow-direction-arrow, .flow-particle path")).toHaveLength(0);
+    expect(container.querySelectorAll("circle.flow-particle animateMotion")[4]?.getAttribute("keyPoints")).toBe(
       "0;1",
     );
     expect(container.textContent).toContain("10 kW");
-    expect(container.textContent).toContain("65 %");
-    expect(container.querySelector(".noc-flow-battery animateMotion")).toBeNull();
+    expect(container.textContent).toContain("65%");
+    expect(container.querySelector(".flow-battery-gauge")).not.toBeNull();
+    expect(container.querySelector(".flow-inverter-art")).not.toBeNull();
   });
-  it("reverses exported grid arrows", () => {
+  it("reverses exported grid energy particles", () => {
     const row = nocSummary([{ ...station, reading: { ...station.reading!, grid_kw: 2 } }], now)
       .rows[0]!;
     const { container } = render(<NocStationFlow station={row} />);
-    expect(container.querySelector(".noc-flow-grid animateMotion")?.getAttribute("keyPoints")).toBe(
+    expect(container.querySelectorAll("circle.flow-particle animateMotion")[4]?.getAttribute("keyPoints")).toBe(
       "1;0",
     );
+  });
+  it("shows measured battery discharge flowing toward the inverter", () => {
+    const row = nocSummary([{ ...station, reading: { ...station.reading!, battery_kw: -3 } }], now).rows[0]!;
+    const { container } = render(<NocStationFlow station={row} />);
+    expect(container.querySelectorAll("circle.flow-particle animateMotion")).toHaveLength(8);
+    expect(container.querySelectorAll("circle.flow-particle animateMotion")[6]?.getAttribute("keyPoints")).toBe("1;0");
+    expect(container.textContent).toContain("تفريغ");
   });
   it.each([null, { ...station.reading!, ts: new Date(now - 15 * 60_000).toISOString() }])(
     "never animates stale or missing readings",
