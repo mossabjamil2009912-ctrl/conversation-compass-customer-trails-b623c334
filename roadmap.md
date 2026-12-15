@@ -39,5 +39,5 @@
 
 ## Laptop customer station list
 
-- [ ] Arrange compact station cards in three/four desktop columns and organize filters, without changing phone layout or monitoring logic.
-- [ ] Verify desktop/phone presentation, station opening, filters and existing monitoring tests.
+- [x] Arrange compact station cards in three/four desktop columns and organize filters, without changing phone layout or monitoring logic.
+- [x] Verify 1280px/1920px desktop and 384px phone presentation, station opening, search and brand filters; 12 existing monitoring tests passed.
