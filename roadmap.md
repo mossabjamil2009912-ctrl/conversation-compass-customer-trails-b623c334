@@ -56,5 +56,5 @@
 
 ## Compact station controls
 
-- [ ] Replace station rename panel with a title-adjacent gear and compact edit dialog; make Huawei check a small toolbar button without changing its operation.
-- [ ] Verify desktop/phone controls and existing rename authorization tests.
+- [x] Replace station rename panel with a title-adjacent gear and compact edit dialog; make Huawei check a small toolbar button without changing its operation.
+- [x] Verify desktop/phone controls, opening/cancelling the editor in both station screens and existing rename authorization tests.
