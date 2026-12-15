@@ -3,7 +3,7 @@
 ## Ticker heading models
 
 - [x] Add protected shared selection between the existing red company title and the supplied ACTES logo on white, without changing scrolling copy.
-- [ ] Verify both models on desktop/phone, saved selection, synchronization and presentation/security tests.
+- [x] Verify both models on desktop/phone, synchronization, reload persistence and editing lock; 22 presentation/security tests passed, with the original red title restored.
 
 ## Published redirect correction
 
