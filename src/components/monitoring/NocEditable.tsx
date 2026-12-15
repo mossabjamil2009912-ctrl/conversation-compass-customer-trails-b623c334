@@ -9,6 +9,8 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
+import { useNocPresentationValue } from "./NocPresentationSync";
+const sharedKeys = { Live: "liveView", "الوقت": "clockView", "القدرة الإنتاجية اللحظية": "pvView", "إنتاج الطاقة اليوم": "dailyView", "شريط التنبيهات": "alertView" } as const;
 
 export const initialNocView = { x: 0, y: 0, scale: 1, width: 1, height: 1 };
 export type NocView = typeof initialNocView;
@@ -47,13 +49,16 @@ export function NocEditable({
 }) {
   const [open, setOpen] = useState(false);
   const [localView, setLocalView] = useState(initial);
-  const view = sharedView ?? localView;
+  const field = sharedKeys[name as keyof typeof sharedKeys];
+  const [syncedView, setSyncedView] = useNocPresentationValue(field ?? "liveView");
+  const view = sharedView ?? (field ? syncedView : localView);
   const latest = useRef(view);
   latest.current = view;
   const setView = (update: NocView | ((value: NocView) => NocView)) => {
     const next = typeof update === "function" ? update(latest.current) : update;
     latest.current = next;
     if (onViewChange) onViewChange(next);
+    else if (field) setSyncedView(next);
     else setLocalView(next);
   };
   const element = useRef<HTMLElement | null>(null);
@@ -313,7 +318,7 @@ export function NocEditable({
                 ←
               </button>
             </div>
-            <p>اسحب العنصر لتحريكه · التعديل لهذه الجلسة فقط</p>
+            <p>اسحب العنصر لتحريكه · إعدادات العرض مشتركة بين الأجهزة</p>
             <div className="noc-element-buttons">
               <button type="button" onClick={() => setView(initial)}>
                 إعادة الحجم والمكان

@@ -27,3 +27,10 @@
 - [ ] Verify retained external services, protected workflows, and schedules (waiting on service credentials and publishing).
 - [x] Complete production URL cutover and verify published home without preview redirects.
 - [ ] Verify installed/offline copies on the owner's device (not covered by a fresh browser check).
+
+## Shared wallboard presentation
+
+- [ ] Persist and synchronize all presentation settings across devices.
+- [x] Owner approved public editing of shared appearance settings only.
+- [ ] Verify live two-screen updates and persistence after reload.
+- [ ] Regenerate Cloud types when scheduled maintenance ends (generation currently returns 503).

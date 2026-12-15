@@ -4,7 +4,7 @@ import { nocWorkingPages, type nocSummary } from "@/lib/noc";
 import { PowerFlow } from "./station/PowerFlow";
 import { NocMapViewport } from "./NocMapViewport";
 import { NocCityLabel } from "./NocCityLabel";
-import { initialNocView } from "./NocEditable";
+import { useNocPresentationValue } from "./NocPresentationSync";
 import { NocEditable } from "./NocEditable";
 import mapImg from "@/assets/yemen-transparent.png.asset.json";
 
@@ -188,11 +188,11 @@ export function NocShowcase({
 }) {
   const pages = nocWorkingPages(summary.rows, cardCount);
   const working = pages.flat();
-  const [cardView, setCardView] = useState(initialNocView);
-  const [flowView, setFlowView] = useState(initialNocView);
-  const [flowBackground, setFlowBackground] = useState<string | null>(null);
-  const [hideFlowFrames, setHideFlowFrames] = useState(false);
-  const [cityColor, setCityColor] = useState("#ffffff");
+  const [cardView, setCardView] = useNocPresentationValue("cardView");
+  const [flowView, setFlowView] = useNocPresentationValue("flowView");
+  const [flowBackground, setFlowBackground] = useNocPresentationValue("flowBackground");
+  const [hideFlowFrames, setHideFlowFrames] = useNocPresentationValue("hideFlowFrames");
+  const [cityColor, setCityColor] = useNocPresentationValue("cityColor");
   const [page, setPage] = useState(0);
   const [editing, setEditingCount] = useState(0);
   const setEditing = useCallback(
@@ -363,7 +363,7 @@ export function NocShowcase({
                             <button type="button" onClick={() => setFlowBackground(null)}>
                               إعادة الخلفية الأصلية
                             </button>
-                            <p>خيارات المظهر تطبق على جميع مخططات التدفق لهذه الجلسة فقط</p>
+                            <p>خيارات المظهر تحفظ وتطبق على جميع الأجهزة</p>
                           </div>
                         }
                       >
