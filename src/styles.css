@@ -2246,11 +2246,11 @@ body:has(.noc-screen) .app-watermark {
   .noc-map-city.is-active i,
   .noc-show-card,
   .noc-show-cards,
-  .noc-show-ticker span,
+  .noc-show-ticker .noc-ticker-track,
   .noc-show-ticker.is-alert b {
     animation: none;
   }
-  .noc-show-ticker span {
+  .noc-show-ticker .noc-ticker-track {
     padding-inline-start: 1rem;
   }
 }
