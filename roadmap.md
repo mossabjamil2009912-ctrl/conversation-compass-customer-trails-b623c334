@@ -73,5 +73,5 @@
 
 ## Compact monitoring filters
 
-- [ ] Shrink status buttons and add four brand-colored filters without changing provider connections.
-- [ ] Verify laptop/phone presentation, filter counts and existing monitoring tests.
+- [x] Shrink status buttons into compact inline controls and add four brand-colored filters without changing provider connections.
+- [x] Verify laptop/phone presentation, status/brand interactions and real zero counts without overflow; 28 monitoring tests passed.
