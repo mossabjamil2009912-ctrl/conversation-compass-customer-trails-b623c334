@@ -2572,10 +2572,10 @@ body:has(.noc-tv) {
 
 /* Keep measured energy paths visible on silver and user-selected backgrounds. */
 .noc-show-card .noc-show-flow {
-  --flow-solar: oklch(0.65 0.16 78);
-  --flow-battery: oklch(0.56 0.17 155);
-  --flow-grid: oklch(0.55 0.2 255);
-  --flow-load: oklch(0.58 0.21 15);
+  --flow-solar: oklch(0.82 0.17 95);
+  --flow-battery: oklch(0.65 0.19 155);
+  --flow-grid: oklch(0.6 0.2 250);
+  --flow-load: oklch(0.6 0.22 20);
   --flow-panel: oklch(0.3 0.06 240);
   --border: oklch(0.64 0.018 255);
   background-color: oklch(0.98 0.004 255);
@@ -2587,20 +2587,38 @@ body:has(.noc-tv) {
 .noc-show-card .noc-show-flow .flow-device-vents {
   color: var(--actes-ink);
 }
-.noc-show-card .noc-show-flow .flow-scene > g > path {
+.noc-show-card .noc-show-flow .flow-scene > g > path:not(.flow-direction-arrow) {
   stroke-width: 5px;
 }
-/* White moving points stay distinct from every source-colored energy path. */
+/* Wallboard: the measured path is only a faint gray track; the moving points carry their source colors. */
 .noc-screen {
-  --noc-flow-particle: #fff;
+  --noc-flow-track: oklch(0.91 0.008 255);
   --noc-flow-particle-outline: #14263d;
+}
+.noc-screen .noc-show-flow .flow-scene > g > path:not(.flow-direction-arrow) {
+  stroke: var(--noc-flow-track);
+  stroke-opacity: 1;
 }
 .noc-screen circle.flow-particle {
   r: 3.5px;
-  fill: var(--noc-flow-particle);
   stroke: var(--noc-flow-particle-outline);
   stroke-width: 1px;
   paint-order: stroke fill;
+}
+.noc-screen circle.flow-particle-solar {
+  fill: var(--flow-solar);
+}
+.noc-screen circle.flow-particle-battery {
+  fill: var(--flow-battery);
+}
+.noc-screen circle.flow-particle-grid {
+  fill: var(--flow-grid);
+}
+.noc-screen circle.flow-particle-load {
+  fill: var(--flow-load);
+}
+.noc-screen circle.flow-particle-gen {
+  fill: var(--flow-gen);
 }
 
 .noc-tv .noc-show-dots .noc-rotation-control {
