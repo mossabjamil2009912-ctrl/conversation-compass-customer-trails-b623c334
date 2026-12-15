@@ -81,7 +81,7 @@ export function NocPresentationSync({ children }: { children: ReactNode }) {
   const settings = mergeNocPresentation(query.data ?? {}, pending);
   return (
     <Context.Provider value={{ settings, patch }}>
-      <p role="status">
+      <p role="status" style={{ color: "var(--foreground)", background: "var(--background)", margin: 0, fontSize: 12, textAlign: "center" }}>
         {query.isPending
           ? "جارٍ تحميل إعدادات العرض المشتركة…"
           : query.isError

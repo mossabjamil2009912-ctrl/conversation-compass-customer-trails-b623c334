@@ -30,7 +30,7 @@
 
 ## Shared wallboard presentation
 
-- [ ] Persist and synchronize all presentation settings across devices.
+- [x] Persist and synchronize colors, frames, geometry, header elements, map and card count across devices.
 - [x] Owner approved public editing of shared appearance settings only.
-- [ ] Verify live two-screen updates and persistence after reload.
+- [x] Verify live desktop/phone updates, reload persistence and 29 focused tests.
 - [ ] Regenerate Cloud types when scheduled maintenance ends (generation currently returns 503).

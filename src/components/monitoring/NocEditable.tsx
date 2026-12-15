@@ -35,7 +35,7 @@ const edgeNames: Record<string, string> = {
   sw: "من أسفل اليسار",
 };
 
-/** Keep the original grid element, transforming its presentation only for this viewing session. */
+/** Keep the original grid element, transforming its centrally shared presentation without changing the grid. */
 export function NocEditable({
   name,
   children,
