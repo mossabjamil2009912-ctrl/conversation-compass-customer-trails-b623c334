@@ -8,6 +8,7 @@
 
 ## Station screen changes
 
+- [ ] Replace the expanded arrow diagram with the station's animated energy flow and verify desktop/phone clicks and measured flow tests.
 - [x] Add shared flow background color and optional hidden flow frames; 20 focused tests and desktop/phone browser checks passed.
 
 - [x] Match production meters and remove flashing card borders.

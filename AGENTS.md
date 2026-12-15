@@ -40,3 +40,4 @@ use the editor.
 - Keep wallboard card and flow geometry in separate shared session states in NocShowcase; nested edit targets own their gestures so changes propagate without resizing the wrong group.
 - Use NocCityLabel for shared city-name color selection and isolate its long press from map/card gestures; presentation changes remain session-only.
 - Keep flow appearance in shared NocShowcase session state and expose it through NocEditable tools; scope frame hiding to decorative flow borders so energy paths and station cards stay intact.
+- Use the shared PowerFlow in expanded wallboard station flows without report mode, so clicking preserves the station view's animated energy particles rather than simplified arrows.
