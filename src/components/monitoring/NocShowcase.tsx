@@ -11,6 +11,17 @@ import mapImg from "@/assets/yemen-transparent.png.asset.json";
 type Summary = ReturnType<typeof nocSummary>;
 type Row = Summary["rows"][number];
 
+const FLOW_BACKGROUND_PRESETS = [
+  { color: "#f5df9b", label: "١ — ذهبي شمسي" },
+  { color: "#d4d6d8", label: "٢ — رمادي أكتس" },
+  { color: "#b8cee5", label: "٣ — أزرق الألواح" },
+  { color: "#ead8b8", label: "٤ — رملي دافئ" },
+  { color: "#e4e9ef", label: "٥ — فضي مضيء" },
+  { color: "#d3effa", label: "٦ — سماوي فاتح" },
+  { color: "#d6f0e2", label: "٧ — نعناعي فاتح" },
+  { color: "#f7efdf", label: "٨ — لؤلؤي دافئ" },
+] as const;
+
 // Coordinates refer to the original 4:3 asset; the display crops only vertical transparent margins.
 const CITY_POINTS: [string, number, number][] = [
   ["صعدة", 20, 33],
@@ -243,6 +254,30 @@ export function NocShowcase({
                         stretch
                         tools={
                           <div className="noc-flow-appearance-tools">
+                            <label>
+                              <span>نماذج لون خلفية التدفق</span>
+                              <select
+                                aria-label="نماذج لون خلفية التدفق"
+                                value={
+                                  flowBackground === null
+                                    ? "original"
+                                    : FLOW_BACKGROUND_PRESETS.find(
+                                        ({ color }) => color === flowBackground.toLowerCase(),
+                                      )?.color ?? "custom"
+                                }
+                                onChange={(e) => {
+                                  const value = e.target.value;
+                                  if (value === "original") setFlowBackground(null);
+                                  else setFlowBackground(value === "custom" ? "#ffffff" : value);
+                                }}
+                              >
+                                <option value="original">الخلفية الأصلية</option>
+                                {FLOW_BACKGROUND_PRESETS.map(({ color, label }) => (
+                                  <option key={color} value={color}>{label}</option>
+                                ))}
+                                <option value="custom">أي لون مخصص</option>
+                              </select>
+                            </label>
                             <label>
                               <span>لون خلفية مخطط التدفق</span>
                               <input
