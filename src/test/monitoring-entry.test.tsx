@@ -358,3 +358,41 @@ it("All shows both brands immediately and switches between brands without a sepa
   expect(screen.getByRole("button", { name: /deye-station/ })).toBeTruthy();
   client.clear();
 });
+
+it.each([
+  ["lipower", "LiPower"],
+  ["sungrow", "Sungrow"],
+  ["sinexcel", "Sinexcel"],
+  ["pylontech", "Pylontech"],
+])("filters %s by its own stored brand without including Solis", async (brand, title) => {
+  const ts = new Date().toISOString();
+  api.public.mockResolvedValue({
+    systems: [brand, "solis"].map((id) => ({
+      id, brand: id, customer_name: `${id}-station`, customer_phone: "",
+      station_id: id, last_seen_at: ts,
+    })),
+    latest: [brand, "solis"].map((id) => ({ system_id: id, ts, load_kw: 2, pv_kw: 1 })),
+    days: [], alerts: [],
+  });
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  render(<QueryClientProvider client={client}><MonitoringAdmin pw="" readOnly /></QueryClientProvider>);
+  const target = await screen.findByRole("button", { name: title });
+  await waitFor(() => expect(target).toHaveTextContent("1"));
+  fireEvent.click(target);
+  expect(screen.getByRole("button", { name: new RegExp(`${brand}-station`) })).toBeTruthy();
+  expect(screen.queryByRole("button", { name: /solis-station/ })).toBeNull();
+  expect(screen.getByRole("button", { name: /^المحطات/ })).toHaveTextContent("1");
+  expect(api.sync).not.toHaveBeenCalled();
+  client.clear();
+});
+
+it("shows zero for unconnected brands without inventing station counts", async () => {
+  api.public.mockResolvedValue({ systems: [], latest: [], days: [], alerts: [] });
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  render(<QueryClientProvider client={client}><MonitoringAdmin pw="" readOnly /></QueryClientProvider>);
+  await waitFor(() => expect(api.public).toHaveBeenCalled());
+  for (const name of ["LiPower", "Sungrow", "Sinexcel", "Pylontech"]) {
+    expect(screen.getByRole("button", { name })).toHaveTextContent("0");
+  }
+  client.clear();
+});

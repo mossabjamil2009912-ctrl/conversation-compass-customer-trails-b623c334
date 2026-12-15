@@ -36,6 +36,17 @@ const StationMark = ({ name, brand, size }: { name: string; brand: Brand; size: 
 );
 
 type Filter = "all" | "ok" | "alert" | "offline";
+// Display filters are independent of the providers that currently support live polling.
+const MONITORING_BRANDS = [
+  { id: "solis", label: "Solis" },
+  { id: "deye", label: "Deye" },
+  { id: "huawei", label: "Huawei" },
+  { id: "lipower", label: "LiPower" },
+  { id: "sungrow", label: "Sungrow" },
+  { id: "sinexcel", label: "Sinexcel" },
+  { id: "pylontech", label: "Pylontech" },
+] as const;
+type MonitoringBrand = (typeof MONITORING_BRANDS)[number]["id"];
 
 /** Staff: link customers' inverters and see every system's state. */
 export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly?: boolean }) {
@@ -58,7 +69,7 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
   const [adding, setAdding] = useState(false),
     [open, setOpen] = useState<string | null>(null),
     [filter, setFilter] = useState<Filter>("all"),
-    [brandF, setBrandF] = useState<Brand | null>(null);
+    [brandF, setBrandF] = useState<MonitoringBrand | null>(null);
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -171,7 +182,7 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
   return (
     <div dir="rtl" className="station-screen station-monitoring-list mx-auto grid w-full max-w-2xl gap-3 p-3 lg:max-w-none">
       <div className="station-monitoring-toolbar grid gap-3">
-      <div role="group" aria-label="الماركة" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div role="group" aria-label="الماركة" className="station-monitoring-brands">
         <Button
           variant="outline"
           type="button"
@@ -186,14 +197,14 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
           <span dir="ltr">All</span>
           <span className="text-xs">{d?.systems.length ?? 0}</span>
         </Button>
-        {(["solis", "deye", "huawei"] as Brand[]).map((b) => {
+        {MONITORING_BRANDS.map(({ id: b, label: brandName }) => {
           const n = (d?.systems ?? []).filter((s) => s.brand === b).length;
           return (
             <Button
               variant="outline"
               key={b}
               type="button"
-              aria-label={brandLabel(b)}
+              aria-label={brandName}
               aria-pressed={brandF === b}
               onClick={() => {
                 setBrandF(b);
@@ -201,7 +212,7 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
               }}
               className={`station-${b} station-brand-filter h-9 min-w-0 gap-1.5 rounded-xl border-2 px-2 text-sm font-bold`}
             >
-              <span dir="ltr">{brandLabel(b)}</span>
+              <span dir="ltr">{brandName}</span>
               <span className="station-brand-count rounded-full px-1.5 text-xs">{n}</span>
             </Button>
           );
@@ -215,7 +226,7 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
       />
       </div>
       {d && (
-        <div className="station-monitoring-stats grid grid-cols-4 gap-1.5 text-center">
+        <div className="station-monitoring-stats" role="group" aria-label="حالة المحطات">
           {(
             [
               ["المحطات", bs.length, "all"],
@@ -238,7 +249,7 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
               type="button"
               aria-pressed={filter === k}
               onClick={() => setFilter(k)}
-              className={`grid h-auto gap-0 rounded-xl px-1 py-1 ${k === "ok" ? "station-working border-s-green/30" : filter === k ? "border-primary" : "border-border"}`}
+              className={`rounded-xl ${k === "ok" ? "station-working border-s-green/30" : filter === k ? "border-primary" : "border-border"}`}
             >
               <span
                 className={`text-[10px] font-normal ${k === "ok" ? "" : "text-muted-foreground"}`}

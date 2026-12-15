@@ -47,6 +47,7 @@ use the editor.
 - Reserve a separate left-hand column for map controls and bound the palette to the remaining width, so color tools never cover zoom, reset or close controls.
 - Scope high-contrast source fills and stronger energy paths to wallboard flows; keep shared background/frame overrides intact and retain the fitted landscape canvas and horizontal cards on phones, including portrait orientation.
 - Scope customer monitoring desktop grid and toolbar styles to MonitoringAdmin's list classes, preserving phone cards and station detail views while avoiding full-width stretched desktop rows.
+- Keep monitoring display-brand filters separate from supported telemetry providers, so adding a filter never implies or changes a live integration; scope compact status controls to the monitoring list.
 - Keep wallboard music in NocMusicSettings with bundled asset pointers; persist preset and volume through presentation patches, but start/cancel playback per device to respect browser consent and keep alarm audio independent.
 - Keep cardBackground as a separate nullable shared appearance field, applied only to wallboard card fills; null restores the transparent original without changing border or flow appearance.
 - Use shared cardBorderColor for wallboard card borders and their static glow, independent of station brand; expose selection in wallboard settings without recoloring energy paths or station detail pages.
