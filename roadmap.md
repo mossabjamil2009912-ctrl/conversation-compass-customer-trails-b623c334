@@ -141,3 +141,8 @@
 
 - [x] Replace the four existing agency filter names with original-color transparent logos without adding agencies or changing provider filters.
 - [x] Verify logo loading, layout and filtering on phone and laptop; all eight filters remain, no horizontal overflow, and 14 monitoring tests pass.
+
+## Ticker ordering and notification channels
+
+- [x] Move digital engineering applications directly before cloud monitoring and name SMS, WhatsApp and company apps in the monitoring copy, preserving all other points and shared appearance.
+- [x] Verify saved copy and desktop/phone rendering; the applications point directly precedes monitoring, all three notification channels appear, agency logos remain second, and 14 presentation tests pass.
