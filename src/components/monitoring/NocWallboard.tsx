@@ -21,6 +21,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getNoc, refreshNoc, saveNocMetadata } from "@/lib/noc.functions";
 import { nocSummary, type NocStation } from "@/lib/noc";
+import { defaultNocPresentation } from "@/lib/noc-presentation";
 import logo from "@/assets/actes-wallboard-transparent.png.asset.json";
 import { NocStationFlow } from "./NocStationFlow";
 import { NocShowcase } from "./NocShowcase";
@@ -69,6 +70,7 @@ function NocWallboardContent({
     [sound, setSound] = useState(false),
     [full, setFull] = useState(false);
   const [cardCount, setCardCount] = useNocPresentationValue("cardCount");
+  const [cardBorderColor, setCardBorderColor] = useNocPresentationValue("cardBorderColor");
   const [now, setNow] = useState(Date.parse(initial.fetchedAt)),
     [message, setMessage] = useState("");
   const [chosen, setChosen] = useState(""),
@@ -284,6 +286,22 @@ function NocWallboardContent({
       )}
       <section hidden={!settings} className="noc-panel noc-settings" aria-label="إعداد تصنيف المحطات">
           <NocMusicSettings open={settings} />
+          <label>
+            لون إطارات بطاقات المحطات
+            <input
+              type="color"
+              aria-label="لون إطارات بطاقات المحطات"
+              value={cardBorderColor}
+              onChange={(e) => setCardBorderColor(e.target.value)}
+            />
+          </label>
+          <button
+            type="button"
+            onClick={() => setCardBorderColor(defaultNocPresentation.cardBorderColor)}
+          >
+            إعادة الإطارات إلى الأزرق
+          </button>
+          <p>لون الإطارات يحفظ لجميع البطاقات والأجهزة.</p>
           <label>
             عدد بطاقات المحطات المعروضة
             <select value={cardCount} onChange={(e) => setCardCount(Number(e.target.value))}>

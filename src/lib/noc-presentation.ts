@@ -27,6 +27,7 @@ export const nocPresentationSchema = z
       .object({ x: coordinate, y: coordinate, scale: z.number().min(0.75).max(3) })
       .strict(),
     flowBackground: color.nullable(),
+    cardBorderColor: color,
     hideFlowFrames: z.boolean(),
     musicPreset: z.enum(["tech", "epic", "synthwave"]),
     musicVolume: z.number().min(0).max(1),
@@ -69,6 +70,7 @@ export const defaultNocPresentation: NocPresentation = {
   alertView: view,
   mapView: { x: 0, y: 0, scale: 1 },
   flowBackground: null,
+  cardBorderColor: "#0859a8",
   hideFlowFrames: false,
   musicPreset: "tech",
   musicVolume: 0.35,

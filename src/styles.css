@@ -1991,8 +1991,8 @@ body:has(.noc-screen) .app-watermark {
   display: grid;
   gap: 0.5rem;
   grid-template-rows: auto 1fr auto;
-  border-color: var(--station-brand-line, var(--actes-line));
-  box-shadow: 0 0 10px color-mix(in oklch, var(--station-brand, var(--actes-red)) 35%, transparent);
+  border-color: var(--noc-card-border, var(--station-deye-primary));
+  box-shadow: 0 0 10px color-mix(in oklch, var(--noc-card-border, var(--station-deye-primary)) 35%, transparent);
 }
 .noc-show-card header {
   display: flex;
