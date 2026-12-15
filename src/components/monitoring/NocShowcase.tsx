@@ -392,7 +392,8 @@ export function NocShowcase({
                         </span>
                         <NocCityLabel
                           name={s.city || "مدينة غير مصنفة"}
-                          color={cityColor}
+                          color="var(--actes-ink)"
+                          pickerColor={cityColor}
                           onColorChange={setCityColor}
                           onEditingChange={setEditing}
                         />
