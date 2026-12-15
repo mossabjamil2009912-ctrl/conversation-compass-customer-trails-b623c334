@@ -98,5 +98,5 @@
 
 ## Map location transitions
 
-- [ ] Add independent protected shared map motion presets and isolated previews, keeping coordinates and map appearance intact.
-- [ ] Verify transition timing, reduced motion, phone/desktop persistence and shared selection.
+- [x] Add five independent protected shared map motion presets, automatic variation, no-motion option and isolated previews, keeping coordinates and map appearance intact.
+- [x] Verify real ten-second map transitions, all previews, locked settings, desktop reload persistence and phone synchronization in the browser; focused tests cover reduced motion and coordinate preservation.
