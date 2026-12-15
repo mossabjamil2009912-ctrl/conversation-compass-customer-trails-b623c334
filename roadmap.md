@@ -50,4 +50,4 @@
 ## Unified wallboard card borders
 
 - [x] Default all station-flow card frames and glow to blue; provide a shared any-color setting and blue reset.
-- [ ] Verify custom color synchronization and reload persistence on desktop/phone, with focused appearance tests.
+- [x] Verify blue default, custom color synchronization, phone reload persistence and blue reset on desktop/phone; 27 focused tests passed.
