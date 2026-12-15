@@ -53,3 +53,8 @@
 
 - [x] Default all station-flow card frames and glow to blue; provide a shared any-color setting and blue reset.
 - [x] Verify blue default, custom color synchronization, phone reload persistence and blue reset on desktop/phone; 27 focused tests passed.
+
+## Compact station controls
+
+- [x] Replace station rename panel with a title-adjacent gear and compact edit dialog; make Huawei check a small toolbar button without changing its operation.
+- [x] Verify desktop/phone controls, opening/cancelling the editor in both station screens and existing rename authorization tests.
