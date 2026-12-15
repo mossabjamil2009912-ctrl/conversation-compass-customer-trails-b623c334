@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { MapPin, ShieldCheck, Sun, TriangleAlert, Zap } from "lucide-react";
 import { nocWorkingPages, type nocSummary } from "@/lib/noc";
 import { nocTickerDuration, nocTickerFonts } from "@/lib/noc-presentation";
+import { nocTickerPoints } from "@/lib/noc-ticker";
 import { animateNocCards } from "@/lib/noc-transitions";
 import { animateNocMapLocations } from "@/lib/noc-map-transitions";
 import { NocTickerTypography } from "./NocTickerTypography";
@@ -129,7 +130,7 @@ export function NocShowcase({
   const [tickerFontSize] = useNocPresentationValue("tickerFontSize");
   const [tickerBold] = useNocPresentationValue("tickerBold");
   const [tickerPaused, setTickerPaused] = useState(false);
-  const scrollingText = tickerText.replace(/\s*\n+\s*/g, "   ◆   ");
+  const tickerPoints = nocTickerPoints(tickerText);
   const [flowView, setFlowView] = useNocPresentationValue("flowView");
   const [flowBackground, setFlowBackground] = useNocPresentationValue("flowBackground");
   const [hideFlowFrames, setHideFlowFrames] = useNocPresentationValue("hideFlowFrames");
@@ -434,8 +435,10 @@ export function NocShowcase({
                 {tickerTitle}
               </b>
               <div>
-                <span data-testid="noc-ticker-text" style={{ fontFamily: nocTickerFonts[tickerFont].family, fontSize: `${tickerFontSize}px`, fontWeight: tickerBold ? 700 : 400, animationDuration: `${nocTickerDuration(scrollingText, tickerSpeed)}s`, animationPlayState: tickerPaused ? "paused" : "running" }}>
-                  {scrollingText}
+                <span data-testid="noc-ticker-text" className="noc-ticker-track" style={{ fontFamily: nocTickerFonts[tickerFont].family, fontSize: `${tickerFontSize}px`, fontWeight: tickerBold ? 700 : 400, animationDuration: `${nocTickerDuration(tickerPoints.join(" "), tickerSpeed)}s`, animationPlayState: tickerPaused ? "paused" : "running" }}>
+                  {tickerPoints.map((point, index) => (
+                    <span key={`${index}-${point.slice(0, 16)}`} className="noc-ticker-point">{point}</span>
+                  ))}
                 </span>
               </div>
             </div>
