@@ -1,19 +1,38 @@
 import { describe, expect, it } from "vitest";
-import { defaultNocPresentation, mergeNocPresentation, nocPresentationPatchSchema, remainingNocChanges } from "@/lib/noc-presentation";
+import {
+  defaultNocPresentation,
+  mergeNocPresentation,
+  nocPresentationPatchSchema,
+  remainingNocChanges,
+} from "@/lib/noc-presentation";
 describe("shared wallboard appearance", () => {
   it("merges separate device edits without removing saved fields", () => {
-    const merged = mergeNocPresentation({ cityColor: "#cc33aa", flowBackground: "#16485c" }, { hideFlowFrames: true });
+    const merged = mergeNocPresentation(
+      { cityColor: "#cc33aa", flowBackground: "#16485c" },
+      { hideFlowFrames: true },
+    );
     expect(merged.cityColor).toBe("#cc33aa");
     expect(merged.flowBackground).toBe("#16485c");
     expect(merged.hideFlowFrames).toBe(true);
     expect(merged.cardView).toEqual(defaultNocPresentation.cardView);
   });
   it("keeps newer changes made during an in-flight save", () => {
-    expect(remainingNocChanges({ cityColor: "#111111", hideFlowFrames: true }, { cityColor: "#222222", hideFlowFrames: true })).toEqual({ cityColor: "#111111" });
+    expect(
+      remainingNocChanges(
+        { cityColor: "#111111", hideFlowFrames: true },
+        { cityColor: "#222222", hideFlowFrames: true },
+      ),
+    ).toEqual({ cityColor: "#111111" });
   });
   it("accepts only cosmetic settings, never private data or excessive geometry", () => {
     expect(nocPresentationPatchSchema.safeParse({ pw: "not-a-setting" }).success).toBe(false);
-    expect(nocPresentationPatchSchema.safeParse({ cardView: { x: 0, y: 0, scale: 90, width: 1, height: 1 } }).success).toBe(false);
-    expect(nocPresentationPatchSchema.parse({ flowBackground: null, cityColor: undefined })).toEqual({ flowBackground: null });
+    expect(
+      nocPresentationPatchSchema.safeParse({
+        cardView: { x: 0, y: 0, scale: 90, width: 1, height: 1 },
+      }).success,
+    ).toBe(false);
+    expect(
+      nocPresentationPatchSchema.parse({ flowBackground: null, cityColor: undefined }),
+    ).toEqual({ flowBackground: null });
   });
 });

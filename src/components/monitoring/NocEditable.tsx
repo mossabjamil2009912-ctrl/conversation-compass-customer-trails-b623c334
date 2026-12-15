@@ -10,7 +10,16 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { useNocPresentationValue } from "./NocPresentationSync";
-const sharedKeys = { Live: "liveView", "الوقت": "clockView", "القدرة الإنتاجية اللحظية": "pvView", "إنتاج الطاقة اليوم": "dailyView", "شريط التنبيهات": "alertView" } as const;
+const sharedKeys = {
+  "شعار أكتس": "brandView",
+  "عبارة الطاقة النظيفة": "sloganView",
+  "أزرار الشاشة": "toolbarView",
+  Live: "liveView",
+  الوقت: "clockView",
+  "القدرة الإنتاجية اللحظية": "pvView",
+  "إنتاج الطاقة اليوم": "dailyView",
+  "شريط التنبيهات": "alertView",
+} as const;
 
 export const initialNocView = { x: 0, y: 0, scale: 1, width: 1, height: 1 };
 export type NocView = typeof initialNocView;
@@ -124,7 +133,11 @@ export function NocEditable({
         className: `${children.props.className ?? ""} noc-editable${open ? " is-editing" : ""}`,
         style: {
           ...children.props.style,
-          ...(view.x !== 0 || view.y !== 0 || view.scale !== 1 || view.width !== 1 || view.height !== 1
+          ...(view.x !== 0 ||
+          view.y !== 0 ||
+          view.scale !== 1 ||
+          view.width !== 1 ||
+          view.height !== 1
             ? {
                 transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})${view.width !== 1 || view.height !== 1 ? ` scale(${view.width}, ${view.height})` : ""}`,
               }

@@ -205,7 +205,10 @@ export function NocMapViewport({ children }: { children: ReactNode }) {
         <div className="noc-map-palette">
           <label>
             <span>نماذج لون الخريطة</span>
-            <select value={palette} onChange={(event) => setPalette(event.target.value as typeof palette)}>
+            <select
+              value={palette}
+              onChange={(event) => setPalette(event.target.value as typeof palette)}
+            >
               <option value="custom">أي لون مخصص</option>
               <option value="original">اللون الحالي</option>
               <option value="solar">١ — ذهبي شمسي</option>
