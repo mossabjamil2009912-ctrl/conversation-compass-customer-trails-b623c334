@@ -90,3 +90,8 @@
 
 - [x] Preserve current shared appearance (matching before/after hash) and protect server writes with a secret-verified session.
 - [x] Add settings-only مسؤول التعديل activation, lock controls/gestures; desktop/phone wrong/correct password, per-device permission, synchronization, reload and relock verified; 53 focused tests passed. Full-suite background attempt was interrupted by sandbox loss.
+
+## Station transition presets
+
+- [ ] Add protected shared transition selection and previews while preserving the ten-second rotation and current appearance.
+- [ ] Verify transition playback, settings access, saved selection and desktop/phone layout with focused tests and browser checks.
