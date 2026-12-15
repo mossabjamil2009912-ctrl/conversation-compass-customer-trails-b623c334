@@ -119,7 +119,7 @@
 
 ## Ticker points
 
-- [ ] Apply the approved fourth inverter point, mentioning Huawei supply/support only; preserve agency-only logos and verify desktop/phone rendering.
+- [x] Apply the approved fourth inverter point, mentioning Huawei supply/support only; desktop/phone confirmed the copy and agency-only original logos, with 13 presentation tests passing.
 
 - [x] Correct storage to 11,000 cycles and add the authorized-agencies point second with all seven supplied logos; desktop/phone rendering and image loading verified, 45 focused tests passed.
 
