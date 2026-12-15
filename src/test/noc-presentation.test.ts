@@ -7,6 +7,15 @@ import {
   nocTickerDuration,
 } from "@/lib/noc-presentation";
 describe("shared wallboard appearance", () => {
+  it("persists bounded independent transition speeds without resetting appearance", () => {
+    expect(mergeNocPresentation({})).toMatchObject({ stationTransitionSpeed: 1, mapTransitionSpeed: 1 });
+    const saved = mergeNocPresentation({ cardBorderColor: "#aa33cc", stationTransition: "flip", mapTransition: "drop" }, { stationTransitionSpeed: 0.5, mapTransitionSpeed: 2.5 });
+    expect(mergeNocPresentation(saved)).toMatchObject({ cardBorderColor: "#aa33cc", stationTransition: "flip", mapTransition: "drop", stationTransitionSpeed: 0.5, mapTransitionSpeed: 2.5 });
+    for (const key of ["stationTransitionSpeed", "mapTransitionSpeed"]) {
+      expect(nocPresentationPatchSchema.safeParse({ [key]: 0.4 }).success).toBe(false);
+      expect(nocPresentationPatchSchema.safeParse({ [key]: 2.6 }).success).toBe(false);
+    }
+  });
   it("saves transition selection independently from existing appearance", () => {
     expect(mergeNocPresentation({}).stationTransition).toBe("cascade");
     for (const stationTransition of ["cascade", "slide", "rise", "zoom", "flip", "fade", "cycle", "none"] as const) {
