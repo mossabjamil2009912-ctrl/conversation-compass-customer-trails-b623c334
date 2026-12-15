@@ -43,3 +43,4 @@ use the editor.
 - Use the shared PowerFlow in expanded wallboard station flows without report mode, so clicking preserves the station view's animated energy particles rather than simplified arrows.
 
 - Persist NOC appearance through bounded public server-function patches to the singleton noc_presentations row; serialize/debounce writes and subscribe to filtered UPDATE events with reconnection refetch, so all devices agree without overwriting unrelated fields.
+- Reserve a separate left-hand column for map controls and bound the palette to the remaining width, so color tools never cover zoom, reset or close controls.
