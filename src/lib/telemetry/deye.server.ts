@@ -39,7 +39,7 @@ async function accessToken(a: Account): Promise<string> {
       password: createHash("sha256").update(a.password).digest("hex"),
     }),
   });
-  const out = (await res.json()) as {
+  const out = (await res.json().catch(() => ({}))) as {
     success?: boolean;
     msg?: string;
     accessToken?: string;
@@ -65,7 +65,7 @@ async function callAs(a: Account, path: string, body: object): Promise<Record<st
     },
     body: JSON.stringify(body),
   });
-  const d = (await res.json()) as Record<string, unknown>;
+  const d = (await res.json().catch(() => ({}))) as Record<string, unknown>;
   if (!res.ok || d["success"] === false) {
     if (deyeRateLimited(res.status, d["msg"])) await pauseDeye(a.key);
     // A rate limit is not an expired token: deleting it creates another login storm.
@@ -133,7 +133,7 @@ export async function deyeCall(
   return callAs(all.find((a) => a.key === key) ?? all[0]!, path, body);
 }
 
-/** Device calls carry serials, not station ids: try each account until one answers. */
+/** Device calls use the station's owner, without trying unrelated accounts. */
 export async function deyeCallAny(path: string, body: object, stationId: string) {
   const key = (await ownerMap()).get(stationId);
   if (!key) throw new Error("Deye: لم يتحدد الحساب المالك للمحطة");
