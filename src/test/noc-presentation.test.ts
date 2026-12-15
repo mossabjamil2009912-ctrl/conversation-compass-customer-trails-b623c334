@@ -6,6 +6,7 @@ import {
   remainingNocChanges,
   nocTickerDuration,
 } from "@/lib/noc-presentation";
+import { nocTickerPoints } from "@/lib/noc-ticker";
 describe("shared wallboard appearance", () => {
   it("persists bounded independent transition speeds without resetting appearance", () => {
     expect(mergeNocPresentation({})).toMatchObject({ stationTransitionSpeed: 1, mapTransitionSpeed: 1 });
@@ -131,5 +132,15 @@ describe("shared wallboard appearance", () => {
     expect(
       nocPresentationPatchSchema.parse({ flowBackground: null, cityColor: undefined }),
     ).toEqual({ flowBackground: null });
+  });
+});
+
+describe("wallboard ticker points", () => {
+  it("splits the approved copy into separate points and names the storage agencies", () => {
+    const points = nocTickerPoints(defaultNocPresentation.tickerText);
+    expect(points).toHaveLength(8);
+    expect(points.every((point) => point.trim().length > 0)).toBe(true);
+    expect(points.some((point) => point.includes("وكالات معتمدة لـ Pylontech و HiTHIUM"))).toBe(true);
+    expect(points.some((point) => point.includes("نبذة عن الشركة"))).toBe(false);
   });
 });
