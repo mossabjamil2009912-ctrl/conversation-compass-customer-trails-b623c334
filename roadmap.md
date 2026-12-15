@@ -69,4 +69,4 @@
 
 ## Wallboard card backgrounds
 
-- [ ] Add any-color card background selection and original reset, independent of borders/flow, and verify shared desktop/phone persistence.
+- [x] Add any-color card background selection and original reset, independent of borders/flow; verified desktop/phone live synchronization, reload persistence and original reset, with six presentation tests passing.
