@@ -46,3 +46,8 @@
 
 - [x] Replace the synthesized ambient tone with three music presets and settings for selection, playback and volume.
 - [x] Verify actual playback of all presets, mute, playback after settings close, desktop/phone controls and cross-device reload persistence; 29 focused tests passed.
+
+## Unified wallboard card borders
+
+- [x] Default all station-flow card frames and glow to blue; provide a shared any-color setting and blue reset.
+- [ ] Verify custom color synchronization and reload persistence on desktop/phone, with focused appearance tests.

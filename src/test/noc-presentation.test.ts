@@ -6,6 +6,17 @@ import {
   remainingNocChanges,
 } from "@/lib/noc-presentation";
 describe("shared wallboard appearance", () => {
+  it("defaults card borders to blue and preserves a shared custom color", () => {
+    expect(mergeNocPresentation({}).cardBorderColor).toBe("#0859a8");
+    const saved = mergeNocPresentation(
+      { flowBackground: "#16485c", musicPreset: "epic" },
+      { cardBorderColor: "#aa33cc" },
+    );
+    expect(mergeNocPresentation(saved).cardBorderColor).toBe("#aa33cc");
+    expect(saved.flowBackground).toBe("#16485c");
+    expect(saved.musicPreset).toBe("epic");
+    expect(nocPresentationPatchSchema.safeParse({ cardBorderColor: "invalid" }).success).toBe(false);
+  });
   it("persists all music presets and bounded volume without resetting appearance", () => {
     for (const musicPreset of ["tech", "epic", "synthwave"] as const) {
       const saved = mergeNocPresentation({ cityColor: "#cc33aa" }, { musicPreset, musicVolume: 0.65 });

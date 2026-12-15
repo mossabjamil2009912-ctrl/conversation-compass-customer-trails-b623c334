@@ -47,3 +47,4 @@ use the editor.
 - Scope high-contrast source fills and stronger energy paths to wallboard flows; keep shared background/frame overrides intact and use full-width cards on portrait phones for readability.
 - Scope customer monitoring desktop grid and toolbar styles to MonitoringAdmin's list classes, preserving phone cards and station detail views while avoiding full-width stretched desktop rows.
 - Keep wallboard music in NocMusicSettings with bundled asset pointers; persist preset and volume through presentation patches, but start/cancel playback per device to respect browser consent and keep alarm audio independent.
+- Use shared cardBorderColor for wallboard card borders and their static glow, independent of station brand; expose selection in wallboard settings without recoloring energy paths or station detail pages.

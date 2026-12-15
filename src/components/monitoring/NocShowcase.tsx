@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { MapPin, ShieldCheck, Sun, TriangleAlert, Zap } from "lucide-react";
 import { nocWorkingPages, type nocSummary } from "@/lib/noc";
 import { PowerFlow } from "./station/PowerFlow";
@@ -99,6 +99,7 @@ export function NocShowcase({
   const pages = nocWorkingPages(summary.rows, cardCount);
   const working = pages.flat();
   const [cardView, setCardView] = useNocPresentationValue("cardView");
+  const [cardBorderColor] = useNocPresentationValue("cardBorderColor");
   const [flowView, setFlowView] = useNocPresentationValue("flowView");
   const [flowBackground, setFlowBackground] = useNocPresentationValue("flowBackground");
   const [hideFlowFrames, setHideFlowFrames] = useNocPresentationValue("hideFlowFrames");
@@ -211,7 +212,10 @@ export function NocShowcase({
           <div
             className="noc-show-cards"
             aria-label="المحطات العاملة المعروضة"
-            style={{ gridTemplateColumns: `repeat(${cardCount}, minmax(0, 1fr))` }}
+            style={{
+              gridTemplateColumns: `repeat(${cardCount}, minmax(0, 1fr))`,
+              "--noc-card-border": cardBorderColor,
+            } as CSSProperties}
           >
             {Array.from({ length: cardCount }, (_, index) => {
               const s = cards[index];
