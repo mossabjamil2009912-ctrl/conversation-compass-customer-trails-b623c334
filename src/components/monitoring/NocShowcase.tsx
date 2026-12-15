@@ -13,6 +13,7 @@ import { useNocPresentationValue } from "./NocPresentationSync";
 import { NocEditable } from "./NocEditable";
 import mapImg from "@/assets/yemen-transparent.png.asset.json";
 import agencyLogos from "@/assets/actes-agency-logos-transparent.png.asset.json";
+import tickerLogo from "@/assets/actes-ticker-logo.png.asset.json";
 
 type Summary = ReturnType<typeof nocSummary>;
 type Row = Summary["rows"][number];
@@ -125,6 +126,7 @@ export function NocShowcase({
   const [mapTransitionSpeed] = useNocPresentationValue("mapTransitionSpeed");
   const mapLocations = useRef<HTMLDivElement>(null);
   const [tickerTitle] = useNocPresentationValue("tickerTitle");
+  const [tickerHeadingStyle] = useNocPresentationValue("tickerHeadingStyle");
   const [tickerText] = useNocPresentationValue("tickerText");
   const [tickerSpeed, setTickerSpeed] = useNocPresentationValue("tickerSpeed");
   const [tickerFont] = useNocPresentationValue("tickerFont");
@@ -432,8 +434,8 @@ export function NocShowcase({
             </>
           }>
             <div className={`noc-show-ticker ${critical.length ? "is-alert" : ""}`} role="status">
-              <b>
-                {tickerTitle}
+              <b className={tickerHeadingStyle === "logo" ? "noc-ticker-heading-logo" : ""} data-testid="noc-ticker-heading">
+                {tickerHeadingStyle === "logo" ? <img src={tickerLogo.url} width={272} height={128} alt="شعار أكتس" /> : tickerTitle}
               </b>
               <div>
                 <span data-testid="noc-ticker-text" className="noc-ticker-track" style={{ fontFamily: nocTickerFonts[tickerFont].family, fontSize: `${tickerFontSize}px`, fontWeight: tickerBold ? 700 : 400, animationDuration: `${nocTickerDuration(tickerPoints.join(" "), tickerSpeed)}s`, animationPlayState: tickerPaused ? "paused" : "running" }}>

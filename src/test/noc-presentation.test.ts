@@ -8,6 +8,14 @@ import {
 } from "@/lib/noc-presentation";
 import { nocTickerPoints } from "@/lib/noc-ticker";
 describe("shared wallboard appearance", () => {
+  it("keeps the red title by default and saves either heading model without changing ticker content", () => {
+    expect(mergeNocPresentation({}).tickerHeadingStyle).toBe("text");
+    for (const tickerHeadingStyle of ["logo", "text"] as const) {
+      const saved = mergeNocPresentation({ tickerTitle: "شركة أكتس", tickerText: "النص المعتمد", tickerSpeed: 0.25, cardBorderColor: "#aa33cc" }, { tickerHeadingStyle });
+      expect(mergeNocPresentation(saved)).toMatchObject({ tickerHeadingStyle, tickerTitle: "شركة أكتس", tickerText: "النص المعتمد", tickerSpeed: 0.25, cardBorderColor: "#aa33cc" });
+    }
+    expect(nocPresentationPatchSchema.safeParse({ tickerHeadingStyle: "unknown" }).success).toBe(false);
+  });
   it("persists bounded independent transition speeds without resetting appearance", () => {
     expect(mergeNocPresentation({})).toMatchObject({ stationTransitionSpeed: 1, mapTransitionSpeed: 1 });
     const saved = mergeNocPresentation({ cardBorderColor: "#aa33cc", stationTransition: "flip", mapTransition: "drop" }, { stationTransitionSpeed: 0.5, mapTransitionSpeed: 2.5 });

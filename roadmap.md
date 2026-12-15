@@ -1,5 +1,10 @@
 # Application import
 
+## Ticker heading models
+
+- [x] Add protected shared selection between the existing red company title and the supplied ACTES logo on white, without changing scrolling copy.
+- [ ] Verify both models on desktop/phone, saved selection, synchronization and presentation/security tests.
+
 ## Published redirect correction
 
 - [x] Use the published URL for frontend and update defaults; repair saved preview destinations without redirecting preview visits.

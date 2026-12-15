@@ -2401,6 +2401,19 @@ body:has(.noc-screen) .app-watermark {
 .noc-show-ticker b {
   color: white;
 }
+.noc-show-ticker b.noc-ticker-heading-logo {
+  background: white;
+  padding: 0.2rem 0.6rem;
+  align-self: stretch;
+  justify-content: center;
+  min-width: 8rem;
+}
+.noc-show-ticker .noc-ticker-heading-logo img {
+  display: block;
+  width: 7.5rem;
+  height: 3rem;
+  object-fit: contain;
+}
 .noc-show-map img {
   mask-image: none;
 }

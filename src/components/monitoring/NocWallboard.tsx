@@ -79,6 +79,7 @@ function NocWallboardContent({
   const [cardBorderColor, setCardBorderColor] = useNocPresentationValue("cardBorderColor");
   const [cardBackground, setCardBackground] = useNocPresentationValue("cardBackground");
   const [tickerTitle, setTickerTitle] = useNocPresentationValue("tickerTitle");
+  const [tickerHeadingStyle, setTickerHeadingStyle] = useNocPresentationValue("tickerHeadingStyle");
   const [tickerText, setTickerText] = useNocPresentationValue("tickerText");
   const [now, setNow] = useState(Date.parse(initial.fetchedAt)),
     [message, setMessage] = useState("");
@@ -302,6 +303,13 @@ function NocWallboardContent({
           <NocMusicSettings open={settings} />
           <section aria-label="إعدادات نص الشريط">
             <h2>عنوان الشريط ونصه</h2>
+            <label>
+              نموذج بداية الشريط
+              <select aria-label="نموذج بداية الشريط" value={tickerHeadingStyle} onChange={(event) => setTickerHeadingStyle(event.target.value === "logo" ? "logo" : "text")}>
+                <option value="text">اسم الشركة — خلفية حمراء</option>
+                <option value="logo">شعار أكتس — خلفية بيضاء</option>
+              </select>
+            </label>
             <NocTickerTypography />
             <label>
               عنوان الشريط
