@@ -10,7 +10,16 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { useNocPresentationValue } from "./NocPresentationSync";
-const sharedKeys = { Live: "liveView", "الوقت": "clockView", "القدرة الإنتاجية اللحظية": "pvView", "إنتاج الطاقة اليوم": "dailyView", "شريط التنبيهات": "alertView" } as const;
+const sharedKeys = {
+  "شعار أكتس": "brandView",
+  "عبارة الطاقة النظيفة": "sloganView",
+  "أزرار الشاشة": "toolbarView",
+  Live: "liveView",
+  الوقت: "clockView",
+  "القدرة الإنتاجية اللحظية": "pvView",
+  "إنتاج الطاقة اليوم": "dailyView",
+  "شريط التنبيهات": "alertView",
+} as const;
 
 export const initialNocView = { x: 0, y: 0, scale: 1, width: 1, height: 1 };
 export type NocView = typeof initialNocView;
@@ -26,7 +35,7 @@ const edgeNames: Record<string, string> = {
   sw: "من أسفل اليسار",
 };
 
-/** Keep the original grid element, transforming its presentation only for this viewing session. */
+/** Keep the original grid element, transforming its centrally shared presentation without changing the grid. */
 export function NocEditable({
   name,
   children,
@@ -124,7 +133,11 @@ export function NocEditable({
         className: `${children.props.className ?? ""} noc-editable${open ? " is-editing" : ""}`,
         style: {
           ...children.props.style,
-          ...(view !== initial
+          ...(view.x !== 0 ||
+          view.y !== 0 ||
+          view.scale !== 1 ||
+          view.width !== 1 ||
+          view.height !== 1
             ? {
                 transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})${view.width !== 1 || view.height !== 1 ? ` scale(${view.width}, ${view.height})` : ""}`,
               }

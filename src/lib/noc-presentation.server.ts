@@ -7,7 +7,11 @@ async function client(): Promise<SupabaseClient> {
 }
 export async function readNocPresentation() {
   const db = await client();
-  const { data, error } = await db.from("noc_presentations").select("settings").eq("id", "wallboard").single();
+  const { data, error } = await db
+    .from("noc_presentations")
+    .select("settings")
+    .eq("id", "wallboard")
+    .single();
   if (error) throw new Error("تعذر تحميل إعدادات العرض المشتركة");
   return nocPresentationPatchSchema.parse(data?.settings ?? {});
 }

@@ -24,7 +24,7 @@ import { nocSummary, type NocStation } from "@/lib/noc";
 import logo from "@/assets/actes-wallboard-transparent.png.asset.json";
 import { NocStationFlow } from "./NocStationFlow";
 import { NocShowcase } from "./NocShowcase";
-import { NocPresentationSync } from "./NocPresentationSync";
+import { NocPresentationSync, useNocPresentationValue } from "./NocPresentationSync";
 import { NocEditable } from "./NocEditable";
 import { StationNameEditor } from "./StationNameEditor";
 import { NocVisibilitySettings } from "./NocVisibilitySettings";
@@ -43,7 +43,14 @@ const time = (ts: string | null) =>
         month: "short",
       }).format(new Date(ts))
     : "لا توجد قراءة";
-export function NocWallboard({
+export function NocWallboard(props: { pw: string; initial: Snapshot; onLogout: () => void }) {
+  return (
+    <NocPresentationSync>
+      <NocWallboardContent {...props} />
+    </NocPresentationSync>
+  );
+}
+function NocWallboardContent({
   pw,
   initial,
   onLogout,
@@ -57,10 +64,10 @@ export function NocWallboard({
     qc = useQueryClient();
   const [paused, setPaused] = useState(false),
     [settings, setSettings] = useState(false),
-    [cardCount, setCardCount] = useState(4),
     [viewport, setViewport] = useState({ fit: 1, width: 1180, height: 820 }),
     [sound, setSound] = useState(false),
     [full, setFull] = useState(false);
+  const [cardCount, setCardCount] = useNocPresentationValue("cardCount");
   const [now, setNow] = useState(Date.parse(initial.fetchedAt)),
     [message, setMessage] = useState("");
   const [chosen, setChosen] = useState(""),
@@ -205,63 +212,69 @@ export function NocWallboard({
       data-motion={motion}
     >
       <header className="noc-tv-header">
-        <NocEditable name="شعار أكتس"><div className="noc-tv-brand">
-          <img src={logo.url} width={150} height={88} alt="أكتس ACTES" fetchPriority="high" />
-          <div>
-            <h1 className="sr-only">شاشة المحطات</h1>
+        <NocEditable name="شعار أكتس">
+          <div className="noc-tv-brand">
+            <img src={logo.url} width={150} height={88} alt="أكتس ACTES" fetchPriority="high" />
+            <div>
+              <h1 className="sr-only">شاشة المحطات</h1>
+            </div>
           </div>
-        </div></NocEditable>
-        <NocEditable name="عبارة الطاقة النظيفة"><div className="noc-tv-slogan">
-          <b>نحو مستقبل بالطاقة النظيفة</b>
-          <span dir="ltr">Powering The Future</span>
-        </div></NocEditable>
-        <NocEditable name="أزرار الشاشة"><div className="noc-tv-tools">
-          <button
-            aria-label="تحديث الآن"
-            disabled={live.isFetching}
-            onClick={() => void live.refetch()}
-          >
-            <RefreshCw size={15} className={live.isFetching ? "animate-spin" : ""} />
-          </button>
-          <button
-            aria-label={paused ? "استئناف التحديث" : "إيقاف التحديث مؤقتاً"}
-            onClick={() => setPaused(!paused)}
-          >
-            {paused ? <Play size={15} /> : <Pause size={15} />}
-          </button>
-          <button
-            aria-label={sound ? "كتم صوت التنبيهات" : "تفعيل صوت التنبيهات"}
-            aria-pressed={sound}
-            onClick={() => void toggleSound()}
-          >
-            {sound ? <Volume2 size={15} /> : <BellOff size={15} />}
-          </button>
-          <button
-            aria-label="تصنيف المحطات"
-            aria-pressed={settings}
-            onClick={() => setSettings(!settings)}
-          >
-            <Settings size={15} />
-          </button>
-          <button
-            aria-label={full ? "الخروج من ملء الشاشة" : "ملء الشاشة"}
-            onClick={() => void toggleFull()}
-          >
-            {full ? <Minimize size={15} /> : <Maximize size={15} />}
-          </button>
-          <Link to="/" aria-label="الرئيسية">
-            <ArrowRight size={15} />
-          </Link>
-          <button
-            aria-label="خروج"
-            onClick={() => {
-              qc.removeQueries({ queryKey: ["noc"] });
-              onLogout();
-            }}
-          >
-            <LogOut size={15} />
-          </button>
-        </div></NocEditable>
+        </NocEditable>
+        <NocEditable name="عبارة الطاقة النظيفة">
+          <div className="noc-tv-slogan">
+            <b>نحو مستقبل بالطاقة النظيفة</b>
+            <span dir="ltr">Powering The Future</span>
+          </div>
+        </NocEditable>
+        <NocEditable name="أزرار الشاشة">
+          <div className="noc-tv-tools">
+            <button
+              aria-label="تحديث الآن"
+              disabled={live.isFetching}
+              onClick={() => void live.refetch()}
+            >
+              <RefreshCw size={15} className={live.isFetching ? "animate-spin" : ""} />
+            </button>
+            <button
+              aria-label={paused ? "استئناف التحديث" : "إيقاف التحديث مؤقتاً"}
+              onClick={() => setPaused(!paused)}
+            >
+              {paused ? <Play size={15} /> : <Pause size={15} />}
+            </button>
+            <button
+              aria-label={sound ? "كتم صوت التنبيهات" : "تفعيل صوت التنبيهات"}
+              aria-pressed={sound}
+              onClick={() => void toggleSound()}
+            >
+              {sound ? <Volume2 size={15} /> : <BellOff size={15} />}
+            </button>
+            <button
+              aria-label="تصنيف المحطات"
+              aria-pressed={settings}
+              onClick={() => setSettings(!settings)}
+            >
+              <Settings size={15} />
+            </button>
+            <button
+              aria-label={full ? "الخروج من ملء الشاشة" : "ملء الشاشة"}
+              onClick={() => void toggleFull()}
+            >
+              {full ? <Minimize size={15} /> : <Maximize size={15} />}
+            </button>
+            <Link to="/" aria-label="الرئيسية">
+              <ArrowRight size={15} />
+            </Link>
+            <button
+              aria-label="خروج"
+              onClick={() => {
+                qc.removeQueries({ queryKey: ["noc"] });
+                onLogout();
+              }}
+            >
+              <LogOut size={15} />
+            </button>
+          </div>
+        </NocEditable>
       </header>
       {(message || live.isError) && (
         <p className="noc-notice" role="status">
@@ -272,16 +285,15 @@ export function NocWallboard({
         <section className="noc-panel noc-settings" aria-label="إعداد تصنيف المحطات">
           <label>
             عدد بطاقات المحطات المعروضة
-            <select
-              value={cardCount}
-              onChange={(e) => setCardCount(Number(e.target.value))}
-            >
+            <select value={cardCount} onChange={(e) => setCardCount(Number(e.target.value))}>
               {[3, 4, 5, 6].map((count) => (
-                <option key={count} value={count}>{count} بطاقات</option>
+                <option key={count} value={count}>
+                  {count} بطاقات
+                </option>
               ))}
             </select>
           </label>
-          <p>يتغير العدد مباشرة لهذه الجلسة، وتُبدّل المجموعة كل ١٠ ثوانٍ.</p>
+          <p>يحفظ العدد لجميع الأجهزة، وتُبدّل المجموعة كل ١٠ ثوانٍ.</p>
           <h2>
             <Settings size={20} /> تصنيف المدن والمنشآت الحيوية
           </h2>
@@ -334,7 +346,13 @@ export function NocWallboard({
           <NocVisibilitySettings stations={q.data.stations} pw={pw} />
         </section>
       )}
-      <NocPresentationSync><NocShowcase summary={summary} cardCount={cardCount} paused={paused} live={live.isSuccess} onFocus={setFocused} /></NocPresentationSync>
+      <NocShowcase
+        summary={summary}
+        cardCount={cardCount}
+        paused={paused}
+        live={live.isSuccess}
+        onFocus={setFocused}
+      />
       <Dialog
         open={!!selected}
         onOpenChange={(open) => {
