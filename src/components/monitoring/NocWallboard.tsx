@@ -32,6 +32,7 @@ import { NocVisibilitySettings } from "./NocVisibilitySettings";
 import { NocMusicSettings } from "./NocMusicSettings";
 import { NocTickerTypography } from "./NocTickerTypography";
 import { NocTransitionSettings } from "./NocTransitionSettings";
+import { NocMapTransitionSettings } from "./NocMapTransitionSettings";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
 import { NocEditAccess, NocEditSettings, useNocEditAccess } from "./NocEditAccess";
@@ -296,6 +297,7 @@ function NocWallboardContent({
           <NocEditSettings />
           {enabled && <>
           <NocTransitionSettings />
+          <NocMapTransitionSettings />
           <NocMusicSettings open={settings} />
           <section aria-label="إعدادات نص الشريط">
             <h2>عنوان الشريط ونصه</h2>

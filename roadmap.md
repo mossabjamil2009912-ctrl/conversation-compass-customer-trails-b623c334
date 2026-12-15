@@ -95,3 +95,8 @@
 
 - [x] Add protected shared transition selection and previews while preserving the ten-second rotation and current appearance.
 - [x] Verify six distinct motions, automatic variation and no-motion selection; desktop/phone protected access, saved/reloaded selection, cross-device synchronization, real ten-second animation and restoration verified in the browser, with focused tests passing.
+
+## Map location transitions
+
+- [x] Add five independent protected shared map motion presets, automatic variation, no-motion option and isolated previews, keeping coordinates and map appearance intact.
+- [x] Verify real ten-second map transitions, all previews, locked settings, desktop reload persistence and phone synchronization in the browser; focused tests cover reduced motion and coordinate preservation.
