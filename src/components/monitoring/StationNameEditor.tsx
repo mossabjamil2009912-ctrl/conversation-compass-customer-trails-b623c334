@@ -4,6 +4,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { adminRenameSystem } from "@/lib/monitoring.functions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Settings } from "lucide-react";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 export function StationNameEditor({ pw, id, name }: { pw: string; id: string; name: string }) {
   const [open, setOpen] = useState(false);
@@ -25,12 +27,16 @@ export function StationNameEditor({ pw, id, name }: { pw: string; id: string; na
       setSaved(true);
     },
   });
-  if (!open)
-    return (
-      <div className="grid gap-2">
-        {saved && <p role="status">تم حفظ اسم المحطة</p>}
+  return (
+    <>
+      <span className="inline-flex shrink-0 items-center">
+        {saved && <span role="status" className="sr-only">تم حفظ اسم المحطة</span>}
         <Button
-          variant="outline"
+          variant="ghost"
+          size="icon"
+          type="button"
+          aria-label="تغيير اسم المحطة"
+          title="تغيير اسم المحطة"
           onClick={() => {
             setValue(name);
             mutation.reset();
@@ -38,13 +44,15 @@ export function StationNameEditor({ pw, id, name }: { pw: string; id: string; na
             setOpen(true);
           }}
         >
-          تغيير اسم المحطة
+          <Settings aria-hidden="true" />
         </Button>
-      </div>
-    );
-  return (
+      </span>
+      <Dialog open={open} onOpenChange={(next) => { setOpen(next); if (!next) setPassword(""); }}>
+        <DialogContent dir="rtl" className="w-[calc(100%-2rem)] max-w-sm rounded-lg">
+          <DialogTitle>تغيير اسم المحطة</DialogTitle>
+          <DialogDescription>عدّل اسم المحطة ثم احفظه.</DialogDescription>
     <form
-      className="grid gap-3 rounded-lg border border-border p-3"
+      className="grid gap-3"
       onSubmit={(e) => {
         e.preventDefault();
         mutation.mutate();
@@ -92,5 +100,8 @@ export function StationNameEditor({ pw, id, name }: { pw: string; id: string; na
         </Button>
       </div>
     </form>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }

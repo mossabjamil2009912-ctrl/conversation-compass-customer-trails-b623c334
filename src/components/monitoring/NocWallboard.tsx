@@ -378,13 +378,15 @@ function NocWallboardContent({
         }}
       >
         <DialogContent className="noc-screen noc-focus" dir="rtl" data-motion={motion}>
-          <DialogTitle>{selected?.name ?? "مخطط المحطة"}</DialogTitle>
+          <div className="flex min-w-0 items-center gap-2 pe-8">
+            <DialogTitle className="min-w-0 break-words">{selected?.name ?? "مخطط المحطة"}</DialogTitle>
+            {selected && <StationNameEditor key={selected.id} pw={pw} id={selected.id} name={selected.name} />}
+          </div>
           <DialogDescription>
             تدفق الطاقة من آخر قياس · {time(selected?.reading?.ts ?? null)}
           </DialogDescription>
           {selected && (
             <div className={`station-${selected.brand}`}>
-              <StationNameEditor key={selected.id} pw={pw} id={selected.id} name={selected.name} />
               <NocStationFlow station={selected} />
             </div>
           )}

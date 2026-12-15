@@ -24,6 +24,7 @@ import { StationPortalShare } from "./StationPortalShare";
 
 import { stationText } from "./station/station-units";
 import actesDefault from "@/assets/actes-station-default.png.asset.json";
+import { RefreshCw } from "lucide-react";
 
 /** Use the owner's uploaded ACTES wordmark for every station. */
 const StationMark = ({ name, brand, size }: { name: string; brand: Brand; size: "sm" | "lg" }) => (
@@ -219,12 +220,27 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
           );
         })}
       </div>
+      <div className="flex min-w-0 items-center gap-2">
       <Input
         aria-label="بحث"
         placeholder={readOnly ? "بحث باسم المحطة" : "بحث باسم المحطة أو الجوال"}
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
+      {!readOnly && (
+        <Button
+          variant="outline"
+          size="icon"
+          className="shrink-0"
+          aria-label={huaweiTrial.isPending ? "جارٍ فحص هواوي…" : "فحص وجلب محطات هواوي"}
+          title="فحص وجلب محطات هواوي — تحديث يدوي"
+          disabled={huaweiTrial.isPending}
+          onClick={() => huaweiTrial.mutate()}
+        >
+          <RefreshCw aria-hidden="true" className={huaweiTrial.isPending ? "animate-spin" : ""} />
+        </Button>
+      )}
+      </div>
       </div>
       {d && (
         <div className="station-monitoring-stats grid grid-cols-4 gap-1.5 text-center">
@@ -262,15 +278,7 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
           ))}
         </div>
       )}
-      {!readOnly && (
-        <section className="grid gap-2 rounded-lg border border-border bg-card p-3">
-          <p className="text-sm text-muted-foreground">هواوي — تجربة بحساب عادي، وليست مراقبة دائمة. التحديث يدوي؛ نتوقف عند طلب رمز تحقق.</p>
-          {huaweiMsg && <p role="status" className="text-sm">{huaweiMsg}</p>}
-          <Button variant="outline" disabled={huaweiTrial.isPending} onClick={() => huaweiTrial.mutate()}>
-            {huaweiTrial.isPending ? "جارٍ فحص هواوي…" : "فحص وجلب محطات هواوي"}
-          </Button>
-        </section>
-      )}
+      {!readOnly && huaweiMsg && <p role="status" className="text-sm">{huaweiMsg}</p>}
       {syncMsg && (
         <p role="status" className="text-sm">
           {syncMsg}
@@ -471,6 +479,7 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
                   <h2 className="min-w-0 break-words font-bold">
                     {sel.customer_name || sel.customer_phone}
                   </h2>
+                  <StationNameEditor key={`name:${sel.id}`} pw={pw} id={sel.id} name={sel.customer_name || sel.station_id} />
                 </div>
                 <Button variant="ghost" className="shrink-0" onClick={closeStation}>
                   إغلاق
@@ -488,7 +497,6 @@ export function MonitoringAdmin({ pw, readOnly = false }: { pw: string; readOnly
                   sel.expected_daily_kwh == null ? null : Number(sel.expected_daily_kwh)
                 }
               />
-              <StationNameEditor key={`name:${sel.id}`} pw={pw} id={sel.id} name={sel.customer_name || sel.station_id} />
               {!readOnly && (
                 <StationCustomerLink
                   key={sel.id}
