@@ -116,3 +116,9 @@
 
 - [x] Color wallboard moving points by source (loads red, battery green, panels yellow, grid blue) and make the measured path a very light gray track.
 - [x] Verify computed fills and track stroke on desktop and phone in the running app; 44 focused tests passed.
+
+## Ticker points
+
+- [x] Summarize the approved ACTES ticker copy into eight short points and render them as separate parts with a wide gap and a quiet marker between them.
+- [x] State authorized agencies for the energy storage systems point (Pylontech and HiTHIUM).
+- [x] Verify eight points, 80px gaps and the marker on desktop and phone in the running app; focused tests cover the split.
