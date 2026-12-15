@@ -148,7 +148,7 @@ describe("wallboard ticker points", () => {
     const points = nocTickerPoints(defaultNocPresentation.tickerText);
     const digital = points.find((point) => point.includes("تمتاز شركة أكتس بتطبيقات وحلول رقمية"));
     if (!digital) throw new Error("missing digital applications point");
-    expect(digital).toContain("المنظومة الأنسب لاحتياجك الفعلي");
+    expect(digital).toContain("للمنظومة الأنسب لاحتياجك الفعلي");
     expect(digital).toContain("مخططات هندسية (SLD)");
     expect(digital).toContain("دراسات الجدوى الاقتصادية وتحليل الأداء السنوي");
     expect(digital).toContain("السكنية، التجارية، الصناعية، الزراعية، والمنشآت الصحية");
