@@ -119,6 +119,8 @@
 
 ## Ticker points
 
+- [ ] Apply the approved fourth inverter point, mentioning Huawei supply/support only; preserve agency-only logos and verify desktop/phone rendering.
+
 - [x] Correct storage to 11,000 cycles and add the authorized-agencies point second with all seven supplied logos; desktop/phone rendering and image loading verified, 45 focused tests passed.
 
 - [x] Summarize the approved ACTES ticker copy into eight short points and render them as separate parts with a wide gap and a quiet marker between them.
