@@ -268,7 +268,7 @@ export function NocShowcase({
                                 onChange={(e) => {
                                   const value = e.target.value;
                                   if (value === "original") setFlowBackground(null);
-                                  else if (value !== "custom") setFlowBackground(value);
+                                  else setFlowBackground(value === "custom" ? "#ffffff" : value);
                                 }}
                               >
                                 <option value="original">الخلفية الأصلية</option>
