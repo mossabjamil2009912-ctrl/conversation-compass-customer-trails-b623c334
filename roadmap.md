@@ -44,5 +44,5 @@
 
 ## Wallboard music
 
-- [ ] Replace the synthesized ambient tone with three music presets and settings for selection, playback and volume.
-- [ ] Verify playback switching, shared selection persistence and desktop/phone controls.
+- [x] Replace the synthesized ambient tone with three music presets and settings for selection, playback and volume.
+- [x] Verify actual playback of all presets, mute, playback after settings close, desktop/phone controls and cross-device reload persistence; 29 focused tests passed.
