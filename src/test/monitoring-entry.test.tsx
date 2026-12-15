@@ -9,6 +9,7 @@ const api = vi.hoisted(() => ({
   mutation: vi.fn(),
 }));
 vi.mock("@tanstack/react-start", () => ({ useServerFn: (fn: unknown) => fn }));
+vi.mock("@/lib/noc-edit.functions", () => ({ renameNocStation: api.mutation }));
 vi.mock("@/lib/monitoring.functions", () => ({
   publicSystems: api.public,
   adminSystems: api.admin,
