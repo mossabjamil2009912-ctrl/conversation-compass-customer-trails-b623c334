@@ -78,6 +78,6 @@
 
 ## Editable wallboard ticker
 
-- [ ] Replace the ticker title with شركة أكتس and share editable title/text from settings.
-- [ ] Verify changes, cross-device synchronization, reload persistence and existing presentation tests.
-- [ ] Apply the full owner-supplied company profile and product/benefit text as the default scrolling copy.
+- [x] Replace the ticker title with شركة أكتس and share editable title/text from settings.
+- [x] Verify title/text edits on desktop and phone, live synchronization, reload persistence and approved-copy reset; 33 focused tests passed.
+- [x] Apply the full owner-supplied company profile and product/benefit text as the default scrolling copy, with length-adjusted readable movement.
