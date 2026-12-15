@@ -60,3 +60,8 @@
 
 - [x] Replace station rename panel with a title-adjacent gear and compact edit dialog; make Huawei check a small toolbar button without changing its operation.
 - [x] Verify desktop/phone controls, opening/cancelling the editor in both station screens and existing rename authorization tests.
+
+## Real telemetry polling
+
+- [ ] Prevent overlapping polls and repeated Deye requests after rate limiting, while preserving real-only flow.
+- [ ] Verify cooldown, ownership and freshness tests; configure managed station polling and verify deployment availability.
