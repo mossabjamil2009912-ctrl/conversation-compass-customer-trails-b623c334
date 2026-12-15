@@ -28,6 +28,10 @@ describe("NOC station energy flow from measured readings", () => {
     const row = nocSummary([station], now).rows[0]!;
     const { container } = render(<NocStationFlow station={row} />);
     expect(container.querySelectorAll("circle.flow-particle animateMotion")).toHaveLength(6);
+    for (const source of ["solar", "load", "grid"]) {
+      expect(container.querySelectorAll(`circle.flow-particle-${source}`)).toHaveLength(2);
+    }
+    expect(container.querySelectorAll("circle.flow-particle-battery")).toHaveLength(0);
     expect(container.querySelectorAll(".noc-flow-arrow, .flow-direction-arrow, .flow-particle path")).toHaveLength(0);
     expect(container.querySelectorAll("circle.flow-particle animateMotion")[4]?.getAttribute("keyPoints")).toBe(
       "0;1",
