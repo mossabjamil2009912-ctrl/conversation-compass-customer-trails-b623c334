@@ -54,8 +54,8 @@ describe("shared wallboard appearance", () => {
   it("shares the company ticker title and full editable text without resetting appearance", () => {
     const original = mergeNocPresentation({});
     expect(original.tickerTitle).toBe("شركة أكتس");
-    expect(original.tickerText).toContain("نبذة عن الشركة وحلول الطاقة المعتمدة");
-    expect(original.tickerText).toContain("دون الحاجة لتغيير منظومتك الحالية.");
+    expect(original.tickerText).toContain("الوكيل الرسمي والشريك الاستراتيجي المعتمد");
+    expect(original.tickerText).toContain("وكالات معتمدة لـ Pylontech و HiTHIUM");
     const changed = mergeNocPresentation({ cardBorderColor: "#aa33cc" }, {
       tickerTitle: "أكتس للطاقة", tickerText: "نص الشركة الجديد",
     });

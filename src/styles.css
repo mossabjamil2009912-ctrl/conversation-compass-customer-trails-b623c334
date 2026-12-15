@@ -2168,11 +2168,30 @@ body:has(.noc-screen) .app-watermark {
   overflow: hidden;
   flex: 1;
 }
-.noc-show-ticker span {
+.noc-show-ticker .noc-ticker-track {
   display: inline-block;
   white-space: nowrap;
   padding-inline-start: 100%;
   animation: noc-ticker 30s linear infinite;
+}
+/* Each ticker point is its own part, separated from the next by a wide gap and a quiet marker. */
+.noc-show-ticker .noc-ticker-point {
+  display: inline-block;
+  white-space: nowrap;
+  position: relative;
+  margin-inline-start: 5rem;
+}
+.noc-show-ticker .noc-ticker-point:first-child {
+  margin-inline-start: 0;
+}
+.noc-show-ticker .noc-ticker-point::before {
+  content: "◆";
+  position: absolute;
+  inset-inline-start: -3rem;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--actes-line);
+  font-size: 0.7em;
 }
 .noc-show-ticker.is-alert b {
   animation: noc-blink 1s steps(2) infinite;
