@@ -8,7 +8,7 @@ describe("map location transition rules", () => {
     expect(new Set(presets.map((preset) => JSON.stringify(nocMapTransitionFrames(preset, 0)))).size).toBe(5);
     presets.forEach((preset, page) => {
       expect(nocMapTransitionFrames("cycle", page)).toEqual(nocMapTransitionFrames(preset, 0));
-      expect(nocMapTransitionFrames(preset, 0).every((frame) => frame.transform === undefined)).toBe(true);
+      expect(nocMapTransitionFrames(preset, 0).every((frame) => frame["transform"] === undefined)).toBe(true);
     });
   });
   it("ends all location and radar halo animations before the ten-second rotation", () => {
