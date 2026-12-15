@@ -7,6 +7,16 @@ import {
   nocTickerDuration,
 } from "@/lib/noc-presentation";
 describe("shared wallboard appearance", () => {
+  it("saves transition selection independently from existing appearance", () => {
+    expect(mergeNocPresentation({}).stationTransition).toBe("cascade");
+    for (const stationTransition of ["cascade", "slide", "rise", "zoom", "flip", "fade", "cycle", "none"] as const) {
+      const saved = mergeNocPresentation({ cardBorderColor: "#aa33cc", tickerSpeed: 0.25 }, { stationTransition });
+      expect(mergeNocPresentation(saved).stationTransition).toBe(stationTransition);
+      expect(saved.cardBorderColor).toBe("#aa33cc");
+      expect(saved.tickerSpeed).toBe(0.25);
+    }
+    expect(nocPresentationPatchSchema.safeParse({ stationTransition: "unknown" }).success).toBe(false);
+  });
   it("shares ticker font, size and bold independently from copy and speed", () => {
     const saved = mergeNocPresentation({ tickerSpeed: 0.25 }, {
       tickerFont: "serif", tickerFontSize: 28, tickerBold: true,
