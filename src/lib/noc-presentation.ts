@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { approvedNocTickerText } from "./noc-ticker";
 const coordinate = z.number().finite().min(-20000).max(20000);
 export const nocViewSchema = z
   .object({
@@ -13,6 +14,8 @@ const color = z.string().regex(/^#[0-9a-f]{6}$/i);
 export const nocPresentationSchema = z
   .object({
     cardCount: z.number().int().min(3).max(6),
+    tickerTitle: z.string().trim().min(1).max(120),
+    tickerText: z.string().trim().min(1).max(10000),
     brandView: nocViewSchema,
     sloganView: nocViewSchema,
     toolbarView: nocViewSchema,
@@ -59,6 +62,8 @@ export type NocPresentationPatch = Partial<NocPresentation>;
 const view = { x: 0, y: 0, scale: 1, width: 1, height: 1 };
 export const defaultNocPresentation: NocPresentation = {
   cardCount: 4,
+  tickerTitle: "شركة أكتس",
+  tickerText: approvedNocTickerText,
   brandView: view,
   sloganView: view,
   toolbarView: view,

@@ -72,6 +72,8 @@ function NocWallboardContent({
   const [cardCount, setCardCount] = useNocPresentationValue("cardCount");
   const [cardBorderColor, setCardBorderColor] = useNocPresentationValue("cardBorderColor");
   const [cardBackground, setCardBackground] = useNocPresentationValue("cardBackground");
+  const [tickerTitle, setTickerTitle] = useNocPresentationValue("tickerTitle");
+  const [tickerText, setTickerText] = useNocPresentationValue("tickerText");
   const [now, setNow] = useState(Date.parse(initial.fetchedAt)),
     [message, setMessage] = useState("");
   const [chosen, setChosen] = useState(""),
@@ -287,6 +289,45 @@ function NocWallboardContent({
       )}
       <section hidden={!settings} className="noc-panel noc-settings" aria-label="إعداد تصنيف المحطات">
           <NocMusicSettings open={settings} />
+          <section aria-label="إعدادات نص الشريط">
+            <h2>عنوان الشريط ونصه</h2>
+            <label>
+              عنوان الشريط
+              <input
+                aria-label="عنوان الشريط"
+                key={tickerTitle}
+                defaultValue={tickerTitle}
+                maxLength={120}
+                onBlur={(e) => {
+                  const value = e.target.value.trim();
+                  if (value) setTickerTitle(value);
+                  else e.target.value = tickerTitle;
+                }}
+              />
+            </label>
+            <label>
+              نص الشريط المتحرك
+              <textarea
+                aria-label="نص الشريط المتحرك"
+                key={tickerText}
+                defaultValue={tickerText}
+                maxLength={10000}
+                rows={7}
+                onBlur={(e) => {
+                  const value = e.target.value.trim();
+                  if (value) setTickerText(value);
+                  else e.target.value = tickerText;
+                }}
+              />
+            </label>
+            <button type="button" onClick={() => {
+              setTickerTitle(defaultNocPresentation.tickerTitle);
+              setTickerText(defaultNocPresentation.tickerText);
+            }}>
+              استعادة نص شركة أكتس المعتمد
+            </button>
+            <p>تُحفظ الكتابة عند الانتهاء من الحقل وتظهر لجميع الأجهزة. تبقى تنبيهات المحطات في بطاقاتها.</p>
+          </section>
           <label>
             لون خلفية بطاقات المحطات
             <input
